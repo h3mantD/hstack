@@ -1,0 +1,23 @@
+# Illustrative project configuration; no runtime parser is included.
+project:
+  context_layout: single
+  documentation_authority: "repository and approved engineering wiki"
+  issue_tracker: jira
+  source_control: bitbucket
+  ci: jenkins
+  design_reference: figma
+  testing:
+    unit: "PHPUnit (backend)"
+    api_integration: "Playwright"
+    e2e: "Playwright"
+    commands: [] # discover and approve actual commands in the repository
+permissions:
+  default: local_changes_when_requested
+  external_writes: explicit_approval
+  cross_provider_data_sharing: explicit_approval
+  auto_merge: false
+  production_deployment: false
+review:
+  human_approval: required
+  verification_bound_to_head: true
+  risk_profiles: [lightweight, standard, high-assurance]

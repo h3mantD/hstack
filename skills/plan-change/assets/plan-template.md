@@ -1,0 +1,12 @@
+# Technical plan
+
+- Scope / ticket:
+- Risk profile and rationale:
+- Applicable ADRs and policies:
+
+## Current behavior and affected boundaries
+## Proposed approach and alternatives
+## Ordered implementation steps / blockers
+## Acceptance-criteria verification matrix
+## Compatibility, rollout and rollback
+## Required approvals and unresolved decisions

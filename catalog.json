@@ -1,0 +1,947 @@
+{
+  "release": "0.1.0-draft",
+  "status": "draft",
+  "skills": [
+    {
+      "name": "onboard-repo",
+      "category": "Context",
+      "tier": "core",
+      "mode": "scoped",
+      "activation": "explicit",
+      "description": "Discover an existing repository and establish its minimal engineering context and agent configuration. Use when onboarding a repository or setting up skills for the first time.",
+      "sources": [
+        "M:setup-matt-pocock-skills",
+        "M:domain-modeling",
+        "P:why",
+        "P:create-verification-skill"
+      ],
+      "related": [
+        "domain-modeling",
+        "audit-context",
+        "create-verification-skill"
+      ]
+    },
+    {
+      "name": "audit-context",
+      "category": "Context",
+      "tier": "specialist",
+      "mode": "read-only",
+      "activation": "task-matched",
+      "description": "Audit engineering context for missing, stale, duplicated or conflicting documentation and broken references; use before major changes or during periodic context reviews.",
+      "sources": [
+        "M:setup-matt-pocock-skills",
+        "P:no-prose",
+        "P:maintain-verification-skill"
+      ],
+      "related": [
+        "update-context",
+        "onboard-repo"
+      ]
+    },
+    {
+      "name": "update-context",
+      "category": "Context",
+      "tier": "specialist",
+      "mode": "scoped",
+      "activation": "explicit",
+      "description": "Synchronize approved engineering documentation with a verified change; use after modifying architecture, domain behavior, test setup or operational procedures.",
+      "sources": [
+        "M:domain-modeling",
+        "G:document-release",
+        "P:reflect"
+      ],
+      "related": [
+        "audit-context",
+        "record-decision",
+        "update-glossary"
+      ]
+    },
+    {
+      "name": "domain-modeling",
+      "category": "Context",
+      "tier": "specialist",
+      "mode": "scoped",
+      "activation": "task-matched",
+      "description": "Develop or refine a shared domain language and bounded contexts; use for terminology conflicts, business invariants and domain design discussions.",
+      "sources": [
+        "M:domain-modeling",
+        "M:grill-with-docs"
+      ],
+      "related": [
+        "grill-with-docs",
+        "update-glossary",
+        "record-decision"
+      ]
+    },
+    {
+      "name": "update-glossary",
+      "category": "Context",
+      "tier": "specialist",
+      "mode": "scoped",
+      "activation": "explicit",
+      "description": "Add or revise confirmed domain terms in the appropriate glossary without mixing in implementation details. Use when terminology changes or conflicts arise.",
+      "sources": [
+        "M:domain-modeling"
+      ],
+      "related": [
+        "domain-modeling"
+      ]
+    },
+    {
+      "name": "record-decision",
+      "category": "Context",
+      "tier": "specialist",
+      "mode": "scoped",
+      "activation": "explicit",
+      "description": "Prepare or record an architecture decision with alternatives, rationale and consequences. Use for consequential, durable engineering choices.",
+      "sources": [
+        "M:domain-modeling",
+        "M:grill-with-docs",
+        "P:why"
+      ],
+      "related": [
+        "domain-modeling",
+        "why"
+      ]
+    },
+    {
+      "name": "create-verification-skill",
+      "category": "Context",
+      "tier": "specialist",
+      "mode": "scoped",
+      "activation": "explicit",
+      "description": "Generate a repository-specific skill for exercising real application behavior and collecting verification evidence. Use when verification instructions are missing.",
+      "sources": [
+        "P:create-verification-skill",
+        "G:qa-only"
+      ],
+      "related": [
+        "verify-change",
+        "maintain-verification-skill"
+      ]
+    },
+    {
+      "name": "maintain-verification-skill",
+      "category": "Context",
+      "tier": "specialist",
+      "mode": "scoped",
+      "activation": "explicit",
+      "description": "Check and update a project-local verification skill when features, startup commands or test surfaces drift. Use after major changes or a scheduled context audit.",
+      "sources": [
+        "P:maintain-verification-skill"
+      ],
+      "related": [
+        "create-verification-skill",
+        "audit-context"
+      ]
+    },
+    {
+      "name": "grill-me",
+      "category": "Planning",
+      "tier": "core",
+      "mode": "read-only",
+      "activation": "explicit",
+      "description": "Interview the user to resolve consequential choices in a plan, idea or design. Use when the user explicitly asks to be grilled or wants to sharpen their thinking.",
+      "sources": [
+        "M:grill-me",
+        "M:grilling"
+      ],
+      "related": [
+        "grill-with-docs",
+        "architect"
+      ]
+    },
+    {
+      "name": "grill-with-docs",
+      "category": "Planning",
+      "tier": "core",
+      "mode": "scoped",
+      "activation": "explicit",
+      "description": "Run a structured grilling session informed by the domain glossary, architectural decisions and existing engineering docs; capture confirmed terminology and decisions as the design evolves.",
+      "sources": [
+        "M:grill-with-docs",
+        "M:grilling",
+        "M:domain-modeling"
+      ],
+      "related": [
+        "grill-me",
+        "domain-modeling",
+        "record-decision"
+      ]
+    },
+    {
+      "name": "triage",
+      "category": "Planning",
+      "tier": "specialist",
+      "mode": "scoped",
+      "activation": "task-matched",
+      "description": "Classify and assess incoming issues; determine whether they are ready, need information, are duplicates or require human ownership. Use for backlog and defect intake.",
+      "sources": [
+        "M:triage",
+        "P:benny"
+      ],
+      "related": [
+        "refine-ticket",
+        "diagnosing-bugs"
+      ]
+    },
+    {
+      "name": "refine-ticket",
+      "category": "Planning",
+      "tier": "core",
+      "mode": "read-only",
+      "activation": "task-matched",
+      "description": "Turn an existing ticket or request into implementation-ready requirements and observable acceptance criteria. Use during backlog refinement or when a ticket is unclear.",
+      "sources": [
+        "M:grill-with-docs",
+        "M:to-spec",
+        "M:triage",
+        "G:office-hours",
+        "K:karpathy-guidelines"
+      ],
+      "related": [
+        "grill-me",
+        "to-spec",
+        "plan-change"
+      ]
+    },
+    {
+      "name": "to-spec",
+      "category": "Planning",
+      "tier": "specialist",
+      "mode": "scoped",
+      "activation": "explicit",
+      "description": "Convert an already clarified conversation, plan or requirement into a durable specification; use when decisions are settled and need a canonical artifact.",
+      "sources": [
+        "M:to-spec",
+        "M:domain-modeling"
+      ],
+      "related": [
+        "refine-ticket",
+        "to-tickets"
+      ]
+    },
+    {
+      "name": "to-tickets",
+      "category": "Planning",
+      "tier": "specialist",
+      "mode": "scoped",
+      "activation": "explicit",
+      "description": "Break an agreed specification into small verifiable tickets with dependency edges and acceptance criteria. Use for epics, large features or migration planning.",
+      "sources": [
+        "M:to-tickets",
+        "M:wayfinder",
+        "P:principle-sequence-verifiable-units"
+      ],
+      "related": [
+        "plan-change",
+        "implement-spec"
+      ]
+    },
+    {
+      "name": "architect",
+      "category": "Planning",
+      "tier": "specialist",
+      "mode": "read-only",
+      "activation": "task-matched",
+      "description": "Design technical interfaces, state ownership, data flow and module boundaries before substantial implementation. Use for architectural choices or shared contracts.",
+      "sources": [
+        "P:architect",
+        "M:codebase-design",
+        "G:plan-eng-review"
+      ],
+      "related": [
+        "codebase-design",
+        "blast-radius",
+        "record-decision"
+      ]
+    },
+    {
+      "name": "codebase-design",
+      "category": "Planning",
+      "tier": "specialist",
+      "mode": "read-only",
+      "activation": "task-matched",
+      "description": "Evaluate or improve module and interface design using locality, cohesion, clear ownership and testable seams. Use when reviewing architecture or refactoring boundaries.",
+      "sources": [
+        "M:codebase-design",
+        "M:improve-codebase-architecture",
+        "P:architect"
+      ],
+      "related": [
+        "architect",
+        "refactor",
+        "blast-radius"
+      ]
+    },
+    {
+      "name": "blast-radius",
+      "category": "Planning",
+      "tier": "specialist",
+      "mode": "read-only",
+      "activation": "task-matched",
+      "description": "Analyze downstream impact of a planned or actual change on callers, data, compatibility, operations and tests. Use for shared modules, contracts, migrations or uncertain risk.",
+      "sources": [
+        "P:blast-radius",
+        "M:pr",
+        "G:plan-eng-review"
+      ],
+      "related": [
+        "architect",
+        "plan-change",
+        "code-review"
+      ]
+    },
+    {
+      "name": "plan-change",
+      "category": "Planning",
+      "tier": "core",
+      "mode": "read-only",
+      "activation": "task-matched",
+      "description": "Prepare a risk-proportionate implementation plan for an understood requirement; use before a nontrivial feature, bug fix or refactor.",
+      "sources": [
+        "M:to-tickets",
+        "P:architect",
+        "P:blast-radius",
+        "G:plan-eng-review",
+        "K:karpathy-guidelines"
+      ],
+      "related": [
+        "refine-ticket",
+        "architect",
+        "blast-radius",
+        "to-tickets"
+      ]
+    },
+    {
+      "name": "prototype",
+      "category": "Planning",
+      "tier": "specialist",
+      "mode": "scoped",
+      "activation": "task-matched",
+      "description": "Create a bounded disposable experiment to resolve an uncertain design or behavior choice; use for feasibility, UI variants or API contract exploration.",
+      "sources": [
+        "M:prototype",
+        "P:prototype",
+        "P:arena"
+      ],
+      "related": [
+        "architect",
+        "compare-solutions"
+      ]
+    },
+    {
+      "name": "implement",
+      "category": "Development",
+      "tier": "core",
+      "mode": "scoped",
+      "activation": "task-matched",
+      "description": "Implement an approved task with scoped changes, project-specific tests and evidence. Use for feature work or a clear engineering ticket.",
+      "sources": [
+        "M:implement",
+        "M:tdd",
+        "P:feature",
+        "K:karpathy-guidelines"
+      ],
+      "related": [
+        "plan-change",
+        "tdd",
+        "code-review",
+        "verify-change"
+      ]
+    },
+    {
+      "name": "implement-spec",
+      "category": "Development",
+      "tier": "advanced",
+      "mode": "scoped",
+      "activation": "explicit",
+      "description": "Coordinate implementation of an approved specification and dependency graph across isolated workstreams; use when a large task exceeds one agent context.",
+      "sources": [
+        "M:implement-spec",
+        "P:swarm"
+      ],
+      "related": [
+        "to-tickets",
+        "swarm",
+        "implement",
+        "verify-change"
+      ]
+    },
+    {
+      "name": "diagnosing-bugs",
+      "category": "Development",
+      "tier": "specialist",
+      "mode": "read-only",
+      "activation": "task-matched",
+      "description": "Investigate a defect or regression to establish a reliable reproduction and evidence-backed root cause without changing production code.",
+      "sources": [
+        "M:diagnosing-bugs",
+        "P:bug-fix",
+        "P:why"
+      ],
+      "related": [
+        "fix-bug",
+        "why"
+      ]
+    },
+    {
+      "name": "fix-bug",
+      "category": "Development",
+      "tier": "core",
+      "mode": "scoped",
+      "activation": "task-matched",
+      "description": "Reproduce, diagnose, repair and verify a reported software defect with focused changes and appropriate regression coverage.",
+      "sources": [
+        "M:diagnosing-bugs",
+        "M:tdd",
+        "P:bug-fix",
+        "G:qa",
+        "K:karpathy-guidelines"
+      ],
+      "related": [
+        "diagnosing-bugs",
+        "tdd",
+        "verify-change"
+      ]
+    },
+    {
+      "name": "refactor",
+      "category": "Development",
+      "tier": "specialist",
+      "mode": "scoped",
+      "activation": "task-matched",
+      "description": "Improve code structure while preserving observable behavior and compatibility. Use for scoped cleanup, module restructuring or incremental modernization.",
+      "sources": [
+        "M:codebase-design",
+        "P:refactoring",
+        "K:karpathy-guidelines"
+      ],
+      "related": [
+        "codebase-design",
+        "blast-radius",
+        "verify-change"
+      ]
+    },
+    {
+      "name": "tdd",
+      "category": "Development",
+      "tier": "core",
+      "mode": "scoped",
+      "activation": "explicit",
+      "description": "Drive implementation using a red-green-refactor loop at policy-approved public behavior seams. Use for test-first features or bug fixes.",
+      "sources": [
+        "M:tdd",
+        "P:tdd",
+        "K:karpathy-guidelines"
+      ],
+      "related": [
+        "write-tests",
+        "fix-bug",
+        "implement"
+      ]
+    },
+    {
+      "name": "write-tests",
+      "category": "Development",
+      "tier": "specialist",
+      "mode": "scoped",
+      "activation": "task-matched",
+      "description": "Add or improve automated tests for existing behavior without changing production semantics; use for coverage gaps, regression tests or QA automation.",
+      "sources": [
+        "M:tdd",
+        "P:principle-test-behavior-not-implementation",
+        "G:test-audit"
+      ],
+      "related": [
+        "tdd",
+        "test-audit",
+        "verify-change"
+      ]
+    },
+    {
+      "name": "benchmark",
+      "category": "Development",
+      "tier": "specialist",
+      "mode": "scoped",
+      "activation": "task-matched",
+      "description": "Measure and compare performance against a reproducible baseline; use for performance regressions, optimization proposals or before/after evidence.",
+      "sources": [
+        "P:perf-issue",
+        "P:benchmark-checklist",
+        "G:benchmark"
+      ],
+      "related": [
+        "diagnosing-bugs",
+        "verify-change"
+      ]
+    },
+    {
+      "name": "code-review",
+      "category": "Quality",
+      "tier": "core",
+      "mode": "read-only",
+      "activation": "task-matched",
+      "description": "Review a scoped diff for specification compliance, correctness, repository standards and realistic risks; use before submitting a change or reviewing a PR.",
+      "sources": [
+        "M:code-review",
+        "G:review",
+        "P:blast-radius",
+        "T:sol-loop",
+        "K:karpathy-guidelines"
+      ],
+      "related": [
+        "interrogate",
+        "council",
+        "verify-change",
+        "blast-radius"
+      ]
+    },
+    {
+      "name": "interrogate",
+      "category": "Quality",
+      "tier": "specialist",
+      "mode": "read-only",
+      "activation": "explicit",
+      "description": "Challenge a concrete design, plan or change with adversarial reviewers to identify substantiated failures and blind spots. Use for contested or high-risk work.",
+      "sources": [
+        "P:interrogate",
+        "P:arena"
+      ],
+      "related": [
+        "code-review",
+        "council",
+        "blast-radius"
+      ]
+    },
+    {
+      "name": "council",
+      "category": "Quality",
+      "tier": "advanced",
+      "mode": "read-only",
+      "activation": "explicit",
+      "description": "Obtain independent opinions from available model providers on a high-stakes design or change; synthesize evidence and disagreement. Use when the user requests a council.",
+      "sources": [
+        "T:council",
+        "T:sol-loop",
+        "P:arena",
+        "G:review"
+      ],
+      "related": [
+        "code-review",
+        "interrogate",
+        "compare-solutions"
+      ]
+    },
+    {
+      "name": "verify-change",
+      "category": "Quality",
+      "tier": "core",
+      "mode": "read-only",
+      "activation": "task-matched",
+      "description": "Demonstrate that a change satisfies its acceptance criteria and preserves required behavior through appropriate checks on the real artifact. Use before claiming completion.",
+      "sources": [
+        "P:create-verification-skill",
+        "G:qa-only",
+        "G:build-check",
+        "T:full-stop"
+      ],
+      "related": [
+        "qa-only",
+        "verify-ui",
+        "code-review"
+      ]
+    },
+    {
+      "name": "qa-only",
+      "category": "Quality",
+      "tier": "specialist",
+      "mode": "read-only",
+      "activation": "task-matched",
+      "description": "Perform exploratory or structured QA on authorized application surfaces and report defects without modifying implementation. Use for independent QA or test reports.",
+      "sources": [
+        "G:qa-only",
+        "P:create-verification-skill"
+      ],
+      "related": [
+        "qa",
+        "verify-change",
+        "verify-ui"
+      ]
+    },
+    {
+      "name": "qa",
+      "category": "Quality",
+      "tier": "specialist",
+      "mode": "scoped",
+      "activation": "explicit",
+      "description": "Run targeted QA, triage verified defects and repair approved in-scope findings, then re-verify. Use when both testing and fixes are explicitly requested.",
+      "sources": [
+        "G:qa",
+        "G:qa-only",
+        "M:diagnosing-bugs",
+        "P:bug-fix"
+      ],
+      "related": [
+        "qa-only",
+        "fix-bug",
+        "verify-change"
+      ]
+    },
+    {
+      "name": "test-audit",
+      "category": "Quality",
+      "tier": "specialist",
+      "mode": "read-only",
+      "activation": "task-matched",
+      "description": "Evaluate an existing test suite for meaningful coverage, brittleness, duplication and feedback cost. Use before test cleanup or improving a test strategy.",
+      "sources": [
+        "G:test-audit",
+        "M:tdd",
+        "T:sol-loop"
+      ],
+      "related": [
+        "write-tests",
+        "tdd",
+        "retro"
+      ]
+    },
+    {
+      "name": "design-review",
+      "category": "Quality",
+      "tier": "specialist",
+      "mode": "read-only",
+      "activation": "task-matched",
+      "description": "Review a proposed or existing user interface against product goals, design-system standards, usability and accessibility. Use for UX/design critique, not technical architecture review.",
+      "sources": [
+        "G:plan-design-review",
+        "G:design-review",
+        "P:visual-parity"
+      ],
+      "related": [
+        "verify-ui",
+        "prototype"
+      ]
+    },
+    {
+      "name": "verify-ui",
+      "category": "Quality",
+      "tier": "specialist",
+      "mode": "read-only",
+      "activation": "task-matched",
+      "description": "Verify a rendered interface against approved design and behavioral expectations across relevant states. Use for UI fixes, design implementation and visual parity.",
+      "sources": [
+        "P:visual-parity",
+        "G:qa-only",
+        "G:design-review"
+      ],
+      "related": [
+        "design-review",
+        "verify-change",
+        "qa-only"
+      ]
+    },
+    {
+      "name": "ci-audit",
+      "category": "Quality",
+      "tier": "specialist",
+      "mode": "read-only",
+      "activation": "task-matched",
+      "description": "Audit a CI pipeline for reliable quality gates, feedback speed, reproducibility and avoidable resource cost. Use when builds are slow, flaky or missing important checks.",
+      "sources": [
+        "G:ci-audit",
+        "M:retro",
+        "P:correct"
+      ],
+      "related": [
+        "test-audit",
+        "verify-change",
+        "improve-workflow"
+      ]
+    },
+    {
+      "name": "prepare-pr",
+      "category": "Delivery",
+      "tier": "core",
+      "mode": "scoped",
+      "activation": "task-matched",
+      "description": "Prepare a review-ready pull or merge request with scope, ticket links and verification evidence. Use when implementation is ready for review.",
+      "sources": [
+        "T:file-pr",
+        "M:pr",
+        "G:ship"
+      ],
+      "related": [
+        "code-review",
+        "verify-change",
+        "babysit-pr"
+      ]
+    },
+    {
+      "name": "babysit-pr",
+      "category": "Delivery",
+      "tier": "advanced",
+      "mode": "scoped",
+      "activation": "explicit",
+      "description": "Monitor an existing PR or MR through CI and review, classify blockers and assist with authorized fixes. Use when the user requests PR monitoring.",
+      "sources": [
+        "T:babysit-pr",
+        "P:babysit"
+      ],
+      "related": [
+        "prepare-pr",
+        "handoff"
+      ]
+    },
+    {
+      "name": "handoff",
+      "category": "Delivery",
+      "tier": "core",
+      "mode": "scoped",
+      "activation": "task-matched",
+      "description": "Transfer a task to another developer or agent with concise durable context and evidence; use at session boundaries, ownership changes or interrupted work.",
+      "sources": [
+        "M:handoff",
+        "T:takeover",
+        "T:catch-up",
+        "G:context-save"
+      ],
+      "related": [
+        "implement",
+        "prepare-pr"
+      ]
+    },
+    {
+      "name": "swarm",
+      "category": "Collaboration",
+      "tier": "advanced",
+      "mode": "scoped",
+      "activation": "explicit",
+      "description": "Distribute independent work across agents and consolidate verified results; use for parallelizable investigations or implementation slices.",
+      "sources": [
+        "P:swarm",
+        "M:implement-spec"
+      ],
+      "related": [
+        "implement-spec",
+        "compare-solutions"
+      ]
+    },
+    {
+      "name": "compare-solutions",
+      "category": "Collaboration",
+      "tier": "advanced",
+      "mode": "read-only",
+      "activation": "explicit",
+      "description": "Compare alternative designs or implementations against agreed criteria; use for consequential trade-offs or competing prototypes.",
+      "sources": [
+        "P:arena",
+        "P:architect",
+        "M:prototype"
+      ],
+      "related": [
+        "architect",
+        "prototype",
+        "council"
+      ]
+    },
+    {
+      "name": "how",
+      "category": "Collaboration",
+      "tier": "specialist",
+      "mode": "read-only",
+      "activation": "task-matched",
+      "description": "Explain how a subsystem or behavior works today using a source-backed walkthrough. Use for codebase exploration, onboarding or developer questions.",
+      "sources": [
+        "P:how",
+        "P:teach"
+      ],
+      "related": [
+        "why",
+        "bro"
+      ]
+    },
+    {
+      "name": "why",
+      "category": "Collaboration",
+      "tier": "specialist",
+      "mode": "read-only",
+      "activation": "task-matched",
+      "description": "Explain the rationale behind an engineering decision using ADRs, commits, PR discussions and approved documentation. Use for historical design questions.",
+      "sources": [
+        "P:why",
+        "M:domain-modeling"
+      ],
+      "related": [
+        "how",
+        "record-decision"
+      ]
+    },
+    {
+      "name": "bro",
+      "category": "Collaboration",
+      "tier": "specialist",
+      "mode": "read-only",
+      "activation": "task-matched",
+      "description": "Re-explain a technical answer in straightforward language without losing essential meaning. Use when explicitly requested or when the user asks for a simpler explanation.",
+      "sources": [
+        "P:bro",
+        "M:wait-what"
+      ],
+      "related": []
+    },
+    {
+      "name": "unslop",
+      "category": "Collaboration",
+      "tier": "specialist",
+      "mode": "read-only",
+      "activation": "task-matched",
+      "description": "Edit technical or professional prose to remove filler, vague AI phrasing and unnecessary repetition while preserving meaning. Use when polishing existing writing.",
+      "sources": [
+        "P:unslop",
+        "P:technical-writing"
+      ],
+      "related": [
+        "technical-writing",
+        "bro"
+      ]
+    },
+    {
+      "name": "automate-me",
+      "category": "Collaboration",
+      "tier": "advanced",
+      "mode": "scoped",
+      "activation": "explicit",
+      "description": "Propose a reusable personal or team workflow skill from recurring approved working practices. Use when explicitly asked to capture a workflow.",
+      "sources": [
+        "P:automate-me",
+        "P:reflect",
+        "M:writing-for-agents"
+      ],
+      "related": [
+        "evaluate-skill",
+        "audit-agent-instructions"
+      ]
+    },
+    {
+      "name": "technical-writing",
+      "category": "Collaboration",
+      "tier": "specialist",
+      "mode": "scoped",
+      "activation": "task-matched",
+      "description": "Write or revise actionable engineering documentation, RFCs, runbooks or PR notes for a specified audience. Use when documentation is the primary deliverable.",
+      "sources": [
+        "P:technical-writing",
+        "M:writing-for-agents",
+        "T:file-pr"
+      ],
+      "related": [
+        "unslop",
+        "update-context"
+      ]
+    },
+    {
+      "name": "research",
+      "category": "Collaboration",
+      "tier": "specialist",
+      "mode": "read-only",
+      "activation": "task-matched",
+      "description": "Investigate an engineering question using reliable primary sources and repository evidence; use for technical comparisons, unknown libraries or design questions.",
+      "sources": [
+        "M:research",
+        "P:why"
+      ],
+      "related": [
+        "architect",
+        "why"
+      ]
+    },
+    {
+      "name": "retro",
+      "category": "Improvement",
+      "tier": "core",
+      "mode": "read-only",
+      "activation": "task-matched",
+      "description": "Review a completed engineering task or period to identify actionable improvements in workflow, tools, checks and context. Use for session or sprint retrospectives.",
+      "sources": [
+        "M:retro",
+        "G:retro",
+        "P:reflect"
+      ],
+      "related": [
+        "prevent-recurrence",
+        "improve-workflow"
+      ]
+    },
+    {
+      "name": "prevent-recurrence",
+      "category": "Improvement",
+      "tier": "specialist",
+      "mode": "scoped",
+      "activation": "explicit",
+      "description": "Identify recurring engineering mistakes and propose durable safeguards that prevent or detect them. Use after repeated review or CI failures.",
+      "sources": [
+        "P:correct",
+        "M:retro",
+        "K:karpathy-guidelines"
+      ],
+      "related": [
+        "retro",
+        "improve-workflow"
+      ]
+    },
+    {
+      "name": "audit-agent-instructions",
+      "category": "Improvement",
+      "tier": "specialist",
+      "mode": "read-only",
+      "activation": "task-matched",
+      "description": "Audit agent-facing instructions for conflicts, bloat, stale claims and weak triggers; recommend improvements without silently weakening policy.",
+      "sources": [
+        "P:no-prose",
+        "M:writing-for-agents"
+      ],
+      "related": [
+        "evaluate-skill",
+        "improve-workflow"
+      ]
+    },
+    {
+      "name": "evaluate-skill",
+      "category": "Improvement",
+      "tier": "advanced",
+      "mode": "scoped",
+      "activation": "explicit",
+      "description": "Compare a skill or workflow against a baseline using controlled representative tasks and predefined success criteria. Use before adopting or revising important skills.",
+      "sources": [
+        "P:eval",
+        "G:eval-plan",
+        "M:writing-for-agents"
+      ],
+      "related": [
+        "automate-me",
+        "audit-agent-instructions"
+      ]
+    },
+    {
+      "name": "improve-workflow",
+      "category": "Improvement",
+      "tier": "advanced",
+      "mode": "scoped",
+      "activation": "explicit",
+      "description": "Turn validated retrospective findings into an approved workflow, context or guardrail improvement and assess its effect. Use for a bounded continuous-improvement initiative.",
+      "sources": [
+        "P:reflect",
+        "P:correct",
+        "P:no-prose",
+        "M:retro",
+        "G:retro"
+      ],
+      "related": [
+        "retro",
+        "prevent-recurrence",
+        "evaluate-skill"
+      ]
+    }
+  ]
+}

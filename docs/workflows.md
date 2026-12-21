@@ -1,0 +1,39 @@
+# SDLC workflows
+
+These are compositional recipes, not an executable orchestrator. A human can invoke the listed skills in sequence; an authorized harness may compose them. Each gate remains subject to repository policy. Invoke only the steps needed; never claim a skipped step ran.
+
+| Workflow | Ordered skills / gates | Exit condition |
+|---|---|---|
+| Repository onboarding | `onboard-repo` → optional `domain-modeling` / `create-verification-skill` | Approved context and verification pointers; missing facts recorded |
+| Backlog refinement | `triage` → `refine-ticket` → optional `grill-me` or `grill-with-docs` → `to-spec` | Ready requirement or explicitly blocked |
+| Standard feature | `plan-change` → `implement` (use `tdd` if appropriate) → `code-review` → `verify-change` → `prepare-pr` | Scoped diff, evidence, PR draft or explicitly authorized PR |
+| Large feature | `grill-with-docs` → `architect` → `blast-radius` → `to-spec` → `to-tickets` → `implement-spec` → review/verify | Verified dependency graph and integrated behavior |
+| Bug fix | `fix-bug` (optionally `diagnosing-bugs` and `tdd`) → `code-review` → `verify-change` → `prepare-pr` | Original failure now passes or a clearly reported blocker |
+| Refactor | `plan-change` → `refactor` → `code-review` → `verify-change` | Behavior preserved and structural value established |
+| UI implementation | `refine-ticket` → `design-review` if needed → `implement` → `verify-ui` → `code-review` | Interaction and visual evidence against approved design |
+| Independent QA | `qa-only` → `verify-change` for acceptance criteria | QA report; no product edits |
+| Architecture / RFC | `grill-with-docs` → `architect` → `blast-radius` → optional `interrogate` / `council` → `record-decision` | Owner-approved decision or explicit open questions |
+| PR lifecycle | `prepare-pr` → optional `babysit-pr` → human/Git-host merge gate | Head-specific CI and required approvals; no automatic merge |
+| Context maintenance | `audit-context` → `update-context` / `record-decision` / `update-glossary` | Approved minimal documentation delta |
+| Continuous improvement | `retro` → `prevent-recurrence` / `audit-agent-instructions` → `evaluate-skill` → `improve-workflow` | Validated proposal or approved improvement |
+
+## Risk profiles
+
+| Gate | Lightweight | Standard | High assurance |
+|---|---|---|---|
+| Scope / acceptance | Required | Required | Required |
+| Technical plan | Brief if needed | Required | Required with alternatives and impact |
+| Relevant testing / verification | Required | Required | Required plus boundary/failure/rollback cases |
+| Independent review | Policy/risk-based | Recommended/required by policy | Required; relevant specialists when available |
+| Human and CI gates | Always follow policy | Always follow policy | Always follow policy |
+
+Risk is about impact, data, contracts, ownership, reversibility and rollout—not diff size. No profile may skip a mandatory gate.
+
+## Delivery modes (design only)
+
+- Local: code/test changes only within requested scope; no remote action.
+- For review: explicit permission to create/update a task branch or PR. Stop before merge.
+- Merge: not implemented as a v0.1 skill. A later release must require explicit scoped authorization, current-head required checks, human approvals, normal branch protections, audit evidence, timeouts and cancellation.
+- Deploy: not implemented. Needs separate deployment authorization, environment controls and rollback verification.
+
+`babysit-pr` can observe an existing PR; it is never an implicit grant to close or merge it. If watchers are unavailable, it reports a one-time status only.
