@@ -2,7 +2,7 @@
 name: tdd
 description: Drive implementation using a red-green-refactor loop at policy-approved public behavior seams. Use for test-first features or bug fixes.
 metadata:
-  version: 0.1.0-draft
+  version: 0.1.1-draft
   category: development
   tier: core
   activation: explicit
@@ -28,7 +28,7 @@ Only perform local or external changes within separately granted task scope. Exp
 
 ## Workflow
 
-1. Identify the observable behavior and appropriate test layer using project policy. Confirm consequential new seams; do not ask for already agreed routine ones.
+1. Identify the observable behavior and appropriate test layer using project policy. Confirm consequential new seams; do not ask for already agreed routine ones. If test-driven work exposes a consequential architectural choice or ADR conflict, follow implement's ADR checkpoint before changing dependent production code; when implement is unavailable, report the candidate and route to record-decision if authorized. Routine test decisions need no ADR.
 2. Write a focused failing test for one behavior. Run it and verify it fails for the expected reason, not broken setup.
 3. Make the smallest production change needed to satisfy the test. Run the focused test and relevant existing coverage.
 4. Refactor only when it improves the code without changing behavior. Avoid implementation-coupled assertions, excessive mocking and tautologies.
@@ -47,7 +47,7 @@ Unknown testing policy for consequential work, environment cannot execute requir
 
 ## Related skills
 
-`write-tests`, `fix-bug`, `implement`. Invoke if available and authorized; otherwise use the instructions above.
+`write-tests`, `fix-bug`, `implement`, `record-decision`. Invoke if available and authorized; otherwise use the instructions above.
 
 ## Provenance
 

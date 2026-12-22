@@ -27,6 +27,14 @@ For multiple bounded contexts, use `GLOSSARY-MAP.md` to point to context-specifi
 
 A conflict between authoritative sources requires escalation, not automatic selection of the newest file. An implementation observation is not an approved ADR. A skill cannot grant tool permissions; the harness and Git host enforce those independently.
 
+## ADR lifecycle
+
+Discover the authoritative ADR source, scope, numbering convention and decision owner during onboarding. Preserve existing layouts; if none exists, propose a lazy `docs/adr/NNNN-short-title.md` convention. An externally maintained decision is linked rather than copied. If decision ownership or policy is unknown, state that rather than treating a conversation, implementation or tool output as approval.
+
+During planning, implementation and review, reuse relevant accepted ADRs and identify consequential new or superseding choices. Default eligibility: meaningful reversal cost, rationale worth preserving, and a genuine trade-off; project policy takes precedence. Read-only skills report candidates; `record-decision` is the canonical drafting and writing skill. If it is unavailable, return a proposal and report the gap. Only create or update files within authorized scope. Proposed and Rejected records are not active policy; mark Accepted only with traceable owner approval. Approval of a design is distinct from permission to write/publish or confirmation that it has been implemented. Preserve original rationale when superseding decisions. Recheck sequential identifiers before PR publication; do not overwrite an existing record.
+
+Do not require an ADR for routine edits. Pause only work that depends on an unresolved consequential decision. Required documentation is a readiness gate when team policy says so; optional gaps remain recommendations.
+
 ## Verification setup
 
 Discover commands, test layers and CI from the actual repo. Prefer existing harnesses. Document safe test environments, fixtures, resource ownership, required checks and source authority. Use `create-verification-skill` and `maintain-verification-skill` only where useful; no empty scaffold is required.

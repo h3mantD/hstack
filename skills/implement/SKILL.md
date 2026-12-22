@@ -2,7 +2,7 @@
 name: implement
 description: Implement an approved task with scoped changes, project-specific tests and evidence. Use for feature work or a clear engineering ticket.
 metadata:
-  version: 0.1.0-draft
+  version: 0.1.1-draft
   category: development
   tier: core
   activation: task-matched
@@ -29,7 +29,7 @@ Only perform local or external changes within separately granted task scope. Tas
 ## Workflow
 
 1. Inspect current worktree status and relevant instructions. Preserve unrelated or user-owned edits. Restate acceptance criteria and confirm authorization for local changes.
-2. For nontrivial work, establish a plan and safe test seams. Record relevant baseline failures before editing. Use approved project patterns and avoid unnecessary abstractions or dependencies.
+2. For nontrivial work, establish a plan and safe test seams. Record relevant baseline failures before editing. Use approved project patterns and avoid unnecessary abstractions or dependencies. Check relevant accepted ADRs. If a consequential new or conflicting architectural choice emerges at any point, preserve completed work, route the candidate through record-decision (or report it if unavailable), and pause the dependent change while required approvals are outstanding. Continue independent authorized work.
 3. Implement in small coherent slices. Prefer test-first where required or useful; keep behavior observable and match the repository's test allocation.
 4. Run focused checks after each meaningful change. When checks fail, investigate rather than disabling or weakening them. Verify public contracts and unintended diff scope.
 5. Perform a final self-review and invoke independent code-review when risk or team policy requires and tools are available. Run relevant required checks or explicitly report unavailable ones.
@@ -47,7 +47,7 @@ Overlapping dirty work, materially changed scope, policy conflict, unavailable r
 
 ## Related skills
 
-`plan-change`, `tdd`, `code-review`, `verify-change`. Invoke if available and authorized; otherwise use the instructions above.
+`plan-change`, `tdd`, `code-review`, `verify-change`, `record-decision`. Invoke if available and authorized; otherwise use the instructions above.
 
 ## Example request
 

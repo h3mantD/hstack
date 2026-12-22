@@ -2,7 +2,7 @@
 name: handoff
 description: Transfer a task to another developer or agent with concise durable context and evidence; use at session boundaries, ownership changes or interrupted work.
 metadata:
-  version: 0.1.0-draft
+  version: 0.1.1-draft
   category: delivery
   tier: core
   activation: task-matched
@@ -29,7 +29,7 @@ Only perform local or external changes within separately granted task scope. Tas
 ## Workflow
 
 1. Record timestamp, task goal, scope, exact branch/head and dirty-worktree state. Identify owners and avoid claiming uncommitted work is captured when it is not.
-2. Summarize approved decisions, relevant context pointers, completed work, rejected approaches and remaining tasks. Link authoritative artifacts rather than copying them.
+2. Summarize approved decisions, relevant ADR links, completed work, rejected approaches and remaining tasks. Identify pending ADR candidates, owner approvals and work blocked by them; link authoritative artifacts rather than copying them.
 3. List checks executed with results, blockers, known risks and one clear next action. Redact secrets and sensitive transcript details.
 4. When receiving a handoff, independently verify live branch, PR, issue and relevant policy state before continuing. Preserve contributor credit and unrelated work.
 5. Save or share the handoff only at an authorized location; do not close, rebase, push or merge merely to catch up.

@@ -2,7 +2,7 @@
 name: code-review
 description: Review a scoped diff for specification compliance, correctness, repository standards and realistic risks; use before submitting a change or reviewing a PR.
 metadata:
-  version: 0.1.0-draft
+  version: 0.1.1-draft
   category: quality
   tier: core
   activation: task-matched
@@ -30,14 +30,14 @@ Read-only with respect to product code, canonical documentation and remote state
 
 1. Pin the review scope and exact base/head (include working-tree changes if requested). Read the originating requirement and applicable standards; mark a missing spec rather than inventing intent.
 2. Review in two independent dimensions: requirements/behavior and engineering correctness/standards. Add focused specialists only when risk justifies it and authorized tools exist.
-3. Inspect surrounding callers and test coverage. Assess correctness, security and data handling, compatibility, maintainability and credible performance concerns in scope.
+3. Inspect surrounding callers and test coverage. Assess correctness, security and data handling, compatibility, maintainability and credible performance concerns in scope. Compare consequential architectural changes with applicable accepted ADRs. Flag conflicts, unapproved decisions and missing required records with evidence; recommend record-decision without editing documentation. Distinguish a required gate from an optional documentation recommendation.
 4. Substantiate each finding with precise source evidence, a safe reproducible check or conclusive static reasoning. Distinguish proven defects from risks needing confirmation; redact sensitive outputs.
 5. Deduplicate findings, prioritize blockers and significant defects, and avoid personal style preferences or unrequested scope expansion. Do not fix files or post review comments by default.
 6. Report verdict, severity, file/location, expected vs actual, evidence and suggested resolution; identify checks not run. Re-review changed commits when relevant.
 
 ## Output and completion criteria
 
-Review verdict (approve recommendation / changes needed / inconclusive); structured findings, risks and coverage gaps bound to the reviewed revision.
+Review verdict (approve recommendation / changes needed / inconclusive); structured findings, risks, relevant ADR gaps/conflicts and coverage gaps bound to the reviewed revision.
 
 Completion requires the relevant steps to be performed or explicitly marked not applicable, blocked or not run. Return the evidence and unresolved items.
 
@@ -47,7 +47,7 @@ Missing diff, unresolved intent for spec review, inaccessible context or mandato
 
 ## Related skills
 
-`interrogate`, `council`, `verify-change`, `blast-radius`. Invoke if available and authorized; otherwise use the instructions above.
+`interrogate`, `council`, `verify-change`, `blast-radius`, `record-decision`. Invoke if available and authorized; otherwise use the instructions above.
 
 ## Example request
 

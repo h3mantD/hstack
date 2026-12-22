@@ -2,7 +2,7 @@
 name: domain-modeling
 description: Develop or refine a shared domain language and bounded contexts; use for terminology conflicts, business invariants and domain design discussions.
 metadata:
-  version: 0.1.0-draft
+  version: 0.1.1-draft
   category: context
   tier: specialist
   activation: task-matched
@@ -32,7 +32,7 @@ Only perform local or external changes within separately granted task scope. Tas
 2. Identify overloaded terms, ambiguous relationships and competing meanings. Use representative business scenarios and edge cases to test the proposed vocabulary.
 3. Distinguish domain terminology from implementation detail. Check claims against source behavior, but flag discrepancies rather than assuming code is the intended rule.
 4. Ask domain owners only for unresolved business decisions. Propose canonical names, short definitions, relationships, aliases and examples where useful.
-5. With approval, create or update the appropriate glossary lazily. Record consequential trade-offs separately as ADRs; preserve context boundaries.
+5. With approval, create or update the appropriate glossary lazily. Identify consequential architectural trade-offs separately from glossary entries; reference existing ADRs or route new and superseding candidates through record-decision. If unavailable, return the candidate with its evidence and approval needs. Preserve context boundaries.
 6. Report resolved terms, disputed terms, invariant questions and any implementation or documentation follow-ups.
 
 ## Output and completion criteria

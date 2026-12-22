@@ -2,7 +2,7 @@
 name: architect
 description: Design technical interfaces, state ownership, data flow and module boundaries before substantial implementation. Use for architectural choices or shared contracts.
 metadata:
-  version: 0.1.0-draft
+  version: 0.1.1-draft
   category: planning
   tier: specialist
   activation: task-matched
@@ -32,11 +32,11 @@ Read-only with respect to product code, canonical documentation and remote state
 2. For meaningful choices, compare viable designs using actual callers, state ownership, change cost and testing seams. Prefer the simplest design meeting the constraints; avoid speculative flexibility.
 3. Describe selected data shapes, contracts, module boundaries and dependencies. Address relevant operational concerns such as migrations, rollout and recovery.
 4. State the trade-offs and rejected alternatives. Use a small prototype when an empirical question can settle the choice safely.
-5. Identify decisions that require approval, especially cross-team contracts or deviations from ADRs. Return a proposal, not an implementation.
+5. Identify decisions that require approval, especially cross-team contracts or deviations from ADRs. Classify each consequential new choice as an ADR candidate, reference relevant existing decisions, and return rationale, alternatives, affected scope and approval needs. Recommend record-decision for new or superseding records; do not write ADRs in this read-only skill. Return a proposal, not an implementation.
 
 ## Output and completion criteria
 
-Technical design, alternatives and trade-offs, test seams, risk and approval needs.
+Technical design, alternatives and trade-offs, test seams, risk, relevant ADR references, candidates and approval needs.
 
 Completion requires the relevant steps to be performed or explicitly marked not applicable, blocked or not run. Return the evidence and unresolved items.
 

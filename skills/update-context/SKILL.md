@@ -2,7 +2,7 @@
 name: update-context
 description: Synchronize approved engineering documentation with a verified change; use after modifying architecture, domain behavior, test setup or operational procedures.
 metadata:
-  version: 0.1.0-draft
+  version: 0.1.1-draft
   category: context
   tier: specialist
   activation: explicit
@@ -30,7 +30,7 @@ Only perform local or external changes within separately granted task scope. Exp
 
 1. Review the accepted change and determine which documented statements it actually affects.
 2. Identify the authoritative owner and source for each item; preserve historical records and link rather than duplicate externally managed material.
-3. Prepare a minimal diff with sources. Update current instructions, glossary or runbook only where justified. Supersede accepted ADRs with new approved decisions instead of rewriting history.
+3. Prepare a minimal diff with sources. Update current instructions, glossary or runbook only where justified. Route new, superseding or status-changing ADRs through record-decision; do not rewrite accepted rationale. If the skill is unavailable, report the decision change for follow-up instead of inventing a competing ADR-writing flow.
 4. Mark uncertain or unapproved statements as proposed and surface conflicts to the owner. Never convert observed legacy behavior into policy without evidence.
 5. Apply authorized local edits only; external wiki or tracker updates require explicit permission. Validate links and record what remains unsynchronized.
 

@@ -10,3 +10,4 @@
 ## Acceptance-criteria verification matrix
 ## Compatibility, rollout and rollback
 ## Required approvals and unresolved decisions
+- Relevant existing ADRs / new or superseding candidates (if applicable):

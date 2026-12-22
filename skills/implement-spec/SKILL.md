@@ -2,7 +2,7 @@
 name: implement-spec
 description: Coordinate implementation of an approved specification and dependency graph across isolated workstreams; use when a large task exceeds one agent context.
 metadata:
-  version: 0.1.0-draft
+  version: 0.1.1-draft
   category: development
   tier: advanced
   activation: explicit
@@ -30,8 +30,8 @@ Only perform local or external changes within separately granted task scope. Exp
 
 1. Validate the graph, blocking edges and acceptance criteria. Select serial execution if dependencies or shared writes make parallelism unsafe.
 2. Confirm the integration base, worktree isolation, work ownership and allowed operations. Do not grant delegates permissions beyond the parent task.
-3. Dispatch only ready tickets with scoped files/contracts, context pointers, success criteria and bounded resources. Keep one owner for shared mutable state.
-4. Collect artifacts and check each result independently. Integrate authorized changes using the agreed strategy, rerun tests and re-evaluate the ready frontier.
+3. Dispatch only ready tickets with scoped files/contracts, context pointers, success criteria and bounded resources. Require workers to report consequential new ADR candidates or conflicts before implementing dependent changes; pause those slices while required approvals are outstanding. Keep one owner for shared mutable state and decision records.
+4. Collect artifacts and check each result independently. The coordinator consolidates reported ADR candidates and routes them through record-decision (or reports the missing skill); do not let workers independently allocate conflicting ADR IDs. Integrate only authorized changes, rerun tests and re-evaluate the ready frontier.
 5. After all slices, verify end-to-end behavior, review spec coverage and report unresolved tickets. Revalidate latest commit before delivery.
 6. If delegation or integration tooling is unavailable, propose a sequential plan instead of pretending parallel work occurred.
 
@@ -47,7 +47,7 @@ Unsafe worktree overlap, changed contract, missing capability, blocked integrati
 
 ## Related skills
 
-`to-tickets`, `swarm`, `implement`, `verify-change`. Invoke if available and authorized; otherwise use the instructions above.
+`to-tickets`, `swarm`, `implement`, `verify-change`, `record-decision`. Invoke if available and authorized; otherwise use the instructions above.
 
 ## Provenance
 

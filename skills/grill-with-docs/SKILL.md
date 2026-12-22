@@ -2,7 +2,7 @@
 name: grill-with-docs
 description: Run a structured grilling session informed by the domain glossary, architectural decisions and existing engineering docs; capture confirmed terminology and decisions as the design evolves.
 metadata:
-  version: 0.1.0-draft
+  version: 0.1.1-draft
   category: planning
   tier: core
   activation: explicit
@@ -31,8 +31,8 @@ Only perform local or external changes within separately granted task scope. Exp
 1. Find the relevant glossary, ADRs, requirements, current behavior and documented constraints before interviewing.
 2. Apply grill-me: ask dependency-ordered material decision questions, with a recommendation for each. Retrieve facts independently when possible.
 3. Apply domain-modeling: challenge overloaded terms, compare business examples against known invariants, and resolve contradictions with documented decisions.
-4. Track confirmed decisions separately from unresolved or inferred ones. Draft glossary entries and ADRs for real decisions; avoid creating empty files or duplicating external authoritative docs.
-5. Request approval before changing canonical documentation or marking an ADR accepted. Write only authorized local updates and link external sources.
+4. Track confirmed decisions separately from unresolved or inferred ones. Reference existing ADRs and identify consequential new or superseding decision candidates. Route ADR proposals, approval and writes through record-decision; if unavailable, return a proposal and report the missing skill. Avoid duplicate records.
+5. Confirm documentation scope and decision-owner approval where not already established. Write authorized glossary updates only; use record-decision for ADR writes and link external sources. Do not implement unresolved decisions.
 6. Summarize the agreed design and documentation diff. Leave implementation to a separate authorized task.
 
 ## Output and completion criteria

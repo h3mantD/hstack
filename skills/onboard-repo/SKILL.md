@@ -2,7 +2,7 @@
 name: onboard-repo
 description: Discover an existing repository and establish its minimal engineering context and agent configuration. Use when onboarding a repository or setting up skills for the first time.
 metadata:
-  version: 0.1.0-draft
+  version: 0.1.1-draft
   category: context
   tier: core
   activation: explicit
@@ -32,8 +32,8 @@ Only perform local or external changes within separately granted task scope. Exp
 2. Map domain boundaries from business vocabulary and ownership, not folder names alone. Default to a single context unless evidence supports several.
 3. Find authoritative design records, glossaries, coding standards, test policies and owner-approved external documentation. Classify evidence as documented, observed, inferred, conflicting or unknown.
 4. Discover commands from the repository. Check whether they are safe and available; ask before provisioning, installing dependencies, running services or accessing restricted resources.
-5. Propose a minimal layout and preview changes. Respect existing file names and external systems of record. Offer a glossary seeded only with confirmed domain terms; create an ADR only for a documented decision with verified rationale, or a proposed ADR clearly labeled for approval.
-6. After approval, create missing useful files from the templates; update the existing agent instruction entry point in place. Never replace unrelated instructions. Establish links to tracker, domain and verification conventions.
+5. Propose a minimal layout and preview changes. Respect existing file names and external systems of record. Confirm ADR destination (including bounded-context scope), decision-owner/approval convention and numbering if applicable; distinguish unknowns from approved policy. Offer a glossary seeded only with confirmed terms. Route useful historical decisions or new ADR proposals through record-decision; never infer accepted rationale from code.
+6. After approval, create missing useful files from the templates; update the existing agent instruction entry point in place. Never replace unrelated instructions. Establish links to tracker, domain and verification conventions, including the ADR checkpoint. Record an intended ADR location as a convention even if the first ADR directory does not yet exist; do not add broken links or empty ADRs.
 7. Check that references resolve and rerun the inventory; report created, updated, reused and deferred items. A second run should propose no changes if evidence is unchanged.
 
 ## Output and completion criteria
@@ -48,7 +48,7 @@ Conflicting authoritative rules; unavailable mandatory context; unconfirmed doma
 
 ## Related skills
 
-`domain-modeling`, `audit-context`, `create-verification-skill`. Invoke if available and authorized; otherwise use the instructions above.
+`domain-modeling`, `audit-context`, `create-verification-skill`, `record-decision`. Invoke if available and authorized; otherwise use the instructions above.
 
 ## Example request
 
@@ -68,4 +68,4 @@ Use the [context starter](assets/context-starter.md) as the inventory and approv
 - [Testing guidance](assets/testing.md)
 - [Verification guidance](assets/verification.md)
 
-For the first confirmed glossary entry or approved ADR, use `update-glossary` or `record-decision` if installed; otherwise follow the corresponding existing repository convention.
+For the first confirmed glossary entry, use `update-glossary` if available or the approved repository convention. Route ADR creation through `record-decision`; if unavailable, return a decision proposal and note the missing skill rather than inventing a second ADR-writing workflow.

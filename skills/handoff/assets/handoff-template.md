@@ -5,7 +5,8 @@
 - Branch / head / worktree:
 - Scope and source references:
 - Completed work:
-- Decisions and rejected approaches:
+- Decisions, ADR references and rejected approaches:
+- Pending ADR candidates / owner approvals / dependent work (if applicable):
 - Verification evidence:
 - Blockers and unverified items:
 - Next action:

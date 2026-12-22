@@ -2,7 +2,8 @@
 
 - Status: Proposed / Accepted / Superseded / Rejected
 - Date:
-- Decision owner:
+- Decision owner / scope:
+- Acceptance evidence (if accepted):
 - Related decisions and sources:
 
 ## Context
@@ -11,6 +12,7 @@
 ## Rationale and trade-offs
 ## Consequences and compatibility
 ## Verification / rollout
+- Implementation status (separate from decision status):
 ## Supersedes / superseded by
 
-Do not mark Accepted without decision-owner approval. Do not invent historical rationale.
+Do not mark Accepted without traceable decision-owner approval. Proposed records do not authorize implementation. Preserve superseded rationale; do not invent historical rationale.

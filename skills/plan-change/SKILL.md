@@ -2,7 +2,7 @@
 name: plan-change
 description: Prepare a risk-proportionate implementation plan for an understood requirement; use before a nontrivial feature, bug fix or refactor.
 metadata:
-  version: 0.1.0-draft
+  version: 0.1.1-draft
   category: planning
   tier: core
   activation: task-matched
@@ -32,12 +32,12 @@ Read-only with respect to product code, canonical documentation and remote state
 2. Classify change risk using data sensitivity, public contracts, migration, reversibility and affected consumers; do not use line count alone.
 3. Trace current implementation, existing patterns and approved decisions. For substantial boundary changes, use architect and blast-radius if available.
 4. Choose the smallest complete approach. Split independently verifiable work, note blockers and shared-state constraints, and state testing/rollback needs where relevant.
-5. Specify evidence required for completion, required approvals and unavailable checks. For low-risk work, keep the plan short.
+5. Specify evidence required for completion, required approvals and unavailable checks. Apply the repository ADR convention: reference existing decisions, identify new or superseding candidates for consequential choices, and recommend record-decision before dependent work. Include rationale, alternatives and approval needs for candidates; do not write ADRs while planning. For low-risk work, keep the plan short.
 6. Present the plan with risks, assumptions and decision points. Do not edit product code or create remote artifacts as part of planning.
 
 ## Output and completion criteria
 
-Risk classification, ordered plan, affected areas, test/verification matrix, rollout needs and open decisions.
+Risk classification, ordered plan, affected areas, test/verification matrix, rollout needs and open decisions, including relevant ADR references or candidates when applicable.
 
 Completion requires the relevant steps to be performed or explicitly marked not applicable, blocked or not run. Return the evidence and unresolved items.
 
@@ -47,7 +47,7 @@ Unclear requirement, policy conflict, missing critical evidence or unapproved hi
 
 ## Related skills
 
-`refine-ticket`, `architect`, `blast-radius`, `to-tickets`. Invoke if available and authorized; otherwise use the instructions above.
+`refine-ticket`, `architect`, `blast-radius`, `to-tickets`, `record-decision`. Invoke if available and authorized; otherwise use the instructions above.
 
 ## Example request
 

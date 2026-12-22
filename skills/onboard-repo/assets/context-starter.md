@@ -6,7 +6,7 @@ Use only approved sections. Prefer references to existing authoritative material
 - Repository / owner:
 - Domain context(s):
 - Authoritative engineering docs:
-- Approved architecture / ADRs:
+- Approved architecture / ADRs (authority, destination, decision owner/approval and naming convention):
 - Issue tracker and existing workflow:
 - Test layers and discovered commands:
 - CI and required approvals:

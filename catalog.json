@@ -1,5 +1,5 @@
 {
-  "release": "0.1.0-draft",
+  "release": "0.1.1-draft",
   "status": "draft",
   "skills": [
     {
@@ -18,7 +18,8 @@
       "related": [
         "domain-modeling",
         "audit-context",
-        "create-verification-skill"
+        "create-verification-skill",
+        "record-decision"
       ]
     },
     {
@@ -90,7 +91,7 @@
     {
       "name": "record-decision",
       "category": "Context",
-      "tier": "specialist",
+      "tier": "core",
       "mode": "scoped",
       "activation": "explicit",
       "description": "Prepare or record an architecture decision with alternatives, rationale and consequences. Use for consequential, durable engineering choices.",
@@ -310,7 +311,8 @@
         "refine-ticket",
         "architect",
         "blast-radius",
-        "to-tickets"
+        "to-tickets",
+        "record-decision"
       ]
     },
     {
@@ -347,7 +349,8 @@
         "plan-change",
         "tdd",
         "code-review",
-        "verify-change"
+        "verify-change",
+        "record-decision"
       ]
     },
     {
@@ -365,7 +368,8 @@
         "to-tickets",
         "swarm",
         "implement",
-        "verify-change"
+        "verify-change",
+        "record-decision"
       ]
     },
     {
@@ -402,7 +406,8 @@
       "related": [
         "diagnosing-bugs",
         "tdd",
-        "verify-change"
+        "verify-change",
+        "record-decision"
       ]
     },
     {
@@ -420,7 +425,8 @@
       "related": [
         "codebase-design",
         "blast-radius",
-        "verify-change"
+        "verify-change",
+        "record-decision"
       ]
     },
     {
@@ -438,7 +444,8 @@
       "related": [
         "write-tests",
         "fix-bug",
-        "implement"
+        "implement",
+        "record-decision"
       ]
     },
     {
@@ -494,7 +501,8 @@
         "interrogate",
         "council",
         "verify-change",
-        "blast-radius"
+        "blast-radius",
+        "record-decision"
       ]
     },
     {
@@ -674,7 +682,8 @@
       "related": [
         "code-review",
         "verify-change",
-        "babysit-pr"
+        "babysit-pr",
+        "record-decision"
       ]
     },
     {

@@ -1,6 +1,6 @@
 # HStack — Engineering Skills
 
-> **v0.1.0-draft · Initial draft** — static checks passed; not a runtime-tested plugin or production release.
+> **v0.1.1-draft · ADR lifecycle update** — static checks passed; not a runtime-tested plugin or production release.
 
 Portable, team-oriented engineering skills for an existing software development lifecycle. Use individual skills or compose them into risk-based workflows. No proprietary coding harness, tracker, model, or technology stack is assumed.
 
@@ -14,11 +14,12 @@ Portable, team-oriented engineering skills for an existing software development 
 - [Evaluation cases](evals/scenarios.md) — planned behavioral tests; **not executed**.
 - [Provenance and licensing](docs/provenance.md) — upstream references and licensing limitations.
 
-## Default pilot: 13 skills
+## Default pilot: 14 skills
 
 | Skill | Use it for |
 |---|---|
 | [onboard-repo](skills/onboard-repo/SKILL.md) | Discover an existing repository and establish its minimal engineering context and agent configuration. Use when onboarding a repository or setting up skills for the first time. |
+| [record-decision](skills/record-decision/SKILL.md) | Prepare or record an architecture decision with alternatives, rationale and consequences. Use for consequential, durable engineering choices. |
 | [grill-me](skills/grill-me/SKILL.md) | Interview the user to resolve consequential choices in a plan, idea or design. Use when the user explicitly asks to be grilled or wants to sharpen their thinking. |
 | [grill-with-docs](skills/grill-with-docs/SKILL.md) | Run a structured grilling session informed by the domain glossary, architectural decisions and existing engineering docs; capture confirmed terminology and decisions as the design evolves. |
 | [refine-ticket](skills/refine-ticket/SKILL.md) | Turn an existing ticket or request into implementation-ready requirements and observable acceptance criteria. Use during backlog refinement or when a ticket is unclear. |
@@ -32,7 +33,7 @@ Portable, team-oriented engineering skills for an existing software development 
 | [handoff](skills/handoff/SKILL.md) | Transfer a task to another developer or agent with concise durable context and evidence; use at session boundaries, ownership changes or interrupted work. |
 | [retro](skills/retro/SKILL.md) | Review a completed engineering task or period to identify actionable improvements in workflow, tools, checks and context. Use for session or sprint retrospectives. |
 
-The catalog also includes 33 on-demand specialist skills and 8 advanced skills. Do not enable all skills globally by default. Choose only what the team's workflow needs.
+The catalog also includes 32 on-demand specialist skills and 8 advanced skills. Do not enable all skills globally by default. Choose only what the team's workflow needs.
 
 ## Usage
 

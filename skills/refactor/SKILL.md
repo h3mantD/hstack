@@ -2,7 +2,7 @@
 name: refactor
 description: Improve code structure while preserving observable behavior and compatibility. Use for scoped cleanup, module restructuring or incremental modernization.
 metadata:
-  version: 0.1.0-draft
+  version: 0.1.1-draft
   category: development
   tier: specialist
   activation: task-matched
@@ -30,7 +30,7 @@ Only perform local or external changes within separately granted task scope. Tas
 
 1. Pin existing observable behavior with existing or new characterization checks. Record relevant baselines before moving code.
 2. Describe the concrete structural problem, target shape and why the change improves locality, clarity or maintainability. Keep routine feature/bug work separate.
-3. Check consumers and compatibility. Prefer incremental migration and retain old interfaces when required by deployment or public contract; avoid speculative layers.
+3. Check consumers, compatibility and relevant accepted ADRs. At any point a durable new boundary, state-ownership or compatibility decision may warrant an ADR even when behavior is preserved. Route such candidates through record-decision (or report them if unavailable) and pause dependent work while required approvals are outstanding. Prefer incremental migration and retain old interfaces when required by deployment or public contract; avoid speculative layers.
 4. Move in small behavior-preserving steps, running focused checks. Do not change business behavior, remove unrelated comments or perform broad formatting churn.
 5. Verify equivalence on appropriate surfaces and inspect affected callers. Compare before/after complexity using concrete examples, not line count alone.
 6. Report structural benefits, preserved contracts, verification and follow-up proposals.
@@ -47,7 +47,7 @@ No behavior baseline for risky change, hidden behavior change, unapproved contra
 
 ## Related skills
 
-`codebase-design`, `blast-radius`, `verify-change`. Invoke if available and authorized; otherwise use the instructions above.
+`codebase-design`, `blast-radius`, `verify-change`, `record-decision`. Invoke if available and authorized; otherwise use the instructions above.
 
 ## Provenance
 

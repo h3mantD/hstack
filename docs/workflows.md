@@ -17,6 +17,10 @@ These are compositional recipes, not an executable orchestrator. A human can inv
 | Context maintenance | `audit-context` → `update-context` / `record-decision` / `update-glossary` | Approved minimal documentation delta |
 | Continuous improvement | `retro` → `prevent-recurrence` / `audit-agent-instructions` → `evaluate-skill` → `improve-workflow` | Validated proposal or approved improvement |
 
+## Architecture decision checkpoint
+
+Apply during planning, implementation (including bug fixes, refactors and integration), review and PR preparation. Identify relevant accepted ADRs and consequential new or superseding choices. Report candidates with rationale, alternatives, scope and approval needs. `record-decision` owns ADR creation and status changes; read-only skills do not write ADRs. Use the existing decision record if it already covers the change. Pause dependent work when the decision remains unapproved; continue independent authorized work. If the recording skill is unavailable, return the candidate instead of silently skipping it. In PR preparation, link applicable decisions and flag missing policy-required records or unresolved approvals. No new ADR is required for a routine change. See [project context](project-context.md#adr-lifecycle).
+
 ## Risk profiles
 
 | Gate | Lightweight | Standard | High assurance |

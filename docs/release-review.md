@@ -1,8 +1,10 @@
-# Release review — v0.1.0-draft
+# Release review — v0.1.1-draft (proposed)
+
+The ADR lifecycle update proposes 14 core, 32 specialist and 8 advanced skills (54 total). `record-decision` moves into the pilot pack. The original approval below applies to v0.1.0-draft; this revision is pending owner review. No runtime evaluation has been performed.
 
 ## Approved scope
 
-54 Markdown skill definitions: 13 core, 33 specialist, 8 advanced. This is an initial draft, not a claim that all skills improve outcomes. The core tier is the suggested first pilot; specialists are optional; advanced skills require capable harnesses and explicit permission. Default install should not enable the entire catalog.
+Original v0.1.0 approval: 54 Markdown skill definitions: 13 core, 33 specialist, 8 advanced. This is an initial draft, not a claim that all skills improve outcomes. The core tier is the suggested first pilot; specialists are optional; advanced skills require capable harnesses and explicit permission. Default install should not enable the entire catalog.
 
 ## Naming and consolidation
 
