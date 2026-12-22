@@ -1,5 +1,7 @@
 PASS: 54 skill files, catalog consistency, metadata, required sections, related skills and local Markdown links.
 No runtime tests, model evaluations, upstream licensing clearance, or client installation checks were performed.
-PASS: proposed tier counts (14 core, 32 specialist, 8 advanced); all 54 canonical names preserved.
+PASS: approved v0.1.1 tier counts (14 core, 32 specialist, 8 advanced); all 54 canonical names preserved.
 PASS: catalog related-skill lists match SKILL.md references.
-Owner approval of this revision and behavioral/client tests remain pending.
+Owner approved the ADR revision; behavioral/client tests remain pending.
+
+Documentation update (2026-12-22): upstream CLI syntax and agent identifiers reviewed; local documentation links, core selection and catalog counts checked against the pinned repository tree. Skill definitions and catalog.json are unchanged. The prior Python validator output above is historical; the documentation update does not rerun client installs or behavioral evaluations.

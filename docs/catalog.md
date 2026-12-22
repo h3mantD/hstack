@@ -2,6 +2,8 @@
 
 **Core** = suggested pilot. **Specialist** = opt in per role/task. **Advanced** = explicit invocation plus confirmed runtime capability and budget. Activation is advisory: explicit means requested by name or an authorized workflow; task-matched means relevant to the requested task. Scoped means edits only where separately granted. Read-only refers to canonical files and remote state, not a grant to access all data.
 
+Current distribution: **54 total — 14 core, 32 specialist, 8 advanced.** Use the [installation guide](installation.md#core-pack-recommended) to install the recommended pilot or select individual skills. See [getting started](getting-started.md) for a first-task walkthrough.
+
 ## Context
 
 | Skill | Tier | Activation | Scope | Responsibility | Conceptual sources |

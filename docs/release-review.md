@@ -1,10 +1,10 @@
-# Release review — v0.1.1-draft (proposed)
+# Release review — v0.1.1-draft
 
-The ADR lifecycle update proposes 14 core, 32 specialist and 8 advanced skills (54 total). `record-decision` moves into the pilot pack. The original approval below applies to v0.1.0-draft; this revision is pending owner review. No runtime evaluation has been performed.
+The owner approved the ADR lifecycle revision, published in [72c67f9](https://github.com/h3mantD/hstack/commit/72c67f92255f15b1fedb501cfd61e1b246dfe045). The current collection has 14 core, 32 specialist and 8 advanced skills (54 total). `record-decision` is now in the core pilot. Installation documentation has been added with owner approval; no runtime installation or behavioral evaluation has been performed.
 
 ## Approved scope
 
-Original v0.1.0 approval: 54 Markdown skill definitions: 13 core, 33 specialist, 8 advanced. This is an initial draft, not a claim that all skills improve outcomes. The core tier is the suggested first pilot; specialists are optional; advanced skills require capable harnesses and explicit permission. Default install should not enable the entire catalog.
+Original v0.1.0 approval: 54 Markdown skill definitions: 13 core, 33 specialist, 8 advanced. This is an initial draft, not a claim that all skills improve outcomes. The core tier is the suggested first pilot; specialists are optional; advanced skills require capable harnesses and explicit permission. The current recommended installation explicitly selects the 14 core skills; the interactive installer requires manual selection. See [installation](installation.md).
 
 ## Naming and consolidation
 
@@ -36,6 +36,8 @@ Defer standalone `deliver-and-merge`, `release-change` and autonomous production
 - [x] Owner approved the private `h3mantD/hstack` repository and all 54 skills in three tiers.
 - [x] Owner selected MIT for original HStack material; verified upstream MIT notices preserved.
 - [ ] Confirm unresolved upstream rights before importing or redistributing upstream expression; see provenance.
+- [x] Owner approved the v0.1.1 ADR lifecycle patch and core-tier change.
+- [x] Installation and first-task documentation added; command forms checked against the current upstream CLI reference.
 - [ ] Validate install/discovery and cross-skill behavior in actual target coding clients.
 - [ ] Run representative behavioral evaluations against a plain agent and upstream/adapted versions.
 - [ ] Validate external adapters, watchers, model delegates, costs and permission enforcement before any advanced rollout.
@@ -46,3 +48,4 @@ Defer standalone `deliver-and-merge`, `release-change` and autonomous production
 2. Plain Markdown skills are the portable source of truth. Client-specific plugins and enforcement are later work; metadata is advisory.
 3. Original material uses MIT, with verified upstream MIT notices and explicit limitations on unresolved upstream material.
 4. No live agent evaluation, upstream installer execution, deployment, or client installation validation has been performed. This draft is intended for the approved private repository, not a general-availability release.
+5. Installation uses the external Skills CLI or a manual directory copy. No custom installer or marketplace plugin is bundled. The [installation guide](installation.md) and [getting-started walkthrough](getting-started.md) document the approved adoption approach.

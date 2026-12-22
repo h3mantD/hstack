@@ -18,6 +18,8 @@ repository/
 
 For multiple bounded contexts, use `GLOSSARY-MAP.md` to point to context-specific glossaries and ADRs, but only when domain evidence justifies it. Preserve existing layouts and ADR identifiers. Seed docs from confirmed terms and approved records, not inference. If Confluence, Notion, a wiki, or another repository is authoritative, keep pointers rather than copies where possible. Never include credentials, personal information, or confidential transcript content in public docs.
 
+For the initial installation and onboarding walkthrough, see [getting started](getting-started.md).
+
 ## Context precedence
 
 1. Runtime/harness safety, mandatory legal, security and governance restrictions.

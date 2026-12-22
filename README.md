@@ -4,7 +4,31 @@
 
 Portable, team-oriented engineering skills for an existing software development lifecycle. Use individual skills or compose them into risk-based workflows. No proprietary coding harness, tracker, model, or technology stack is assumed.
 
-## Start here
+## Quick start
+
+Requires an Agent Skills-compatible coding client, authorized GitHub access, Git and Node.js 22.20+ for the current external Skills CLI.
+
+From your application repository:
+
+```bash
+npx skills add h3mantD/hstack
+```
+
+Select your coding client and the 14 recommended core skills. For a predictable project-local install of exactly the core pack (Claude Code example):
+
+```bash
+npx skills add h3mantD/hstack -a claude-code --skill onboard-repo --skill record-decision --skill grill-me --skill grill-with-docs --skill refine-ticket --skill plan-change --skill implement --skill fix-bug --skill tdd --skill code-review --skill verify-change --skill prepare-pr --skill handoff --skill retro
+```
+
+For Codex use `-a codex`; for Cursor use `-a cursor`. The installer also supports other agents, global installs and selective installation. HStack is private: use approved Git authentication. A local-clone or manual installation is available if needed.
+
+Start a fresh agent session and invoke `onboard-repo` in the target project. Review and approve the proposed engineering context before writing it. Then use the appropriate skills throughout your SDLC.
+
+[Full installation guide](docs/installation.md) · [First-task walkthrough](docs/getting-started.md)
+
+**Compatibility note:** the commands follow upstream installer documentation; actual HStack client installation and behavioral tests remain pending.
+
+## Documentation
 
 - [Review and approval checklist](docs/release-review.md) — decisions, limitations and release gates.
 - [Skill catalog](docs/catalog.md) — all 54 skills, including their boundaries and sources.
@@ -37,7 +61,7 @@ The catalog also includes 32 on-demand specialist skills and 8 advanced skills. 
 
 ## Usage
 
-Each `skills/<name>/SKILL.md` is a portable, Markdown-based instruction file using Agent Skills frontmatter. Review the selected directory, then copy it to the skill location documented by your coding client (or use its native skill installer). A client may expose a slash command, mention, or explicit instruction instead. The catalog's tier, activation and mode metadata are advisory; they are not runtime permissions.
+Each `skills/<name>/SKILL.md` is a portable Markdown instruction file. Install the whole skill directory with its supporting assets. A client may expose a slash command, mention or explicit instruction instead. The catalog's tier, activation and mode metadata are advisory; they are not runtime permissions. See [installation](docs/installation.md) for update, lockfile restore, removal and troubleshooting instructions.
 
 Example: “Use `grill-with-docs` to resolve the design, then `plan-change` to prepare an implementation plan. Do not modify code yet.”
 
