@@ -2,7 +2,7 @@
 name: handoff
 description: Transfer or resume engineering work across sessions or owners.
 metadata:
-  version: 0.2.0-draft
+  version: 0.2.0
   category: delivery
   tier: core
   activation: task-matched

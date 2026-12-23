@@ -1,6 +1,6 @@
-# Release review — v0.2.0-draft
+# Release review — v0.2.0
 
-This draft keeps all 54 prior skills and adds the optional specialist `hstack`, for 14 core, 33 specialist and 8 advanced skills. The [token audit](token-audit.md) covers static budgets, matched review trials and a review-reuse check. Client installation and broader behavioral validation remain open. Prior approvals below apply to the earlier drafts.
+This release keeps all 54 prior skills and adds the optional specialist `hstack`, for 14 core, 33 specialist and 8 advanced skills. The [token audit](token-audit.md) covers static budgets, matched review trials and a review-reuse check. The standard release is intended for internal use. Installed-client discovery, cross-provider council reviews and live watcher delivery remain unverified. The historical approvals below apply to earlier drafts.
 
 ## Historical review — v0.1.1-draft
 

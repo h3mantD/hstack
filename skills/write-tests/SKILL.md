@@ -2,7 +2,7 @@
 name: write-tests
 description: Add or improve automated tests and assertions for existing behavior without production changes.
 metadata:
-  version: 0.2.0-draft
+  version: 0.2.0
   category: development
   tier: specialist
   activation: task-matched

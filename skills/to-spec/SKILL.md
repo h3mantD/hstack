@@ -2,7 +2,7 @@
 name: to-spec
 description: Turn settled requirements and decisions into a specification.
 metadata:
-  version: 0.2.0-draft
+  version: 0.2.0
   category: planning
   tier: specialist
   activation: explicit

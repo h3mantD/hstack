@@ -1,6 +1,6 @@
 # HStack — Engineering Skills
 
-> **v0.2.0-draft · Skill loading and token budgets** — static checks passed; not a runtime-tested plugin or production release.
+> **v0.2.0 · Skill loading and token budgets** — Standard release for internal use. See the [validation scope](docs/release-review.md).
 
 Portable, team-oriented engineering skills for an existing software development lifecycle. Use individual skills or compose them into risk-based workflows. No proprietary coding harness, tracker, model, or technology stack is assumed.
 

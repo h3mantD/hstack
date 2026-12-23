@@ -2,7 +2,7 @@
 name: qa-only
 description: Explore behavior, reproduce reported symptoms and report defects without repairs. Use for reproduction-only requests.
 metadata:
-  version: 0.2.0-draft
+  version: 0.2.0
   category: quality
   tier: specialist
   activation: task-matched

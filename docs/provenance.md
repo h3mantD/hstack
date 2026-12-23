@@ -1,6 +1,6 @@
 # Provenance and licensing
 
-The skills in this draft are newly drafted adaptations of engineering practices, not copies of upstream files. Skill names retained at the user's request and conceptual source references are recorded per definition and in `catalog.json`. Upstream implementations and runtime components are not bundled. The snapshot references below were observed during review; they are provenance pointers, not a claim that all individual referenced skills were read at those exact commits. No third-party code is shipped.
+The skills in this release are original adaptations of engineering practices, not copies of upstream files. Skill names retained at the user's request and conceptual source references are recorded per definition and in `catalog.json`. Upstream implementations and runtime components are not bundled. The snapshot references below were observed during review; they are provenance pointers, not a claim that all individual referenced skills were read at those exact commits. No third-party code is shipped.
 
 | Source | Observed main commit | License observation |
 |---|---|---|

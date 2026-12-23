@@ -2,7 +2,7 @@
 name: prototype
 description: Test a design assumption with a disposable experiment.
 metadata:
-  version: 0.2.0-draft
+  version: 0.2.0
   category: planning
   tier: specialist
   activation: task-matched

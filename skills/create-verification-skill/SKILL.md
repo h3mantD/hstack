@@ -2,7 +2,7 @@
 name: create-verification-skill
 description: Create a project verification skill for real application behavior.
 metadata:
-  version: 0.2.0-draft
+  version: 0.2.0
   category: context
   tier: specialist
   activation: explicit

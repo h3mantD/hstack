@@ -2,7 +2,7 @@
 name: design-review
 description: Critique interface usability, accessibility and design consistency.
 metadata:
-  version: 0.2.0-draft
+  version: 0.2.0
   category: quality
   tier: specialist
   activation: task-matched

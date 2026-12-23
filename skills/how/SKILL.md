@@ -2,7 +2,7 @@
 name: how
 description: Explain current code behavior using source evidence.
 metadata:
-  version: 0.2.0-draft
+  version: 0.2.0
   category: collaboration
   tier: specialist
   activation: task-matched

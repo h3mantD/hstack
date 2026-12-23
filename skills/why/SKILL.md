@@ -2,7 +2,7 @@
 name: why
 description: Trace historical engineering rationale through records and commits.
 metadata:
-  version: 0.2.0-draft
+  version: 0.2.0
   category: collaboration
   tier: specialist
   activation: task-matched

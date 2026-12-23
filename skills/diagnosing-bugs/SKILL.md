@@ -2,7 +2,7 @@
 name: diagnosing-bugs
 description: Trace a defect to its root cause and explain why it happens without product edits. For reproduction alone use qa-only.
 metadata:
-  version: 0.2.0-draft
+  version: 0.2.0
   category: development
   tier: specialist
   activation: task-matched

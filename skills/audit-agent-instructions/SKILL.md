@@ -2,7 +2,7 @@
 name: audit-agent-instructions
 description: Audit agent instructions for conflicts, repetition and weak triggers.
 metadata:
-  version: 0.2.0-draft
+  version: 0.2.0
   category: improvement
   tier: specialist
   activation: task-matched

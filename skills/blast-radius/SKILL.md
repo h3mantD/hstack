@@ -2,7 +2,7 @@
 name: blast-radius
 description: Trace downstream effects of contract, data or implementation changes.
 metadata:
-  version: 0.2.0-draft
+  version: 0.2.0
   category: planning
   tier: specialist
   activation: task-matched

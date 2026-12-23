@@ -2,7 +2,7 @@
 name: improve-workflow
 description: Implement and measure an approved workflow improvement.
 metadata:
-  version: 0.2.0-draft
+  version: 0.2.0
   category: improvement
   tier: advanced
   activation: explicit

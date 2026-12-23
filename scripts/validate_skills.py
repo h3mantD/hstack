@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Static draft validator; not a runtime evaluation or a permission mechanism."""
+"""Static skill validator; not a runtime evaluation or a permission mechanism."""
 from pathlib import Path
 import json, re, sys
 try:

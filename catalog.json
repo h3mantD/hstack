@@ -1,6 +1,6 @@
 {
-  "release": "0.2.0-draft",
-  "status": "draft",
+  "release": "0.2.0",
+  "status": "stable",
   "skills": [
     {
       "name": "onboard-repo",

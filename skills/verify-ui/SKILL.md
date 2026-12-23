@@ -2,7 +2,7 @@
 name: verify-ui
 description: Compare rendered UI behavior and appearance against approved designs.
 metadata:
-  version: 0.2.0-draft
+  version: 0.2.0
   category: quality
   tier: specialist
   activation: task-matched

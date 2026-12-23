@@ -2,7 +2,7 @@
 name: code-review
 description: Review a diff or PR against requirements, correctness and repository standards.
 metadata:
-  version: 0.2.0-draft
+  version: 0.2.0
   category: quality
   tier: core
   activation: task-matched

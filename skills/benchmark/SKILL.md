@@ -2,7 +2,7 @@
 name: benchmark
 description: Measure performance against a reproducible baseline.
 metadata:
-  version: 0.2.0-draft
+  version: 0.2.0
   category: development
   tier: specialist
   activation: task-matched

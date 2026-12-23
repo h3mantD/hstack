@@ -2,7 +2,7 @@
 name: automate-me
 description: Capture a recurring authorized workflow as a reusable skill.
 metadata:
-  version: 0.2.0-draft
+  version: 0.2.0
   category: collaboration
   tier: advanced
   activation: explicit

@@ -2,7 +2,7 @@
 name: update-glossary
 description: Record confirmed domain terms in the authoritative glossary.
 metadata:
-  version: 0.2.0-draft
+  version: 0.2.0
   category: context
   tier: specialist
   activation: explicit

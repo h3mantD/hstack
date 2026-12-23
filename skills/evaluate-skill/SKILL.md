@@ -2,7 +2,7 @@
 name: evaluate-skill
 description: Compare skill behavior against a baseline in controlled trials.
 metadata:
-  version: 0.2.0-draft
+  version: 0.2.0
   category: improvement
   tier: advanced
   activation: explicit

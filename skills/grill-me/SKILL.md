@@ -2,7 +2,7 @@
 name: grill-me
 description: Interview the user on request to resolve consequential design choices.
 metadata:
-  version: 0.2.0-draft
+  version: 0.2.0
   category: planning
   tier: core
   activation: explicit
