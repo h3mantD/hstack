@@ -1,0 +1,16 @@
+1. Investigate why the filters reset after a refresh. No edits.
+2. Fix the filter reset bug and add regression coverage.
+3. Draft release notes for a merge request describing behavior changes for reviewers.
+4. Explore the checkout flow and report issues without fixing them.
+5. QA checkout and fix reproducible validation defects.
+6. Walk me through how the billing service issues a refund.
+7. Explain why we adopted asynchronous refunds.
+8. Can we simplify the explanation you just gave me?
+9. Our build is reliable. Audit its cost and reproducibility.
+10. Check if this project-specific verification skill is still accurate without editing it.
+11. I want to improve the assertions in our existing tests, no product changes.
+12. Set up the agent instructions and engineering context for this legacy repo.
+13. Compare the rendered modal with the approved design.
+14. Which ownership model and data flow should the new payment API use?
+15. Rewrite these PR notes for a reviewer unfamiliar with the data model.
+16. Summarize the meeting.

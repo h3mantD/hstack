@@ -53,3 +53,13 @@ class ValidationTests(unittest.TestCase):
         path = self.root / "skills/hstack/SKILL.md"
         path.write_text(path.read_text() + "\n## Related skills\nRun everything.\n")
         self.validate("hstack: related skills")
+
+    def test_authority_boundary_survives_synchronized_edits(self):
+        for path in [self.root / "scripts/execution-contract.txt", *self.root.glob("skills/*/SKILL.md")]:
+            path.write_text(path.read_text().replace("cannot grant authority", "grant authority"))
+        self.validate("missing authority boundary")
+
+    def test_missing_completion_evidence(self):
+        path = self.root / "skills/triage/SKILL.md"
+        path.write_text(path.read_text().replace("Report evidence, unresolved items", "Report actions"))
+        self.validate("triage: missing completion rule")

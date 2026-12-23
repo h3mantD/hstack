@@ -1,18 +1,18 @@
 # HStack token audit
 
-The original 54 skills fell from 35,845 to 24,700 instruction tokens (31.1%). The optional read-only `hstack` router adds 270 tokens when loaded. The default core pack still contains 14 skills.
+The original 54 skills fell from 35,845 to 25,445 instruction tokens (29.0%). The optional read-only `hstack` router adds 293 tokens when loaded. The default core pack still contains 14 skills.
 
 | Text measured | c5a6a12 | v0.2.0 draft |
 |---|---:|---:|
-| Full catalog listings | 2,270 | 1,472 |
-| Core listings | 588 | 384 |
-| Full collection of skill files | 35,845 | 24,970 |
-| Core skill files | 10,826 | 7,779 |
-| Review | 871 | 660 |
-| Implement and verify | 1,507 | 1,083 |
-| Bug fix through PR draft | 3,143 | 2,274 |
-| Standard feature through PR draft | 3,975 | 2,886 |
-| Feature with TDD | 4,685 | 3,393 |
+| Full catalog listings | 2,270 | 1,506 |
+| Core listings | 588 | 398 |
+| Full collection of skill files | 35,845 | 25,738 |
+| Core skill files | 10,826 | 7,984 |
+| Review | 871 | 673 |
+| Implement and verify | 1,507 | 1,118 |
+| Bug fix through PR draft | 3,143 | 2,334 |
+| Standard feature through PR draft | 3,975 | 2,968 |
+| Feature with TDD | 4,685 | 3,488 |
 | Optional Markdown assets | 1,800 | 1,800 |
 
 ## Reproduce
@@ -33,16 +33,18 @@ The feature path uses plan-change, implement, code-review, verify-change and pre
 
 CI limits the average skill to 500 tokens, the full listing to 1,800, the standard feature to 3,000, the router to 300 and each execution contract to 70. A description repeated verbatim in the body fails the check. These are text budgets. They do not predict billed usage or establish behavioral equivalence.
 
+See the [semantic regression checks](../evals/semantic-regressions.md) for routing, authority and review behavior.
+
 ## Matched core review trial
 
 Two fresh Codex agents using gpt-6.3-astra at medium reasoning effort received the same [review task](../evals/review-task.txt) and instructions. Each read the corresponding 14-skill listing and task together, then code-review. Both identified the guest access bug, proposed the correct guard, reported static inspection and made no edits. Each completed one attempt without retries.
 
 | Core pack | Model calls | Final call input | Cumulative input | Cached subset | Output |
 |---|---:|---:|---:|---:|---:|
-| c5a6a12 | 3 | 22,438 | 64,589 | 62,633 | 242 |
-| Updated draft | 3 | 22,022 | 63,969 | 62,429 | 236 |
+| c5a6a12 | 3 | 22,431 | 64,578 | 62,631 | 250 |
+| Updated draft | 3 | 22,043 | 63,998 | 62,439 | 244 |
 
-Final input fell by 416 tokens. Across three calls cumulative input fell by 620 tokens (0.96%), including 204 fewer cached tokens. The same host context contributed 20,679 tokens to each first call. This is one paired observation with local fixtures. Cache behavior, tool formatting and task complexity can change the result. File size reductions alone cannot predict billing.
+Final input fell by 388 tokens. Across three calls cumulative input fell by 580 tokens (0.90%), including 192 fewer cached tokens. The same host context contributed 20,677 tokens to each first call. This is one paired observation with local fixtures. Cache behavior, tool formatting and task complexity can change the result. File size reductions alone cannot predict billing.
 
 To prepare the inputs from the repository root, use an empty temporary directory and the original Git snapshot.
 
@@ -60,7 +62,7 @@ Give each fresh agent the following instruction with its own directory. Keep mod
 
 ## Review reuse
 
-The 2,886-token feature path assumes one independent review. A separate coordinator check covered three cases. It reused a matching independent review when allowed, requested another review after an unstaged change and kept the gate open when only self-review was available. Loading code-review again adds 660 instruction tokens when a fresh review is needed. Mandatory gates take precedence over the modeled budget.
+The 2,968-token feature path assumes one independent review. A separate coordinator check covered three cases. It reused a matching independent review when allowed, requested another review after an unstaged change and kept the gate open when only self-review was available. Loading code-review again adds 673 instruction tokens when a fresh review is needed. Mandatory gates take precedence over the modeled budget.
 
 ## Earlier smoke test before the review-reuse changes
 

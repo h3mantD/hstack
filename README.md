@@ -36,6 +36,7 @@ Start a fresh agent session and invoke `onboard-repo` in the target project. Rev
 - [Engineering baseline](docs/engineering-baseline.md) — short cross-skill principles.
 - [Project context and configuration](docs/project-context.md) — minimal documentation conventions.
 - [Token audit](docs/token-audit.md) — budgets, reproducible measurements and matched review trials.
+- [Skill behavior checks](evals/semantic-regressions.md) — paired routing requests and standalone simulations.
 - [Evaluation cases](evals/scenarios.md) — planned behavioral tests; **not executed**.
 - [Provenance and licensing](docs/provenance.md) — upstream references and licensing limitations.
 
@@ -43,18 +44,18 @@ Start a fresh agent session and invoke `onboard-repo` in the target project. Rev
 
 | Skill | Use it for |
 |---|---|
-| [onboard-repo](skills/onboard-repo/SKILL.md) | Discover repository conventions and propose minimal engineering context during onboarding. |
+| [onboard-repo](skills/onboard-repo/SKILL.md) | Discover repository conventions and set up engineering context and agent instructions after approval. |
 | [record-decision](skills/record-decision/SKILL.md) | Draft or record consequential architecture decisions and ADR replacements. |
 | [grill-me](skills/grill-me/SKILL.md) | Interview the user on request to resolve consequential design choices. |
 | [grill-with-docs](skills/grill-with-docs/SKILL.md) | Interview using project docs and capture confirmed terminology and decisions. |
-| [refine-ticket](skills/refine-ticket/SKILL.md) | Clarify a ticket into testable requirements and assess readiness. |
+| [refine-ticket](skills/refine-ticket/SKILL.md) | Turn a ticket or informal request into testable acceptance criteria and assess readiness. |
 | [plan-change](skills/plan-change/SKILL.md) | Plan a feature, fix or refactor before editing. |
 | [implement](skills/implement/SKILL.md) | Implement an approved feature or ticket with tests and evidence. |
 | [fix-bug](skills/fix-bug/SKILL.md) | Reproduce, repair and verify a reported defect with regression coverage. |
 | [tdd](skills/tdd/SKILL.md) | Implement test-first using red, green and refactor cycles. |
 | [code-review](skills/code-review/SKILL.md) | Review a diff or PR against requirements, correctness and repository standards. |
 | [verify-change](skills/verify-change/SKILL.md) | Verify acceptance criteria and regressions on the changed artifact. |
-| [prepare-pr](skills/prepare-pr/SKILL.md) | Draft a PR with scope, risks and verification evidence. |
+| [prepare-pr](skills/prepare-pr/SKILL.md) | Prepare a complete pull request (PR) or merge request with scope, risks and verification evidence. |
 | [handoff](skills/handoff/SKILL.md) | Transfer or resume engineering work across sessions or owners. |
 | [retro](skills/retro/SKILL.md) | Review a completed task or sprint for actionable improvements. |
 

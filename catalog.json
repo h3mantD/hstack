@@ -8,7 +8,7 @@
       "tier": "core",
       "mode": "scoped",
       "activation": "explicit",
-      "description": "Discover repository conventions and propose minimal engineering context during onboarding.",
+      "description": "Discover repository conventions and set up engineering context and agent instructions after approval.",
       "sources": [
         "M:setup-matt-pocock-skills",
         "M:domain-modeling",
@@ -127,7 +127,7 @@
       "tier": "specialist",
       "mode": "scoped",
       "activation": "explicit",
-      "description": "Update a verification skill after commands or application surfaces change.",
+      "description": "Check a project verification skill for drift, with optional authorized updates.",
       "sources": [
         "P:maintain-verification-skill"
       ],
@@ -192,7 +192,7 @@
       "tier": "core",
       "mode": "read-only",
       "activation": "task-matched",
-      "description": "Clarify a ticket into testable requirements and assess readiness.",
+      "description": "Turn a ticket or informal request into testable acceptance criteria and assess readiness.",
       "sources": [
         "M:grill-with-docs",
         "M:to-spec",
@@ -454,7 +454,7 @@
       "tier": "specialist",
       "mode": "scoped",
       "activation": "task-matched",
-      "description": "Add automated coverage for existing behavior without production changes.",
+      "description": "Add or improve automated tests and assertions for existing behavior without production changes.",
       "sources": [
         "M:tdd",
         "P:principle-test-behavior-not-implementation",
@@ -655,7 +655,7 @@
       "tier": "specialist",
       "mode": "read-only",
       "activation": "task-matched",
-      "description": "Audit slow, flaky or incomplete CI pipelines and gates.",
+      "description": "Audit CI gates, reliability, build costs, feedback speed and reproducibility.",
       "sources": [
         "G:ci-audit",
         "M:retro",
@@ -673,7 +673,7 @@
       "tier": "core",
       "mode": "scoped",
       "activation": "task-matched",
-      "description": "Draft a PR with scope, risks and verification evidence.",
+      "description": "Prepare a complete pull request (PR) or merge request with scope, risks and verification evidence.",
       "sources": [
         "T:file-pr",
         "M:pr",
@@ -838,7 +838,7 @@
       "tier": "specialist",
       "mode": "scoped",
       "activation": "task-matched",
-      "description": "Write or revise engineering docs, runbooks and RFCs.",
+      "description": "Write or revise engineering docs, RFCs, runbooks, release notes and PR notes for a specific audience.",
       "sources": [
         "P:technical-writing",
         "M:writing-for-agents",
