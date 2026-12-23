@@ -14,7 +14,9 @@ From your application repository:
 npx skills add h3mantD/hstack
 ```
 
-Select your coding client and the 14 recommended core skills. For a predictable project-local install of exactly the core pack (Claude Code example):
+For just the 14 recommended skills, move down from **Select All** to **1 Core**, press **Space**, check that **14/55** are selected, then press **Enter**. Choose your client and installation scope. You can also select individual skills or entire Specialist and Advanced groups.
+
+If your installer shows a flat list, use the explicit core command (Claude Code example).
 
 ```bash
 npx skills add h3mantD/hstack -a claude-code --skill onboard-repo --skill record-decision --skill grill-me --skill grill-with-docs --skill refine-ticket --skill plan-change --skill implement --skill fix-bug --skill tdd --skill code-review --skill verify-change --skill prepare-pr --skill handoff --skill retro
@@ -26,7 +28,7 @@ Start a fresh agent session and invoke `onboard-repo` in the target project. Rev
 
 [Full installation guide](docs/installation.md) · [First-task walkthrough](docs/getting-started.md)
 
-**Compatibility note:** the commands follow upstream installer documentation; client installation and the full behavioral suite remain pending.
+The grouped picker was tested with Skills CLI 1.12.2 in a temporary project. Discovery inside coding clients and the full behavioral suite remain pending.
 
 ## Documentation
 

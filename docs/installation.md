@@ -2,7 +2,7 @@
 
 HStack is a collection of portable [Agent Skills](https://agentskills.io/), not a standalone coding agent or a native plugin marketplace. The recommended installer is the external [Vercel Skills CLI](https://github.com/vercel-labs/skills). You can also install selected skill directories manually.
 
-**Status:** commands below follow the upstream CLI documentation checked on December 22, 2026. HStack installation and behavior have not yet been tested in the listed clients. The repository is private; you need authorized access. The 14 core skills are the recommended starting point.
+**Status:** commands below follow the upstream CLI documentation checked on December 22, 2026. The grouped picker was tested with Skills CLI 1.12.2 using a local source and a temporary Codex project. Discovery inside coding clients remains unverified. The repository is private; you need authorized access. The 14 core skills are the recommended starting point.
 
 ## Prerequisites
 
@@ -27,7 +27,11 @@ Then install interactively:
 npx skills add h3mantD/hstack
 ```
 
-Choose the coding client, skills and project scope when prompted. Select the [core pack](#core-pack-recommended) unless you have a specific reason to install more. The tier labels in HStack are advisory; the installer does not automatically select the core tier.
+To select the recommended core pack in the interactive picker, press **↓** once from **Select All** to highlight **1 Core**. Press **Space** to select the group. Check for **14/55** selected, then press **Enter**. Choose the client and project scope when prompted.
+
+The other groups are **2 Specialist** (33 skills) and **3 Advanced** (8 skills). Use the left and right arrows to collapse or expand a group. Individual selection and **Select All** still work. The [manifest](../.claude-plugin/marketplace.json) supplies group labels to the Skills CLI.
+
+If you see a flat list or run without prompts, use the [explicit core command](#core-pack-recommended). A bare noninteractive install may select all skills. Selecting Core does not remove previously installed skills.
 
 ## Installation profiles
 
