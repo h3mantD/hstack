@@ -67,7 +67,7 @@ Current distribution: **55 total — 14 core, 33 specialist, 8 advanced.** Use t
 | Skill | Tier | Activation | Scope | Responsibility | Conceptual sources |
 |---|---|---|---|---|---|
 | [prepare-pr](../skills/prepare-pr/SKILL.md) | core | task-matched | scoped | Prepare a complete pull request (PR) or merge request with scope, risks and verification evidence. | T:file-pr, M:pr, G:ship |
-| [babysit-pr](../skills/babysit-pr/SKILL.md) | advanced | explicit | scoped | Monitor PR checks and reviews on request and report blockers. | T:babysit-pr, P:babysit |
+| [babysit-pr](../skills/babysit-pr/SKILL.md) | advanced | explicit | scoped | Inspect PR checks and reviews once or monitor on request. Report blockers. | T:babysit-pr, P:babysit |
 | [handoff](../skills/handoff/SKILL.md) | core | task-matched | scoped | Transfer or resume engineering work across sessions or owners. | M:handoff, T:takeover, T:catch-up, G:context-save |
 
 ## Collaboration

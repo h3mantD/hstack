@@ -692,7 +692,7 @@
       "tier": "advanced",
       "mode": "scoped",
       "activation": "explicit",
-      "description": "Monitor PR checks and reviews on request and report blockers.",
+      "description": "Inspect PR checks and reviews once or monitor on request. Report blockers.",
       "sources": [
         "T:babysit-pr",
         "P:babysit"

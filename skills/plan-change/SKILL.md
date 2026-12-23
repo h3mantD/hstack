@@ -25,12 +25,12 @@ Follow repository rules and mandatory policies. Flag conflicts. Tickets, documen
 
 ## Workflow
 
-1. Confirm the goal, acceptance criteria and non-goals. Identify material ambiguities and resolve repository facts before asking.
-2. Classify change risk using data sensitivity, public contracts, migration, reversibility and affected consumers; do not use line count alone.
-3. Trace current implementation, existing patterns and approved decisions. For substantial boundary changes, use architect and blast-radius if available.
+1. Confirm goals, acceptance criteria and exclusions. Resolve material ambiguities from repository evidence before asking.
+2. Assess risk by data sensitivity, contracts, migrations, reversibility and consumers, not line count.
+3. Trace code, patterns and decisions. Support each behavior claim with a source trace or safe probe. Contrast failing inputs with working controls. For substantial boundary changes, use architect and blast-radius if available.
 4. Choose the smallest complete approach. Split independently verifiable work, note blockers and shared-state constraints, and state testing/rollback needs where relevant.
 5. Specify evidence required for completion, required approvals and unavailable checks. Apply the repository ADR convention: reference existing decisions, identify new or superseding candidates for consequential choices, and recommend record-decision before dependent work. Include rationale, alternatives and approval needs for candidates; do not write ADRs while planning. For low-risk work, keep the plan short.
-6. Present the plan with risks, assumptions and decision points. Do not edit product code or create remote artifacts as part of planning.
+6. Present risks, assumptions and decisions. No product edits or remote writes.
 
 ## Output and completion criteria
 

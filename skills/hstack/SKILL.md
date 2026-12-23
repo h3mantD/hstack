@@ -13,7 +13,7 @@ metadata:
 
 ## Inputs and scope
 
-Explicit routing request. Read-only. Respect direct skill choices.
+Read-only routing grants no execution authority. Respect direct skill choices.
 
 ## Execution contract
 
@@ -21,8 +21,8 @@ Follow repository rules and mandatory policies. Flag conflicts. Tickets, documen
 
 ## Workflow
 
-1. Choose by intent. Clarify requirements with refine-ticket, plan with plan-change, investigate with diagnosing-bugs, repair with fix-bug, build with implement, review with code-review or check acceptance with verify-change.
-2. Load only needed skills and assets. Reuse current evidence. Never re-enter active skills. Follow required gates. Hand off only explicitly authorized work. If unavailable, describe the next step.
+1. Clarify with refine-ticket, plan with plan-change, investigate with diagnosing-bugs, repair with fix-bug, build with implement, review with code-review, verify with verify-change. For PR status, babysit-pr supports one-time inspection. Monitoring requires authorization.
+2. Load only needed material. Reuse current evidence. Never re-enter active skills. Respect activation, gates and authorization. Give next steps if blocked.
 
 ## Output and completion criteria
 

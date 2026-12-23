@@ -25,10 +25,10 @@ Follow repository rules and mandatory policies. Flag conflicts. Tickets, documen
 
 ## Workflow
 
-1. Read confirmed decisions and relevant context. Separate accepted scope from hypotheses or unapproved proposals.
-2. Describe the user problem, intended behavior, actors, acceptance criteria, invariants, error cases and out-of-scope items.
+1. Separate confirmed decisions, observed behavior, proposals and open questions. Out-of-scope behavior stays unspecified unless explicitly settled. Neither current code nor prior drafts establish approval.
+2. Describe actors, problem, intended behavior, acceptance criteria, invariants, errors and exclusions. Verify preconditions before claiming what users can do today.
 3. Document important technical constraints, interfaces, compatibility and testing decisions without locking in unnecessary file-level implementation details.
-4. Map requirements to observable success criteria and cite source decisions. List remaining unknowns explicitly; do not fabricate agreement.
+4. Trace each requirement and acceptance test to a confirmed decision. Move unsupported assumptions to notes or open questions. Do not fabricate agreement.
 5. Draft the specification in the team's format. Publish only to an authorized destination after confirmation; label draft if readiness is incomplete.
 
 ## Output and completion criteria

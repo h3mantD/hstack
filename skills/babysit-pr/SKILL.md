@@ -1,6 +1,6 @@
 ---
 name: babysit-pr
-description: Monitor PR checks and reviews on request and report blockers.
+description: Inspect PR checks and reviews once or monitor on request. Report blockers.
 metadata:
   version: 0.2.0-draft
   category: delivery
@@ -26,7 +26,7 @@ Follow repository rules and mandatory policies. Flag conflicts. Tickets, documen
 ## Workflow
 
 1. Read current PR state, required checks, approvals and comments; distinguish human approval requirements from advisory automated feedback.
-2. If the harness supports a watcher, subscribe with authorization and a bounded lifecycle. Otherwise perform a one-time inspection and state that continuous monitoring is unavailable; never busy-poll or promise background work.
+2. For a status request, inspect once without subscribing. For requested monitoring, subscribe only with authorization, a watcher and a bounded lifecycle. If unavailable, inspect once and disclose the limitation. Never busy-poll or promise background work.
 3. For each new event tied to current head, separate code defects, infrastructure failures, outdated comments and unresolved questions. Validate findings before proposing fixes.
 4. Default to observe/report. Apply changes, push, reply or resolve threads only in explicitly approved modes and within scope; re-run relevant verification after changes.
 5. Recheck base, head, checks and human approvals before declaring merge-ready. A passing CI run on an older head is not sufficient. Never merge or enable auto-merge as a consequence of monitoring alone.
@@ -40,7 +40,7 @@ Report evidence, unresolved items and blocked, skipped or inapplicable steps. Ne
 
 ## Stop conditions
 
-Missing monitoring capability, human decision, stale head, permissions or exhausted budget.
+Stop ongoing monitoring if unavailable. Stop for missing permissions, human decisions, stale head or exhausted budget. Report unknown status without current evidence.
 
 ## Related skills (reference only)
 

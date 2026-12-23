@@ -5,7 +5,8 @@
 
 ## Problem and goals
 ## Actors and expected behavior
-## Requirements and acceptance criteria
+## Current observations (context only)
+## Requirements and acceptance criteria by confirmed decision
 ## Constraints and invariants
 ## Interfaces, compatibility and errors
 ## Testing and verification
