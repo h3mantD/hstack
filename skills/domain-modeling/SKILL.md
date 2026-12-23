@@ -2,7 +2,7 @@
 name: domain-modeling
 description: Resolve domain vocabulary, invariants and bounded contexts during design.
 metadata:
-  version: 0.2.0
+  version: 0.2.1
   category: context
   tier: specialist
   activation: task-matched

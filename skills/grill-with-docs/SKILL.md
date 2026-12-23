@@ -2,7 +2,7 @@
 name: grill-with-docs
 description: Interview using project docs and capture confirmed terminology and decisions.
 metadata:
-  version: 0.2.0
+  version: 0.2.1
   category: planning
   tier: core
   activation: explicit

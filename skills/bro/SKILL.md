@@ -2,7 +2,7 @@
 name: bro
 description: Simplify a technical explanation on request while preserving caveats.
 metadata:
-  version: 0.2.0
+  version: 0.2.1
   category: collaboration
   tier: specialist
   activation: task-matched

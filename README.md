@@ -1,6 +1,6 @@
 # HStack — Engineering Skills
 
-> **v0.2.0 · Skill loading and token budgets** — Standard release for internal use. See the [validation scope](docs/release-review.md).
+> **v0.2.1 · Grouped skill installation** — Standard release for internal use. See the [validation scope](docs/release-review.md).
 
 Portable, team-oriented engineering skills for an existing software development lifecycle. Use individual skills or compose them into risk-based workflows. No proprietary coding harness, tracker, model, or technology stack is assumed.
 
@@ -29,6 +29,16 @@ Start a fresh agent session and invoke `onboard-repo` in the target project. Rev
 [Full installation guide](docs/installation.md) · [First-task walkthrough](docs/getting-started.md)
 
 The grouped picker was tested with Skills CLI 1.12.2 in a temporary project. Discovery inside coding clients and the full behavioral suite remain pending.
+
+## Update installed skills
+
+From the project root, update only the HStack skills already tracked in that project.
+
+```bash
+npx skills@1.12.2 update -p --source h3mantD/hstack
+```
+
+For a user-wide install, replace `-p` with `-g`. See the [update guide](docs/installation.md#updating-restoring-and-uninstalling) for pinned revisions and local edits.
 
 ## Documentation
 

@@ -2,7 +2,7 @@
 
 The original 54 skills fell from 35,845 to 25,858 instruction tokens (27.9%). The optional read-only `hstack` router adds 294 tokens when loaded. The default core pack still contains 14 skills.
 
-| Text measured | c5a6a12 | v0.2.0 |
+| Text measured | c5a6a12 | v0.2.1 |
 |---|---:|---:|
 | Full catalog listings | 2,270 | 1,530 |
 | Core listings | 588 | 398 |

@@ -2,7 +2,7 @@
 name: onboard-repo
 description: Discover repository conventions and set up engineering context and agent instructions after approval.
 metadata:
-  version: 0.2.0
+  version: 0.2.1
   category: context
   tier: core
   activation: explicit

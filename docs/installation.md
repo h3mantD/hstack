@@ -2,7 +2,7 @@
 
 HStack is a collection of portable [Agent Skills](https://agentskills.io/), not a standalone coding agent or a native plugin marketplace. The recommended installer is the external [Vercel Skills CLI](https://github.com/vercel-labs/skills). You can also install selected skill directories manually.
 
-**Status:** commands below follow the upstream CLI documentation checked on December 22, 2026. The grouped picker was tested with Skills CLI 1.12.2 using a local source and a temporary Codex project. Discovery inside coding clients remains unverified. The repository is private; you need authorized access. The 14 core skills are the recommended starting point.
+The grouped picker and unattended installation were tested with Skills CLI 1.12.2 in temporary Codex and Claude Code projects, respectively. Discovery inside coding clients remains unverified. The repository is private; you need authorized access. The 14 core skills are the recommended starting point.
 
 ## Prerequisites
 
@@ -76,10 +76,10 @@ Omit `-g` for project-local installation; explicitly choose project scope if the
 Teams can pin a HStack tag or full commit SHA supported by the installer, for example:
 
 ```bash
-npx skills add h3mantD/hstack@72c67f92255f15b1fedb501cfd61e1b246dfe045 -a codex --skill onboard-repo --skill record-decision
+npx skills add h3mantD/hstack@v0.2.1 -a codex --skill onboard-repo --skill record-decision
 ```
 
-This example pins the previously approved ADR lifecycle commit. Replace the SHA with the reviewed revision your team wants to adopt. Pin the Skills CLI package version as well if your tooling policy requires it; a pinned HStack source alone does not pin the installer.
+This example pins the v0.2.1 release. Substitute a reviewed tag or full commit SHA as needed. Pin the Skills CLI package version as well if your tooling policy requires it; a pinned HStack source alone does not pin the installer.
 
 ## Private repository access
 
@@ -148,6 +148,21 @@ Check for the intended skills and start a new agent session in the target projec
 If your client does not support direct skill invocation, explicitly ask it to read and follow the installed SKILL.md and its references. Tier, mode and activation metadata are guidance, not permission enforcement.
 
 ## Updating, restoring and uninstalling
+
+From the project root, check the installed HStack skills first. Review and back up any local edits before running the update. A check can exit with status 1 when updates are available, so run the commands separately.
+
+```bash
+npx skills@1.12.2 check -p --source h3mantD/hstack
+npx skills@1.12.2 update -p --source h3mantD/hstack
+```
+
+For a user-wide installation, use the global scope.
+
+```bash
+npx skills@1.12.2 update -g --source h3mantD/hstack
+```
+
+These commands target existing installs from the named source. Use the source recorded in your lockfile if you installed from a different URL. To change a pinned tag or commit, repeat the [pinned installation](#pin-a-reviewed-revision) with the new revision and your chosen skills. To add more skills, reopen the interactive picker. Start a fresh client session after updating.
 
 | Action | Command |
 |---|---|

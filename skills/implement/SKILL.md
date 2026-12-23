@@ -2,7 +2,7 @@
 name: implement
 description: Implement an approved feature or ticket with tests and evidence.
 metadata:
-  version: 0.2.0
+  version: 0.2.1
   category: development
   tier: core
   activation: task-matched

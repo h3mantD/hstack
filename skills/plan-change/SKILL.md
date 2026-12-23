@@ -2,7 +2,7 @@
 name: plan-change
 description: Plan a feature, fix or refactor before editing.
 metadata:
-  version: 0.2.0
+  version: 0.2.1
   category: planning
   tier: core
   activation: task-matched

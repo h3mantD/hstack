@@ -2,7 +2,7 @@
 name: codebase-design
 description: Review module interfaces and propose structural improvements.
 metadata:
-  version: 0.2.0
+  version: 0.2.1
   category: planning
   tier: specialist
   activation: task-matched

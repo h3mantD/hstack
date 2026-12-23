@@ -2,7 +2,7 @@
 name: ci-audit
 description: Audit CI gates, reliability, build costs, feedback speed and reproducibility.
 metadata:
-  version: 0.2.0
+  version: 0.2.1
   category: quality
   tier: specialist
   activation: task-matched

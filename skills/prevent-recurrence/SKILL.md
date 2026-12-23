@@ -2,7 +2,7 @@
 name: prevent-recurrence
 description: Propose durable safeguards for recurring engineering failures.
 metadata:
-  version: 0.2.0
+  version: 0.2.1
   category: improvement
   tier: specialist
   activation: explicit

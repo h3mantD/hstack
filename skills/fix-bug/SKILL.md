@@ -2,7 +2,7 @@
 name: fix-bug
 description: Reproduce, repair and verify a reported defect with regression coverage.
 metadata:
-  version: 0.2.0
+  version: 0.2.1
   category: development
   tier: core
   activation: task-matched

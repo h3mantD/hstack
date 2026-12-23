@@ -2,7 +2,7 @@
 name: audit-context
 description: Audit engineering docs for gaps, drift, broken references and conflicts.
 metadata:
-  version: 0.2.0
+  version: 0.2.1
   category: context
   tier: specialist
   activation: task-matched

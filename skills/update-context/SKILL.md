@@ -2,7 +2,7 @@
 name: update-context
 description: Sync authoritative engineering docs after a verified change.
 metadata:
-  version: 0.2.0
+  version: 0.2.1
   category: context
   tier: specialist
   activation: explicit

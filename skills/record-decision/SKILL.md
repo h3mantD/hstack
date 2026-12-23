@@ -2,7 +2,7 @@
 name: record-decision
 description: Draft or record consequential architecture decisions and ADR replacements.
 metadata:
-  version: 0.2.0
+  version: 0.2.1
   category: context
   tier: core
   activation: explicit

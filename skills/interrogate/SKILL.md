@@ -2,7 +2,7 @@
 name: interrogate
 description: Challenge risky plans or changes with evidence-backed counterexamples.
 metadata:
-  version: 0.2.0
+  version: 0.2.1
   category: quality
   tier: specialist
   activation: explicit

@@ -2,7 +2,7 @@
 name: unslop
 description: Polish existing prose for clarity while preserving meaning.
 metadata:
-  version: 0.2.0
+  version: 0.2.1
   category: collaboration
   tier: specialist
   activation: task-matched

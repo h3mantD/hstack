@@ -2,7 +2,7 @@
 name: technical-writing
 description: Write or revise engineering docs, RFCs, runbooks, release notes and PR notes for a specific audience.
 metadata:
-  version: 0.2.0
+  version: 0.2.1
   category: collaboration
   tier: specialist
   activation: task-matched

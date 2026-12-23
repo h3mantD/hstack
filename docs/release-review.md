@@ -1,4 +1,10 @@
-# Release review — v0.2.0
+# Release review — v0.2.1
+
+This internal patch groups the Skills CLI picker into Core (14), Specialist (33) and Advanced (8). It documents unattended installs and scoped updates, and moves CI actions to Node.js 24. Skill instructions and tier membership are unchanged.
+
+The interactive Core selection and the unattended Core command each installed exactly 14 skills in isolated projects. The installer group test checks membership against the catalog. See the [installation guide](installation.md) for scope and version selection.
+
+## Historical review — v0.2.0
 
 This release keeps all 54 prior skills and adds the optional specialist `hstack`, for 14 core, 33 specialist and 8 advanced skills. The [token audit](token-audit.md) covers static budgets, matched review trials and a review-reuse check. The standard release is intended for internal use. Installed-client discovery, cross-provider council reviews and live watcher delivery remain unverified. The historical approvals below apply to earlier drafts.
 

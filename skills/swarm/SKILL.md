@@ -2,7 +2,7 @@
 name: swarm
 description: Delegate independent tasks in parallel and integrate verified results.
 metadata:
-  version: 0.2.0
+  version: 0.2.1
   category: collaboration
   tier: advanced
   activation: explicit
