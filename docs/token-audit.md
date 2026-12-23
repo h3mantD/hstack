@@ -1,18 +1,18 @@
 # HStack token audit
 
-The original 54 skills fell from 35,845 to 25,963 instruction tokens (27.6%). The optional read-only `hstack` router adds 296 tokens when loaded. The default core pack still contains 14 skills.
+The original 54 skills fell from 35,845 to 25,966 instruction tokens (27.6%). The optional read-only `hstack` router adds 296 tokens when loaded. The default core pack still contains 14 skills.
 
 | Text measured | c5a6a12 | v0.2.0 draft |
 |---|---:|---:|
 | Full catalog listings | 2,270 | 1,530 |
 | Core listings | 588 | 398 |
-| Full collection of skill files | 35,845 | 26,259 |
-| Core skill files | 10,826 | 8,047 |
+| Full collection of skill files | 35,845 | 26,262 |
+| Core skill files | 10,826 | 8,050 |
 | Review | 871 | 673 |
-| Implement and verify | 1,507 | 1,143 |
+| Implement and verify | 1,507 | 1,146 |
 | Bug fix through PR draft | 3,143 | 2,359 |
-| Standard feature through PR draft | 3,975 | 2,987 |
-| Feature with TDD | 4,685 | 3,535 |
+| Standard feature through PR draft | 3,975 | 2,990 |
+| Feature with TDD | 4,685 | 3,538 |
 | Optional Markdown assets | 1,800 | 1,840 |
 
 ## Reproduce
@@ -62,7 +62,7 @@ Give each fresh agent the following instruction with its own directory. Keep mod
 
 ## Review reuse
 
-The 2,987-token feature path assumes one independent review. A separate coordinator check covered three cases. It reused a matching independent review when allowed, requested another review after an unstaged change and kept the gate open when only self-review was available. Loading code-review again adds 673 instruction tokens when a fresh review is needed. Mandatory gates take precedence over the modeled budget.
+The 2,990-token feature path assumes one independent review. A separate coordinator check covered three cases. It reused a matching independent review when allowed, requested another review after an unstaged change and kept the gate open when only self-review was available. Loading code-review again adds 673 instruction tokens when a fresh review is needed. Mandatory gates take precedence over the modeled budget.
 
 ## Earlier smoke test before the review-reuse changes
 
