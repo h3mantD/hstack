@@ -1,19 +1,19 @@
 # HStack token audit
 
-The original 54 skills fell from 35,845 to 25,689 instruction tokens (28.3%). The optional read-only `hstack` router adds 296 tokens when loaded. The default core pack still contains 14 skills.
+The original 54 skills fell from 35,845 to 25,963 instruction tokens (27.6%). The optional read-only `hstack` router adds 296 tokens when loaded. The default core pack still contains 14 skills.
 
 | Text measured | c5a6a12 | v0.2.0 draft |
 |---|---:|---:|
 | Full catalog listings | 2,270 | 1,530 |
 | Core listings | 588 | 398 |
-| Full collection of skill files | 35,845 | 25,985 |
-| Core skill files | 10,826 | 8,003 |
+| Full collection of skill files | 35,845 | 26,259 |
+| Core skill files | 10,826 | 8,047 |
 | Review | 871 | 673 |
 | Implement and verify | 1,507 | 1,143 |
 | Bug fix through PR draft | 3,143 | 2,359 |
 | Standard feature through PR draft | 3,975 | 2,987 |
-| Feature with TDD | 4,685 | 3,507 |
-| Optional Markdown assets | 1,800 | 1,827 |
+| Feature with TDD | 4,685 | 3,535 |
+| Optional Markdown assets | 1,800 | 1,840 |
 
 ## Reproduce
 

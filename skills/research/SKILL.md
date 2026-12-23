@@ -17,7 +17,7 @@ Research question, scope, constraints and permitted information sources.
 
 Only for matching requests. Read-only. Limit temporary evidence to authorized local scope.
 
-Load only needed skills and assets. Reuse current evidence. Never re-enter active skills.
+Load only needed skills and assets. Reuse current evidence. Read targeted source excerpts before loading large references. Never re-enter active skills.
 
 ## Execution contract
 

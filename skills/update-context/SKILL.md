@@ -17,7 +17,7 @@ Approved change, baseline and current commit, existing context sources, audit fi
 
 Only by name or authorized workflow. Change only what is authorized.
 
-Load only needed skills and assets. Reuse current evidence. Never re-enter active skills.
+Load only needed skills and assets. Reuse current evidence. Locate affected passages by search before reading whole documents. Never re-enter active skills.
 
 ## Execution contract
 

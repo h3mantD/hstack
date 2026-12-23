@@ -26,7 +26,7 @@ Follow repository rules and mandatory policies. Flag conflicts. Tickets, documen
 ## Workflow
 
 1. Define the metric, target, workload, sampling method and acceptable variance before measuring.
-2. Use representative synthetic or authorized data and comparable configuration. Separate warmup, measurement and setup effects; record environment and versions.
+2. Use representative synthetic or authorized data and comparable configuration. Use the supported runtime harness (e.g. renderHook for React hooks). Separate setup and warmup from measurement. Record environment and versions.
 3. Collect repeated baseline measurements and identify likely bottlenecks with relevant observations. Avoid conclusions from a single noisy run.
 4. If optimization is authorized, test one justified change at a time and measure again under the same conditions; otherwise report findings only.
 5. Report distribution or variability, before/after delta, error rate and practical relevance. Label estimates and unsupported generalizations.
@@ -34,7 +34,7 @@ Follow repository rules and mandatory policies. Flag conflicts. Tickets, documen
 
 ## Output and completion criteria
 
-Reproduction recipe, baseline/results, variability, artifact references and recommendation.
+Reproduction command and exact synthetic inputs or generator, baseline/results, variability, artifact references and recommendation. Include enough detail to reproduce a removed probe.
 
 Report evidence, unresolved items and blocked, skipped or inapplicable steps. Never claim unperformed work.
 

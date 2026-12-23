@@ -29,7 +29,8 @@ Follow repository rules and mandatory policies. Flag conflicts. Tickets, documen
 2. Separate issues in the authorized repair scope from new features, unrelated defects and decisions. Present material scope expansion for approval.
 3. For each approved defect, apply fix-bug: confirm cause, add appropriate regression coverage, make a minimal fix and rerun the original scenario.
 4. After each repair check nearby behavior and preserve existing test expectations. Stop after the agreed budget or when no in-scope findings remain.
-5. Produce final QA results and unresolved issues. Do not automatically commit, publish or merge.
+5. Before handoff, run applicable formatting, lint and type checks on changed source and tests. Reuse results only for matching scope and revision. Correct task-owned violations within authorization and recheck. Report failures or skipped checks and withhold readiness for unmet gates.
+6. Produce final QA results and unresolved issues. Do not automatically commit, publish or merge.
 
 ## Output and completion criteria
 

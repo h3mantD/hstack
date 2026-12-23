@@ -30,7 +30,8 @@ Follow repository rules and mandatory policies. Flag conflicts. Tickets, documen
 3. Check consumers, compatibility and relevant accepted ADRs. At any point a durable new boundary, state-ownership or compatibility decision may warrant an ADR even when behavior is preserved. Route such candidates through record-decision (or report them if unavailable) and pause dependent work while required approvals are outstanding. Prefer incremental migration and retain old interfaces when required by deployment or public contract; avoid speculative layers.
 4. Move in small behavior-preserving steps, running focused checks. Do not change business behavior, remove unrelated comments or perform broad formatting churn.
 5. Verify equivalence on appropriate surfaces and inspect affected callers. Compare before/after complexity using concrete examples, not line count alone.
-6. Report structural benefits, preserved contracts, verification and follow-up proposals.
+6. Before handoff, run applicable formatting, lint and type checks on changed source and tests. Reuse results only for matching scope and revision. Correct task-owned violations within authorization and recheck. Report failures or skipped checks and withhold readiness for unmet gates.
+7. Report structural benefits, preserved contracts, verification and follow-up proposals.
 
 ## Output and completion criteria
 

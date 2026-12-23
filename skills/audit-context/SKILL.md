@@ -17,7 +17,7 @@ Repository instructions, documentation inventory, selected commit and authorized
 
 Only for matching requests. Read-only. Limit temporary evidence to authorized local scope.
 
-Load only needed skills and assets. Reuse current evidence. Never re-enter active skills.
+Load only needed skills and assets. Reuse current evidence. Reuse the source inventory. Read relevant sections around matches before expanding to whole documents. Never re-enter active skills.
 
 ## Execution contract
 

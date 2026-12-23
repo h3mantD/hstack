@@ -26,7 +26,7 @@ Follow repository rules and mandatory policies. Flag conflicts. Tickets, documen
 ## Workflow
 
 1. Identify the observable behavior and appropriate test layer using project policy. Confirm consequential new seams; do not ask for already agreed routine ones. If test-driven work exposes a consequential architectural choice or ADR conflict, follow implement's ADR checkpoint before changing dependent production code; when implement is unavailable, report the candidate and route to record-decision if authorized. Routine test decisions need no ADR.
-2. Write a focused failing test for one behavior. Run it and verify it fails for the expected reason, not broken setup.
+2. Test one behavior through the public interface using a framework-appropriate harness. Exercise React hooks through a component or renderHook, never by direct invocation outside React. Write a focused failing test. Run it and verify it fails for the expected reason, not broken setup.
 3. Make the smallest production change needed to satisfy the test. Run the focused test and relevant existing coverage.
 4. Refactor only when it improves the code without changing behavior. Avoid implementation-coupled assertions, excessive mocking and tautologies.
 5. Repeat for meaningful uncovered cases. Use realistic fixtures and exercise failure paths as required; do not weaken existing tests to obtain green results.

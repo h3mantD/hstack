@@ -17,7 +17,7 @@ Repository root; existing instructions; authorized documentation and tracker acc
 
 Only by name or authorized workflow. Change only what is authorized.
 
-Load only needed skills and assets. Reuse current evidence. Never re-enter active skills.
+Load only needed skills and assets. Reuse current evidence. Start with file names and targeted sections. Expand where evidence or policy requires it. Never re-enter active skills.
 
 ## Execution contract
 

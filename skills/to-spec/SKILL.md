@@ -27,8 +27,8 @@ Follow repository rules and mandatory policies. Flag conflicts. Tickets, documen
 
 1. Separate confirmed decisions, observed behavior, proposals and open questions. Out-of-scope behavior stays unspecified unless explicitly settled. Neither current code nor prior drafts establish approval.
 2. Describe actors, problem, intended behavior, acceptance criteria, invariants, errors and exclusions. Verify preconditions before claiming what users can do today.
-3. Document important technical constraints, interfaces, compatibility and testing decisions without locking in unnecessary file-level implementation details.
-4. Trace each requirement and acceptance test to a confirmed decision. Move unsupported assumptions to notes or open questions. Do not fabricate agreement.
+3. Define domain terms. Summarize relevant interface contracts, current validation, constraints and testing decisions. Distinguish supported flows from hypothetical ones. Avoid prescribing implementation.
+4. Make the spec standalone. Summarize each confirmed decision and its source inline, even when no durable link exists. Map requirements and tests to those decisions. Label compatibility assumptions and unspecified nonfunctional targets. Never invent approval or rely on chat or task identifiers alone.
 5. Draft the specification in the team's format. Publish only to an authorized destination after confirmation; label draft if readiness is incomplete.
 
 ## Output and completion criteria

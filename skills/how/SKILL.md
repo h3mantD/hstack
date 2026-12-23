@@ -17,7 +17,7 @@ Specific question, codebase and relevant current configuration.
 
 Only for matching requests. Read-only. Limit temporary evidence to authorized local scope.
 
-Load only needed skills and assets. Reuse current evidence. Never re-enter active skills.
+Load only needed skills and assets. Reuse current evidence. Search for the entry point first. Read the relevant definitions and callers, expanding only to resolve gaps. Never re-enter active skills.
 
 ## Execution contract
 
