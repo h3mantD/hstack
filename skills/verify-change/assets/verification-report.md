@@ -3,7 +3,7 @@
 Revision / worktree:  
 Environment / fixture:  
 Baseline:  
-Required gates:  
+Required gates (include behavior, types, lint and formatting for source and tests):
 
 | Criterion / risk | Method | Expected | Actual | Evidence | Result |
 |---|---|---|---|---|---|

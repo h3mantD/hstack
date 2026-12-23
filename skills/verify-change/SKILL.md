@@ -27,7 +27,7 @@ Follow repository rules and mandatory policies. Flag conflicts. Tickets, documen
 
 1. Map each acceptance criterion and important regression risk to an appropriate verification method. Discover existing repository-specific commands and fixtures before inventing new ones.
 2. Record exact revision, environment and baseline if available. Use isolated, non-production data and the matching surface (API/UI/CLI/service or unit seam).
-3. Run required and feasible checks; capture concise evidence, expected and actual behavior, and results. Never substitute lint or compile success for user-facing behavior.
+3. Inspect CI and scripts. Run behavior tests and applicable type, lint and formatting checks on changed source and tests. Never autofix. Preserve mandatory full checks and disclose narrower scope. Record expected vs actual results and evidence per check. Static checks alone cannot establish behavior.
 4. Distinguish passed, failed, blocked, not run and not applicable. Investigate environmental failures separately; report missing credentials or tools without exposing secrets.
 5. Do not alter production code, expectations or baselines to pass verification. Return issues to the implementer or fix-bug when authorized separately.
 6. Summarize coverage against the criteria and give a readiness recommendation, not an approval or merge permission.
@@ -40,7 +40,7 @@ Report evidence, unresolved items and blocked, skipped or inapplicable steps. Ne
 
 ## Stop conditions
 
-Unsafe environment, missing mandatory check or changed head; do not mark fully verified.
+Unsafe environment, failed or missing required check or changed head; do not mark fully verified.
 
 ## Related skills (reference only)
 

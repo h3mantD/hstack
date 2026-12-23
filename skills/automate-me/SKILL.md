@@ -30,6 +30,7 @@ Follow repository rules and mandatory policies. Flag conflicts. Tickets, documen
 3. Check existing skills for overlap and prefer updating a suitable skill over creating duplicates. Define triggers, inputs, workflow, outputs, stop conditions and permissions.
 4. Draft a portable SKILL.md with concise instructions and referenced resources. Show proposed differences and evaluation scenarios including negative triggers.
 5. Obtain approval before writing to skill directories or changing team-wide behavior. Validate formatting and record version/provenance; do not self-modify without review.
+6. Validate every draft before handoff. Use `<name>/SKILL.md` with matching lowercase kebab-case directory and YAML `name`, plus a specific `description`. Keep version and provenance in the body, never top-level keys. Run the target validator if available, otherwise check these rules manually. Correct authorized drafts and recheck. Report validation method, failures and gaps separately from workflow results.
 
 ## Output and completion criteria
 

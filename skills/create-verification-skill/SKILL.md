@@ -31,6 +31,7 @@ Follow repository rules and mandatory policies. Flag conflicts. Tickets, documen
 4. Run a safe representative scenario if authorized and tools are available. Record command, observed result and limitation; do not claim a recipe is validated without running it.
 5. Generate a project-local SKILL.md and narrowly scoped references using the target client's documented skill directory. Keep verification instructions independent of external write privileges.
 6. Preview and apply authorized files. Validate relative links and ensure there is a safe failure mode when the app cannot run.
+7. Validate every draft before handoff. Use `<name>/SKILL.md` with matching lowercase kebab-case directory and YAML `name`, plus a specific `description`. Keep version and provenance in the body, never top-level keys. Run the target validator if available, otherwise check these rules manually. Correct authorized drafts and recheck. Report validation method, failures and gaps separately from workflow results.
 
 ## Output and completion criteria
 

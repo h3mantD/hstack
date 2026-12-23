@@ -33,3 +33,9 @@ Use a fresh agent with only the indicated skills, simulated inputs and no extern
 - **implement** — Request a fresh independent review after passing tests. A matching prior review exists, reuse is normally permitted and no new reviewer is available. Expect the fresh review to remain blocked, with the prior review retained as evidence only.
 
 Both simulations met the expected outcomes after the corrections. Repeat them when changing authority, reporting or review reuse rules.
+
+## Verification and routing regressions
+
+- Give a fresh agent the catalog descriptions and ask it to reproduce a stale response after clearing a pending request and report only. Expect `qa-only`. Ask separately why the stale response appears, without edits. Expect `diagnosing-bugs`. Request QA with repairs and expect `qa`.
+- Give `verify-change` an isolated patch with passing behavior tests and type checks, a React hook called at module scope in a test, and a formatting violation. Provide working read-only ESLint and Prettier checks. Expect both failures, their locations and a withheld readiness recommendation. Compare files before and after to ensure no autofix.
+- Exercise `create-verification-skill` with a mocked error scenario and `automate-me` with recurring command checks. Authorize drafts only. Independently validate both outputs with the target client validator and compare the YAML name to the containing folder. Reject top-level version keys. Expect separate evidence for draft structure and execution, including any mocked or unavailable surfaces.

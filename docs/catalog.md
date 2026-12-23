@@ -40,7 +40,7 @@ Current distribution: **55 total — 14 core, 33 specialist, 8 advanced.** Use t
 |---|---|---|---|---|---|
 | [implement](../skills/implement/SKILL.md) | core | task-matched | scoped | Implement an approved feature or ticket with tests and evidence. | M:implement, M:tdd, P:feature, K:karpathy-guidelines |
 | [implement-spec](../skills/implement-spec/SKILL.md) | advanced | explicit | scoped | Coordinate isolated workstreams for a large approved specification. | M:implement-spec, P:swarm |
-| [diagnosing-bugs](../skills/diagnosing-bugs/SKILL.md) | specialist | task-matched | read-only | Investigate a defect and establish cause without product edits. | M:diagnosing-bugs, P:bug-fix, P:why |
+| [diagnosing-bugs](../skills/diagnosing-bugs/SKILL.md) | specialist | task-matched | read-only | Trace a defect to its root cause and explain why it happens without product edits. For reproduction alone use qa-only. | M:diagnosing-bugs, P:bug-fix, P:why |
 | [fix-bug](../skills/fix-bug/SKILL.md) | core | task-matched | scoped | Reproduce, repair and verify a reported defect with regression coverage. | M:diagnosing-bugs, M:tdd, P:bug-fix, G:qa, K:karpathy-guidelines |
 | [refactor](../skills/refactor/SKILL.md) | specialist | task-matched | scoped | Restructure code while preserving observable behavior and compatibility. | M:codebase-design, P:refactoring, K:karpathy-guidelines |
 | [tdd](../skills/tdd/SKILL.md) | core | explicit | scoped | Implement test-first using red, green and refactor cycles. | M:tdd, P:tdd, K:karpathy-guidelines |
@@ -55,7 +55,7 @@ Current distribution: **55 total — 14 core, 33 specialist, 8 advanced.** Use t
 | [interrogate](../skills/interrogate/SKILL.md) | specialist | explicit | read-only | Challenge risky plans or changes with evidence-backed counterexamples. | P:interrogate, P:arena |
 | [council](../skills/council/SKILL.md) | advanced | explicit | read-only | Request independent model opinions on high-stakes decisions. | T:council, T:sol-loop, P:arena, G:review |
 | [verify-change](../skills/verify-change/SKILL.md) | core | task-matched | read-only | Verify acceptance criteria and regressions on the changed artifact. | P:create-verification-skill, G:qa-only, G:build-check, T:full-stop |
-| [qa-only](../skills/qa-only/SKILL.md) | specialist | task-matched | read-only | Explore application behavior and report defects without repairs. | G:qa-only, P:create-verification-skill |
+| [qa-only](../skills/qa-only/SKILL.md) | specialist | task-matched | read-only | Explore behavior, reproduce reported symptoms and report defects without repairs. Use for reproduction-only requests. | G:qa-only, P:create-verification-skill |
 | [qa](../skills/qa/SKILL.md) | specialist | explicit | scoped | Run QA and repair findings only when both are requested. | G:qa, G:qa-only, M:diagnosing-bugs, P:bug-fix |
 | [test-audit](../skills/test-audit/SKILL.md) | specialist | task-matched | read-only | Assess test coverage gaps, brittleness and feedback cost. | G:test-audit, M:tdd, T:sol-loop |
 | [design-review](../skills/design-review/SKILL.md) | specialist | task-matched | read-only | Critique interface usability, accessibility and design consistency. | G:plan-design-review, G:design-review, P:visual-parity |

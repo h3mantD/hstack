@@ -1,6 +1,6 @@
 ---
 name: diagnosing-bugs
-description: Investigate a defect and establish cause without product edits.
+description: Trace a defect to its root cause and explain why it happens without product edits. For reproduction alone use qa-only.
 metadata:
   version: 0.2.0-draft
   category: development

@@ -1,6 +1,6 @@
 ---
 name: qa-only
-description: Explore application behavior and report defects without repairs.
+description: Explore behavior, reproduce reported symptoms and report defects without repairs. Use for reproduction-only requests.
 metadata:
   version: 0.2.0-draft
   category: quality
