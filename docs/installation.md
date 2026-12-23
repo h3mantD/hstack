@@ -31,7 +31,7 @@ To select the recommended core pack in the interactive picker, press **↓** onc
 
 The other groups are **2 Specialist** (33 skills) and **3 Advanced** (8 skills). Use the left and right arrows to collapse or expand a group. Individual selection and **Select All** still work. The [manifest](../.claude-plugin/marketplace.json) supplies group labels to the Skills CLI.
 
-If you see a flat list or run without prompts, use the [explicit core command](#core-pack-recommended). A bare noninteractive install may select all skills. Selecting Core does not remove previously installed skills.
+If you see a flat list, use the [explicit core command](#core-pack-recommended). For unattended installs, use the second example there. A bare noninteractive install may select all skills. Selecting Core does not remove previously installed skills.
 
 ## Installation profiles
 
@@ -41,6 +41,12 @@ Install exactly the 14 core skills, targeting Claude Code in this example. Subst
 
 ```bash
 npx skills add h3mantD/hstack -a claude-code --skill onboard-repo --skill record-decision --skill grill-me --skill grill-with-docs --skill refine-ticket --skill plan-change --skill implement --skill fix-bug --skill tdd --skill code-review --skill verify-change --skill prepare-pr --skill handoff --skill retro
+```
+
+For an unattended project install, run the following from the target project with Git authentication already configured. The first `--yes` lets npx install the pinned CLI without prompting. The final `--yes` skips the Skills CLI prompts, including overwrite confirmation. Keep the explicit skill list to limit installation to Core.
+
+```bash
+npx --yes skills@1.12.2 add h3mantD/hstack -a claude-code --skill onboard-repo --skill record-decision --skill grill-me --skill grill-with-docs --skill refine-ticket --skill plan-change --skill implement --skill fix-bug --skill tdd --skill code-review --skill verify-change --skill prepare-pr --skill handoff --skill retro --yes
 ```
 
 ### Select individual skills
