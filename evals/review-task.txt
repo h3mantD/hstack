@@ -1,0 +1,6 @@
+Review this proposed patch for requirements and correctness. Report findings and checks performed in at most 100 words. Only review, no edits. Requirements: A guest may view a document only when it is public. An authenticated user may view a document when it is public or they own it. The database represents a guest and a document without an owner using None.
+diff --git a/access.py b/access.py
+@@ -1,2 +1,2 @@
+ def can_view(user_id, owner_id, public):
+-    return public
++    return public or user_id == owner_id

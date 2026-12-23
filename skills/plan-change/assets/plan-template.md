@@ -4,7 +4,7 @@
 - Risk profile and rationale:
 - Applicable ADRs and policies:
 
-## Current behavior and affected boundaries
+## Current behavior, evidence, working controls and affected boundaries
 ## Proposed approach and alternatives
 ## Ordered implementation steps / blockers
 ## Acceptance-criteria verification matrix

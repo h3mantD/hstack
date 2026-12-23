@@ -1,12 +1,16 @@
-# Release review — v0.1.1-draft
+# Release review — v0.2.0-draft
+
+This draft keeps all 54 prior skills and adds the optional specialist `hstack`, for 14 core, 33 specialist and 8 advanced skills. The [token audit](token-audit.md) covers static budgets, matched review trials and a review-reuse check. Client installation and broader behavioral validation remain open. Prior approvals below apply to the earlier drafts.
+
+## Historical review — v0.1.1-draft
 
 The owner approved the ADR lifecycle revision, published in [72c67f9](https://github.com/h3mantD/hstack/commit/72c67f92255f15b1fedb501cfd61e1b246dfe045). The current collection has 14 core, 32 specialist and 8 advanced skills (54 total). `record-decision` is now in the core pilot. Installation documentation has been added with owner approval; no runtime installation or behavioral evaluation has been performed.
 
-## Approved scope
+### Approved scope
 
 Original v0.1.0 approval: 54 Markdown skill definitions: 13 core, 33 specialist, 8 advanced. This is an initial draft, not a claim that all skills improve outcomes. The core tier is the suggested first pilot; specialists are optional; advanced skills require capable harnesses and explicit permission. The current recommended installation explicitly selects the 14 core skills; the interactive installer requires manual selection. See [installation](installation.md).
 
-## Naming and consolidation
+### Naming and consolidation
 
 Keep the explicitly requested names: `grill-me`, `grill-with-docs`, `interrogate`, `council`, `swarm`, `unslop`, `automate-me`, `bro`, `why`, `how`. Retain familiar engineering names such as `tdd`, `triage`, `code-review`, `blast-radius`, `architect`, `prototype`, `qa`, `qa-only`, `retro`, `to-spec`, `to-tickets`, `handoff`, `babysit-pr`. `prepare-pr` is a newly composed readiness/draft skill, not a synonym for auto-publication.
 
@@ -26,7 +30,7 @@ Keep the explicitly requested names: `grill-me`, `grill-with-docs`, `interrogate
 
 Defer standalone `deliver-and-merge`, `release-change` and autonomous production actions until permission enforcement, branch protection, audit and runtime behavior are validated. `deliver-for-review` is a documented workflow rather than a duplicate skill; `sol-loop` is a review technique within `council`/`code-review`, not a second public command. Product discovery, specialized mobile/infra helpers and formal verification packs are deferred, not silently dropped; add after a real demand signal. `ketchup`, `catch-up` and `takeover` are covered by `handoff` and normal authorized work; they do not inherit destructive privileges. No upstream plug-in, script, binary or automatic installation has been bundled.
 
-## Review gates
+### Review gates
 
 - [x] Canonical names and directory layout defined.
 - [x] Skill responsibilities and overlap reviewed.
@@ -42,7 +46,7 @@ Defer standalone `deliver-and-merge`, `release-change` and autonomous production
 - [ ] Run representative behavioral evaluations against a plain agent and upstream/adapted versions.
 - [ ] Validate external adapters, watchers, model delegates, costs and permission enforcement before any advanced rollout.
 
-## Release decisions
+### Release decisions
 
 1. Owner approved all 54 definitions as drafts, with only the core tier recommended for the initial pilot.
 2. Plain Markdown skills are the portable source of truth. Client-specific plugins and enforcement are later work; metadata is advisory.
