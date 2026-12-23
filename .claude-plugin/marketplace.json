@@ -1,0 +1,87 @@
+{
+  "name": "hstack",
+  "owner": {
+    "name": "h3mantD"
+  },
+  "plugins": [
+    {
+      "name": "1-core",
+      "source": "./skills",
+      "description": "Recommended HStack skills for everyday engineering.",
+      "strict": false,
+      "skills": [
+        "./onboard-repo",
+        "./record-decision",
+        "./grill-me",
+        "./grill-with-docs",
+        "./refine-ticket",
+        "./plan-change",
+        "./implement",
+        "./fix-bug",
+        "./tdd",
+        "./code-review",
+        "./verify-change",
+        "./prepare-pr",
+        "./handoff",
+        "./retro"
+      ]
+    },
+    {
+      "name": "2-specialist",
+      "source": "./skills",
+      "description": "HStack skills for specific tasks and roles.",
+      "strict": false,
+      "skills": [
+        "./audit-context",
+        "./update-context",
+        "./domain-modeling",
+        "./update-glossary",
+        "./create-verification-skill",
+        "./maintain-verification-skill",
+        "./triage",
+        "./to-spec",
+        "./to-tickets",
+        "./architect",
+        "./codebase-design",
+        "./blast-radius",
+        "./prototype",
+        "./diagnosing-bugs",
+        "./refactor",
+        "./write-tests",
+        "./benchmark",
+        "./interrogate",
+        "./qa-only",
+        "./qa",
+        "./test-audit",
+        "./design-review",
+        "./verify-ui",
+        "./ci-audit",
+        "./how",
+        "./why",
+        "./bro",
+        "./unslop",
+        "./technical-writing",
+        "./research",
+        "./prevent-recurrence",
+        "./audit-agent-instructions",
+        "./hstack"
+      ]
+    },
+    {
+      "name": "3-advanced",
+      "source": "./skills",
+      "description": "HStack workflows requiring explicit permission and runtime support.",
+      "strict": false,
+      "skills": [
+        "./implement-spec",
+        "./council",
+        "./babysit-pr",
+        "./swarm",
+        "./compare-solutions",
+        "./automate-me",
+        "./evaluate-skill",
+        "./improve-workflow"
+      ]
+    }
+  ]
+}
