@@ -17,6 +17,12 @@ These are compositional recipes, not an executable orchestrator. A human can inv
 | Context maintenance | `audit-context` → `update-context` / `record-decision` / `update-glossary` | Approved minimal documentation delta |
 | Continuous improvement | `retro` → `prevent-recurrence` / `audit-agent-instructions` → `evaluate-skill` → `improve-workflow` | Validated proposal or approved improvement |
 
+A clear request can activate a `task-matched` skill directly. For example, “Fix this regression” can select `fix-bug`. An `explicit` skill requires a named request or an authorized workflow step. Neither grants extra permissions.
+
+A completed independent review during `implement` can satisfy the subsequent `code-review` gate. Pass its verdict, evidence, scope, requirements, base, head and working diff forward. Reuse it only if all still match and policy allows. Preserve unresolved findings. Review again on changed inputs, an explicit request or a fresh-review requirement. A self-review cannot satisfy an independence requirement.
+
+Related skills are references only. Never re-enter an active skill. Reuse confirmed decisions and evidence that still apply. If a skill is missing, follow the local fallback or report the gap. Continue independent authorized work.
+
 Before starting a workflow, [install the required skills](installation.md) and [onboard the target repository](getting-started.md). Related capabilities are optional where the definition provides a fallback; do not claim a missing skill ran.
 
 ## Architecture decision checkpoint

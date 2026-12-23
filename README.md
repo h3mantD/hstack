@@ -1,6 +1,6 @@
 # HStack — Engineering Skills
 
-> **v0.1.1-draft · ADR lifecycle update** — static checks passed; not a runtime-tested plugin or production release.
+> **v0.2.0-draft · Skill loading and token budgets** — static checks passed; not a runtime-tested plugin or production release.
 
 Portable, team-oriented engineering skills for an existing software development lifecycle. Use individual skills or compose them into risk-based workflows. No proprietary coding harness, tracker, model, or technology stack is assumed.
 
@@ -26,15 +26,16 @@ Start a fresh agent session and invoke `onboard-repo` in the target project. Rev
 
 [Full installation guide](docs/installation.md) · [First-task walkthrough](docs/getting-started.md)
 
-**Compatibility note:** the commands follow upstream installer documentation; actual HStack client installation and behavioral tests remain pending.
+**Compatibility note:** the commands follow upstream installer documentation; client installation and the full behavioral suite remain pending.
 
 ## Documentation
 
 - [Review and approval checklist](docs/release-review.md) — decisions, limitations and release gates.
-- [Skill catalog](docs/catalog.md) — all 54 skills, including their boundaries and sources.
+- [Skill catalog](docs/catalog.md) — all 55 skills, including their boundaries and sources.
 - [SDLC workflows](docs/workflows.md) — feature, bug fix, refactor, QA, architecture and delivery.
 - [Engineering baseline](docs/engineering-baseline.md) — short cross-skill principles.
 - [Project context and configuration](docs/project-context.md) — minimal documentation conventions.
+- [Token audit](docs/token-audit.md) — budgets, reproducible measurements and matched review trials.
 - [Evaluation cases](evals/scenarios.md) — planned behavioral tests; **not executed**.
 - [Provenance and licensing](docs/provenance.md) — upstream references and licensing limitations.
 
@@ -42,24 +43,26 @@ Start a fresh agent session and invoke `onboard-repo` in the target project. Rev
 
 | Skill | Use it for |
 |---|---|
-| [onboard-repo](skills/onboard-repo/SKILL.md) | Discover an existing repository and establish its minimal engineering context and agent configuration. Use when onboarding a repository or setting up skills for the first time. |
-| [record-decision](skills/record-decision/SKILL.md) | Prepare or record an architecture decision with alternatives, rationale and consequences. Use for consequential, durable engineering choices. |
-| [grill-me](skills/grill-me/SKILL.md) | Interview the user to resolve consequential choices in a plan, idea or design. Use when the user explicitly asks to be grilled or wants to sharpen their thinking. |
-| [grill-with-docs](skills/grill-with-docs/SKILL.md) | Run a structured grilling session informed by the domain glossary, architectural decisions and existing engineering docs; capture confirmed terminology and decisions as the design evolves. |
-| [refine-ticket](skills/refine-ticket/SKILL.md) | Turn an existing ticket or request into implementation-ready requirements and observable acceptance criteria. Use during backlog refinement or when a ticket is unclear. |
-| [plan-change](skills/plan-change/SKILL.md) | Prepare a risk-proportionate implementation plan for an understood requirement; use before a nontrivial feature, bug fix or refactor. |
-| [implement](skills/implement/SKILL.md) | Implement an approved task with scoped changes, project-specific tests and evidence. Use for feature work or a clear engineering ticket. |
-| [fix-bug](skills/fix-bug/SKILL.md) | Reproduce, diagnose, repair and verify a reported software defect with focused changes and appropriate regression coverage. |
-| [tdd](skills/tdd/SKILL.md) | Drive implementation using a red-green-refactor loop at policy-approved public behavior seams. Use for test-first features or bug fixes. |
-| [code-review](skills/code-review/SKILL.md) | Review a scoped diff for specification compliance, correctness, repository standards and realistic risks; use before submitting a change or reviewing a PR. |
-| [verify-change](skills/verify-change/SKILL.md) | Demonstrate that a change satisfies its acceptance criteria and preserves required behavior through appropriate checks on the real artifact. Use before claiming completion. |
-| [prepare-pr](skills/prepare-pr/SKILL.md) | Prepare a review-ready pull or merge request with scope, ticket links and verification evidence. Use when implementation is ready for review. |
-| [handoff](skills/handoff/SKILL.md) | Transfer a task to another developer or agent with concise durable context and evidence; use at session boundaries, ownership changes or interrupted work. |
-| [retro](skills/retro/SKILL.md) | Review a completed engineering task or period to identify actionable improvements in workflow, tools, checks and context. Use for session or sprint retrospectives. |
+| [onboard-repo](skills/onboard-repo/SKILL.md) | Discover repository conventions and propose minimal engineering context during onboarding. |
+| [record-decision](skills/record-decision/SKILL.md) | Draft or record consequential architecture decisions and ADR replacements. |
+| [grill-me](skills/grill-me/SKILL.md) | Interview the user on request to resolve consequential design choices. |
+| [grill-with-docs](skills/grill-with-docs/SKILL.md) | Interview using project docs and capture confirmed terminology and decisions. |
+| [refine-ticket](skills/refine-ticket/SKILL.md) | Clarify a ticket into testable requirements and assess readiness. |
+| [plan-change](skills/plan-change/SKILL.md) | Plan a feature, fix or refactor before editing. |
+| [implement](skills/implement/SKILL.md) | Implement an approved feature or ticket with tests and evidence. |
+| [fix-bug](skills/fix-bug/SKILL.md) | Reproduce, repair and verify a reported defect with regression coverage. |
+| [tdd](skills/tdd/SKILL.md) | Implement test-first using red, green and refactor cycles. |
+| [code-review](skills/code-review/SKILL.md) | Review a diff or PR against requirements, correctness and repository standards. |
+| [verify-change](skills/verify-change/SKILL.md) | Verify acceptance criteria and regressions on the changed artifact. |
+| [prepare-pr](skills/prepare-pr/SKILL.md) | Draft a PR with scope, risks and verification evidence. |
+| [handoff](skills/handoff/SKILL.md) | Transfer or resume engineering work across sessions or owners. |
+| [retro](skills/retro/SKILL.md) | Review a completed task or sprint for actionable improvements. |
 
-The catalog also includes 32 on-demand specialist skills and 8 advanced skills. Do not enable all skills globally by default. Choose only what the team's workflow needs.
+The catalog also includes 33 on-demand specialist skills and 8 advanced skills. Do not enable all skills globally by default. Choose only what the team's workflow needs.
 
 ## Usage
+
+The optional specialist `hstack` recommends a short workflow on explicit request. For example, “Use hstack to choose how to investigate this regression without edits.” Direct skill requests skip the router. Related skills are references. Load only the steps and templates needed for the task.
 
 Each `skills/<name>/SKILL.md` is a portable Markdown instruction file. Install the whole skill directory with its supporting assets. A client may expose a slash command, mention or explicit instruction instead. The catalog's tier, activation and mode metadata are advisory; they are not runtime permissions. See [installation](docs/installation.md) for update, lockfile restore, removal and troubleshooting instructions.
 
@@ -73,4 +76,4 @@ Original HStack material is [MIT-licensed](LICENSE). See [third-party notices](T
 
 ## Validation
 
-Run `python scripts/validate_skills.py` from this directory (Python 3 + PyYAML; see `requirements-dev.txt`). This checks static format and catalog consistency only. See [release review](docs/release-review.md) for remaining runtime evaluation and licensing limitations.
+Install `requirements-dev.txt` and run `python scripts/validate_skills.py` for static checks and `python scripts/audit_tokens.py --check` for token budgets. Run `python -B -m unittest discover -s tests` for validator regression tests. Each skill embeds the [shared execution contract](scripts/execution-contract.txt) for standalone use. Keep its text synchronized across all skills. Related skills are a comma-separated list of backticked catalog names in catalog order ending in a period. Omit the section for empty lists. See [release review](docs/release-review.md) for remaining runtime evaluation and licensing limitations.

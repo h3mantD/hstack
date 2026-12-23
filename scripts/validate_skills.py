@@ -9,6 +9,7 @@ except ImportError:
 root = Path(__file__).resolve().parent.parent
 manifest = json.loads((root / "catalog.json").read_text())
 entries = manifest["skills"]
+contract = (root / "scripts/execution-contract.txt").read_text().strip()
 errors = []
 known = {e["name"] for e in entries}
 actual = {p.parent.name for p in (root / "skills").glob("*/SKILL.md")}
@@ -32,6 +33,19 @@ for e in entries:
     if not isinstance(desc, str) or not 1 <= len(desc) <= 1024 or desc != e["description"]:
         errors.append(f"{n}: invalid or inconsistent description")
     meta = fm.get("metadata", {})
+    sections = re.findall(r"^## ([^\n]+)\n(.*?)(?=^## |\Z)", body, re.M | re.S)
+    contracts = [(title, text.strip()) for title, text in sections if title.startswith("Execution contract")]
+    if not contract or contracts != [("Execution contract", contract)]:
+        errors.append(f"{n}: execution contract must match scripts/execution-contract.txt")
+    related = [(title, text.strip()) for title, text in sections if title.startswith("Related skills")]
+    expected = []
+    if e["related"]:
+        names = ", ".join(f"`{dep}`" for dep in e["related"])
+        expected = [("Related skills (reference only)", names + ".")]
+    if related != expected or len(set(e["related"])) != len(e["related"]):
+        errors.append(f"{n}: related skills must list only catalog names in catalog order, once each")
+    if "Invoke if available and authorized" in body:
+        errors.append(f"{n}: related skills must not trigger automatic invocation")
     if meta.get("tier") != e["tier"] or meta.get("mode") != e["mode"] or meta.get("activation") != e["activation"] or meta.get("category") != e["category"].lower():
         errors.append(f"{n}: inconsistent metadata")
     if len(raw.splitlines()) > 500:
