@@ -1,0 +1,450 @@
+#docs:not([hidden]) {
+  display: grid;
+  grid-template-columns: 205px minmax(0, 1fr) 195px;
+  gap: clamp(24px, 3.5vw, 56px);
+  align-items: start;
+  padding: 44px 0 70px;
+}
+#docs aside {
+  position: sticky;
+  top: 24px;
+  max-height: calc(100vh - 48px);
+  overflow: auto;
+}
+#library summary,
+#outline strong {
+  font-weight: 700;
+  font-size: 14px;
+  margin-bottom: 10px;
+  display: block;
+}
+#library summary {
+  margin-top: 24px;
+  cursor: pointer;
+}
+#library .search {
+  height: 40px;
+  font-size: 14px;
+  margin: 3px;
+}
+#pages,
+#outline div {
+  display: grid;
+  gap: 3px;
+  color: var(--muted);
+  font-size: 14px;
+}
+#pages a,
+#outline a {
+  padding: 7px 10px;
+  border-radius: 6px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+#pages a:hover,
+#outline a:hover {
+  background: var(--wash);
+}
+#pages [aria-current] {
+  background: var(--mint);
+  color: var(--accent);
+  font-weight: 600;
+}
+#outline a {
+  font-size: 13px;
+  padding: 5px 0;
+}
+#outline .sub {
+  padding-left: 12px;
+}
+#outline {
+  border-left: 1px solid var(--line);
+  padding-left: 18px;
+}
+#reader .row {
+  font-size: 14px;
+  color: var(--accent);
+  font-weight: 600;
+}
+#pager {
+  border-top: 1px solid var(--line);
+  padding-top: 22px;
+  margin-top: 38px;
+}
+#pager a:last-child:not(:first-child) {
+  text-align: right;
+}
+nav .active,
+#prose a {
+  color: var(--accent);
+}
+#prose a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#prose {
+  font-size: 16px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+#prose h1 {
+  font-size: clamp(32px, 3.2vw, 46px);
+  letter-spacing: -0.045em;
+  margin: 16px 0 20px;
+}
+#prose h2 {
+  font-size: 25px;
+  letter-spacing: -0.035em;
+  margin: 38px 0 14px;
+}
+#prose h3 {
+  font-size: 19px;
+  letter-spacing: -0.02em;
+  margin: 28px 0 10px;
+}
+#prose :is(h2, h3) {
+  scroll-margin-top: 26px;
+}
+#prose p,
+#prose li {
+  color: var(--fg);
+  margin: 0 0 16px;
+}
+#prose li {
+  margin-bottom: 7px;
+}
+#prose :is(ul, ol) {
+  padding-left: 24px;
+}
+#prose blockquote {
+  border-left: 3px solid var(--accent);
+  margin: 20px 0;
+  padding: 14px 20px;
+  background: var(--wash);
+}
+#prose blockquote p:last-child {
+  margin: 0;
+}
+#prose :not(pre) > code {
+  background: var(--wash);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 1px 4px;
+  font-size: 0.88em;
+}
+#prose pre {
+  overflow: auto;
+  background: var(--code-bg, #142321);
+  color: var(--code-fg, #effff9);
+  border-radius: 10px;
+  padding: 44px 18px 16px;
+  line-height: 1.5;
+}
+#prose .sample {
+  position: relative;
+}
+#prose .sample button {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  color: var(--copy-fg, #ddf8ef);
+  background: var(--copy-bg, #263b38);
+  border: 0;
+  font-size: 12px;
+  padding: 5px 10px;
+}
+.table-scroll {
+  overflow: auto;
+  margin: 20px 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+#prose table {
+  border-collapse: collapse;
+  font-size: 14px;
+  text-align: left;
+  line-height: 1.55;
+  width: 100%;
+  overflow-wrap: normal;
+}
+#prose th {
+  background: var(--wash);
+}
+#prose th,
+#prose td {
+  padding: 12px;
+  vertical-align: top;
+  min-width: 115px;
+}
+#prose td {
+  border-top: 1px solid var(--line);
+}
+@media (max-width: 1060px) {
+  #docs:not([hidden]) {
+    grid-template-columns: 190px minmax(0, 1fr);
+  }
+  #outline {
+    display: none;
+  }
+}
+@media (max-width: 800px) {
+  #docs:not([hidden]) {
+    display: block;
+    padding: 20px 0 40px;
+  }
+  #docs aside {
+    position: static;
+    max-height: none;
+    overflow: visible;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 6px;
+  }
+  #library summary {
+    display: list-item;
+    margin: 14px 4px;
+  }
+  #pages {
+    max-height: 260px;
+    overflow: auto;
+  }
+}
+
+#prose .milestone {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+}
+.milestone svg {
+  border-radius: 12px;
+  width: 40px;
+  height: 40px;
+  padding: 9px;
+  color: var(--accent);
+  background: var(--mint);
+}
+.milestone span {
+  font-size: 13px;
+  letter-spacing: 0;
+  font-weight: 400;
+  color: var(--muted);
+}
+#prose .timeline {
+  margin: 0 0 0 19px;
+  padding: 18px 0 28px 32px;
+  list-style: none;
+  border-left: 2px solid var(--line);
+}
+#prose .timeline li {
+  position: relative;
+  margin: 0;
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+#prose .timeline li + li {
+  margin-top: 14px;
+}
+.timeline li::before {
+  content: "";
+  position: absolute;
+  top: 21px;
+  left: -40px;
+  width: 8px;
+  height: 8px;
+  background: var(--bg);
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 0 4px var(--bg);
+  border-radius: 50%;
+}
+.skill-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+#prose .skill-title a {
+  font:
+    600 16px/1.4 ui-monospace,
+    monospace;
+  letter-spacing: -0.4px;
+  text-decoration: none;
+  color: var(--fg);
+}
+#prose .skill-title a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+.skill-title small {
+  margin: 0;
+}
+.skill-title .core {
+  background: var(--mint);
+  color: var(--accent);
+}
+#prose .timeline p {
+  margin: 6px 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+#prose summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+}
+.timeline dl {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 6px 16px;
+  margin: 10px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+.timeline dd {
+  margin: 0;
+}
+.timeline dt {
+  color: var(--muted);
+}
+#prose .catalog-key {
+  margin-bottom: 12px;
+}
+#prose .catalog-key p {
+  margin-top: 8px;
+  font-size: 14px;
+}
+#prose .category-jump {
+  display: none;
+}
+#prose .milestone:first-of-type {
+  margin-top: 28px;
+}
+@media (max-width: 1060px) {
+  #prose .category-jump {
+    display: block;
+    width: 100%;
+  }
+}
+@media (max-width: 520px) {
+  #prose .timeline {
+    margin-left: 14px;
+    padding-left: 20px;
+  }
+  .timeline li::before {
+    left: -28px;
+  }
+  .milestone svg {
+    width: 30px;
+    height: 30px;
+    padding: 6px;
+  }
+  #prose .timeline li {
+    padding: 12px;
+  }
+  #prose .milestone {
+    font-size: 21px;
+    gap: 8px;
+  }
+}
+
+#prose .steps {
+  counter-reset: step;
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+#prose .steps li {
+  counter-increment: step;
+  padding: 10px 14px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+#prose .steps li + li {
+  margin-top: 8px;
+}
+#prose .steps li::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  top: 10px;
+  left: -46px;
+  border: 0;
+  background: var(--mint);
+  color: var(--accent);
+  font: 600 13px monospace;
+}
+#prose .steps li code {
+  background: transparent;
+  padding: 0;
+  border: none;
+  font-weight: 600;
+  font-size: 14px;
+}
+.outcome {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 14px;
+  font-size: 14px;
+  line-height: 1.5;
+  background: var(--wash);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  margin: 0 0 36px 19px;
+  padding: 12px 16px;
+}
+.outcome strong {
+  color: var(--accent);
+}
+@media (max-width: 520px) {
+  #prose .steps li::before {
+    left: -34px;
+  }
+  .outcome {
+    grid-template-columns: 1fr;
+    margin-left: 14px;
+  }
+}
+#prose .timeline .search-match {
+  scroll-margin-top: 24px;
+  border-color: var(--accent);
+  box-shadow: inset 3px 0 var(--accent);
+  outline-offset: -2px;
+}
+#prose pre:focus-visible {
+  outline-color: #66ebc1;
+}
+@media (max-width: 800px) {
+  #library summary,
+  #prose summary,
+  #pages a,
+  #pager a,
+  #prose .sample button {
+    min-height: 44px;
+    padding-block: 10px;
+  }
+  #library summary {
+    margin-block: 4px;
+  }
+  #prose pre {
+    padding-top: 58px;
+  }
+  #prose .sample button {
+    min-width: 56px;
+  }
+}
+
+#outline [aria-current="location"] {
+  color: var(--accent);
+  background: var(--mint);
+  box-shadow: -3px 0 var(--accent);
+  padding-left: 8px;
+}
+#outline .sub[aria-current="location"] {
+  padding-left: 16px;
+}

@@ -187,4 +187,4 @@ Use the relevant scope and options from the [CLI reference](https://github.com/v
 | Related skill unavailable | Install the needed skill from the catalog or follow the documented fallback; do not claim missing functionality ran. |
 | Advanced operation unavailable | Check actual client tools, provider permissions, isolation and budgets; do not assume multi-agent or watcher support. |
 
-For CLI-specific issues, see [upstream troubleshooting](https://github.com/vercel-labs/skills/blob/main/docs/troubleshooting.md). For HStack workflow issues, see [project context](project-context.md), [SDLC workflows](workflows.md) and the [release review](release-review.md).
+For CLI-specific issues, see [upstream troubleshooting](https://github.com/vercel-labs/skills/blob/main/docs/troubleshooting.md). For HStack workflow issues, see [project context](project-context.md) and [SDLC workflows](workflows.md).

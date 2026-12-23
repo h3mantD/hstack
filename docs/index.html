@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HStack — Engineering skills for coding agents</title>
+    <meta
+      name="description"
+      content="Explore HStack engineering skills, build a custom install command and follow workflows for coding agents."
+    />
+    <link rel="stylesheet" href="assets/style.css" />
+    <script defer src="assets/catalog.js"></script>
+    <script defer src="assets/app.js"></script>
+    <link rel="stylesheet" href="assets/docs.css" />
+    <script defer src="assets/guides.js"></script>
+    <script defer src="assets/docs.js"></script>
+  </head>
+  <body class="dark">
+    <script>
+      // Apply a saved light theme before the first paint.
+      const themeKey = "hstack:theme";
+      try {
+        if (localStorage.getItem(themeKey) === "light") {
+          document.body.classList.remove("dark");
+        }
+      } catch {
+        // Keep the default when storage is unavailable.
+      }
+    </script>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#"
+          ><svg viewBox="0 0 36 36" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M1 10 18 1l17 9-17 9zM1 17l4-2 13 7 13-7 4 2-17 9z"
+            />
+            <path fill="#0ba980" d="m1 24 4-2 13 7 13-7 4 2-17 9z" /></svg
+          >HStack</a
+        >
+        <nav>
+          <a href="#skills">Skills</a><a href="#workflows">Workflows</a
+          ><a href="#docs/getting-started">Docs</a>
+        </nav>
+        <a
+          class="github"
+          href="https://github.com/h3mantD/hstack"
+          aria-label="GitHub repository"
+          ><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M12 0a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.9 2.8 1.4 3.5 1.1.1-.8.4-1.4.8-1.7-2.7-.3-5.5-1.3-5.5-6A4.7 4.7 0 0 1 5.6 8c-.2-.3-.6-1.6.1-3.3 0 0 1-.4 3.4 1.2a12 12 0 0 1 5.8 0c2.4-1.6 3.4-1.2 3.4-1.2.7 1.7.3 3 .1 3.3a4.7 4.7 0 0 1 1.3 3.3c0 4.7-2.8 5.7-5.5 6 .5.4.8 1.2.8 2.3v3.2c0 .3.2.7.8.6A12 12 0 0 0 12 0Z"
+            /></svg
+          ><span>GitHub</span></a
+        >
+        <button id="theme" aria-label="Toggle dark mode"></button>
+      </div>
+    </header>
+    <main id="home">
+      <section class="wrap hero">
+        <div>
+          <span id="release"></span>
+          <h1>Engineering skills<br />for coding agents<span>.</span></h1>
+          <p>
+            Explore <b id="total"></b> reusable skills for planning, building,
+            reviewing, and shipping software with your coding agent.
+          </p>
+          <div class="command">
+            <code id="quick">npx skills add h3mantD/hstack</code
+            ><button
+              data-copy="quick"
+              aria-label="Copy install command"
+            ></button>
+          </div>
+          <a class="guide" href="#docs/installation">Installation guide</a>
+        </div>
+        <img src="assets/stack.svg" alt="" />
+      </section>
+      <section id="skills">
+        <div class="wrap">
+          <div class="row">
+            <h2>Skill explorer <span id="count" aria-live="polite"></span></h2>
+            <div class="selection">
+              <span id="selection-count" role="status">0 selected</span>
+              <button class="primary" id="builder">
+                Build install command
+              </button>
+            </div>
+          </div>
+          <div class="filters">
+            <label class="search"
+              ><input
+                type="search"
+                id="query"
+                aria-label="Search skills"
+                placeholder="Search skills…"
+              /><kbd>/</kbd></label
+            >
+            <select id="category" aria-label="Filter by category">
+              <option value="">All categories</option>
+            </select>
+            <div id="tiers" role="group" aria-label="Filter by tier"></div>
+          </div>
+          <div id="cards"></div>
+          <p id="empty" hidden>
+            No matching skills. <button id="reset">Clear filters</button>
+          </p>
+        </div>
+      </section>
+      <section id="workflows" class="wrap">
+        <h2>Workflows</h2>
+        <p>
+          Choose a sequence, then invoke each skill in order. Follow your
+          repository’s approval rules.
+        </p>
+        <div id="recipes"></div>
+        <a class="guide" href="#docs/workflows">All workflows</a>
+      </section>
+    </main>
+    <main id="docs" class="wrap" hidden>
+      <aside id="library" aria-label="Documentation library">
+        <label class="search"
+          ><input
+            type="search"
+            id="find-guide"
+            placeholder="Search docs…"
+            aria-label="Search documentation"
+        /></label>
+        <details open id="guide-list">
+          <summary>Documentation</summary>
+          <div id="pages"></div>
+        </details>
+      </aside>
+      <div id="reader">
+        <div class="row">
+          <a href="#docs/getting-started">Docs</a
+          ><a class="guide" id="source">View on GitHub</a>
+        </div>
+        <div id="prose"></div>
+        <div class="row" id="pager"></div>
+      </div>
+      <aside id="outline" aria-label="On this page">
+        <strong>On this page</strong>
+        <div></div>
+      </aside>
+    </main>
+    <footer>
+      <div class="wrap row">HStack<a href="#">Back to top ↑</a></div>
+    </footer>
+    <dialog aria-labelledby="title">
+      <div class="row">
+        <h2 id="title">Build install command</h2>
+        <button id="close" aria-label="Close">×</button>
+      </div>
+      <div
+        class="builder-content"
+        tabindex="0"
+        role="region"
+        aria-label="Command options and selected skills"
+      >
+        <div id="builder-options">
+          <p>
+            Choose skills in the explorer or start with the core pack. Run the
+            command in your project with GitHub access to HStack.
+          </p>
+          <label
+            >Agent
+            <select id="agent">
+              <option value="">Ask on install</option>
+              <option value="codex">Codex</option>
+              <option value="claude-code">Claude Code</option>
+              <option value="cursor">Cursor</option>
+              <option value="opencode">OpenCode</option>
+              <option value="github-copilot">GitHub Copilot</option>
+              <option value="gemini-cli">Gemini CLI</option>
+            </select></label
+          >
+          <div class="row">
+            <button id="core">Add core pack</button
+            ><button id="clear">Clear selection</button>
+          </div>
+          <div id="picked"></div>
+        </div>
+        <div id="command-preview" hidden>
+          <code id="custom"></code>
+        </div>
+      </div>
+      <button
+        id="preview-command"
+        aria-controls="command-preview"
+        aria-expanded="false"
+        hidden
+      >
+        Preview command
+      </button>
+      <div class="row builder-actions">
+        <span id="picked-count" role="status"></span>
+        <button class="primary" data-copy="custom" aria-live="polite">
+          Copy command
+        </button>
+      </div>
+    </dialog>
+    <div class="sr-only" id="copy-status" role="status"></div>
+  </body>
+</html>

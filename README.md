@@ -90,3 +90,11 @@ Original HStack material is [MIT-licensed](LICENSE). See [third-party notices](T
 ## Validation
 
 Install `requirements-dev.txt` and run `python scripts/validate_skills.py` for static checks and `python scripts/audit_tokens.py --check` for token budgets. Run `python -B -m unittest discover -s tests` for validator regression tests. Each skill embeds the [shared execution contract](scripts/execution-contract.txt) for standalone use. Keep its text synchronized across all skills. Related skills are a comma-separated list of backticked catalog names in catalog order ending in a period. Omit the section for empty lists. See [release review](docs/release-review.md) for remaining runtime evaluation and licensing limitations.
+
+## Skill explorer
+
+Open [docs/index.html](docs/index.html) locally to browse skills and build an installation command. After changing [catalog.json](catalog.json), run `python scripts/site_catalog.py` and include the refreshed website data in the same change. CI checks for drift with `python scripts/site_catalog.py --check`.
+
+The Docs tab renders the Markdown guides in `docs/`. After installing the development requirements, run `python scripts/site_docs.py` when a guide changes. Add new guides to `GUIDES` in [the generator](scripts/site_docs.py) to set their navigation order. CI checks the generated content and internal guide links.
+
+Run `node --test tests/site.test.cjs` with Chrome installed and the `playwright` package available to Node to check the website interactions. The tests open the local HTML file and use a simulated clipboard. They do not run skill installation commands.
