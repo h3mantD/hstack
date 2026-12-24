@@ -96,10 +96,18 @@ function addId(ids, field, value) {
 // Consume quoted values as units so messages cannot inject ID fields.
 const quoted = /"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/;
 // Restrict colon fields so a level prefix like "INFO:" cannot consume the ID.
+const colonKey =
+  /(?:event|expected|message|msg|(?:request|invocation|trace|correlation|run)[_-]?id)\s*:/;
+const startsColonField = new RegExp("^" + colonKey.source, "iu");
 const key =
-  /(?<![^\s,;|\[{])([\p{L}\p{N}_.-]+\s*=|(?:event|expected|message|msg|(?:request|invocation|trace|correlation|run)[_-]?id)\s*:)[ \t]*/;
+  /(?<![^\s,;|\[{])/.source +
+  "(" +
+  /[\p{L}\p{N}_.-]+\s*=/.source +
+  "|" +
+  colonKey.source +
+  ")[ \t]*";
 const textField = new RegExp(
-  key.source + "(" + quoted.source + "|[^\\s,;|\\]}]*)|(?<!\\w)(?:" + quoted.source + ")",
+  key + "(" + quoted.source + "|[^\\s,;|\\]}]*)|(?<!\\w)(?:" + quoted.source + ")",
   "giu",
 );
 
@@ -124,8 +132,12 @@ function textParts(text, ids) {
       throw new Error("invalid field delimiter");
     const field = idField.exec(name);
     if (field) {
-      // An empty ID can consume the next key= token. Keep double padding (abc==).
-      if (/^[\p{L}\p{N}_.-]+=(?!=)/u.test(value) || /^[ \t]+=/.test(text.slice(offset)))
+      // Empty IDs can swallow the next field. Preserve padded and namespaced IDs.
+      if (
+        startsColonField.test(value) ||
+        /^[\p{L}\p{N}_.-]+(?:=(?!=)|:$)/u.test(value) ||
+        /^[ \t]+[:=]/.test(text.slice(offset))
+      )
         throw new Error("missing correlation ID before next field");
       addId(ids, field[1], value);
     } else if (name === "event") {
@@ -209,13 +221,14 @@ function literalPattern(literal, runtime) {
 }
 
 // A partial match in prose is weaker evidence than a named event. Require
-// an explicit failure marker when a preceding qualifier changes its meaning.
-function ambiguousMatch(text, start) {
+// a full marker for qualified outcomes and for keys such as "committed: false".
+function ambiguousMatch(text, start, end) {
   const prefix = text
     .slice(0, start)
     .split(/[.!?;,\n|]/)
     .at(-1);
   return (
+    /^(?:\\?["'])?\s*[:=]/.test(text.slice(end)) ||
     /\{\s*\\?"/.test(text) ||
     /(?:\b(?:no|not|never|without|failed|expected|unconfirmed)\b|n['’]t\b)/i.test(prefix) ||
     /(?:^|\s)[\w.-]+\s*[:=]\s*["']?$/.test(prefix)
@@ -250,7 +263,7 @@ function checkPath(tour, evidence, markers, runtime) {
       pattern.lastIndex = 0;
       const match = pattern.exec(text);
       if (!match) continue;
-      if (runtime && !exact && ambiguousMatch(text, match.index))
+      if (runtime && !exact && ambiguousMatch(text, match.index, pattern.lastIndex))
         throw new Error(node + ": ambiguous outcome; use an exact event field");
       pattern.lastIndex = match.index + (literal.codePointAt(0) > 0xffff ? 2 : 1);
       if (events.has(node) || pattern.test(text))

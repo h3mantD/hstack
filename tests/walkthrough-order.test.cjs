@@ -268,10 +268,26 @@ test("an empty ID cannot borrow the next assignment as its value", (t) => {
   }
 });
 
+test("an empty ID cannot consume a colon-delimited field", (t) => {
+  const { cli, write, manifest } = fixture(t);
+  const args = markers.flatMap((m) => ["--event", m]);
+  for (const prefix of [
+    "request_id= event: ",
+    "trace-id: msg : ",
+    "run_id= user: ",
+    "request_id= event:failed ",
+  ]) {
+    const log = write(run.file, prefix + "received\n" + prefix + "committed");
+    assert.match(cli(2, "--trace", log, ...args), /missing correlation ID/);
+    assert.throws(() => manifest([{ file: run.file, events: markers }]), /missing correlation ID/);
+  }
+});
+
 test("accept consistent plain text, JSONL, mixed records and logfmt", () => {
   for (const evidence of [
     "run_id=42 received\nrun_id=42 transaction committed.",
     "request_id=abc== event=received\nrequest_id=abc== event=committed",
+    "request_id=job:42 event: received\nrequest_id=job:42 event: committed",
     'request_id="123" received\nrequest_id="123" committed',
     '{"requestId":"x","message":"received"}\n{"requestId":"x","msg":"committed"}',
     '{"requestId":"x","event":"received"}\nrequest-id: x committed',
@@ -335,6 +351,8 @@ test("numeric lines in text logs remain untagged probes", () => {
 
 for (const [name, line] of [
   ["negated outcome", "request_id=x transaction was not committed"],
+  ["false colon value", "request_id=x committed: false"],
+  ["false message assignment", 'request_id=x msg="committed=false"'],
   ["pipe metadata", "request_id=x failed|expected=committed"],
   ["colon metadata", "request_id=x event: failed, expected: committed"],
   ["prefixed JSON", 'INFO request_id=x {"event":"failed","expected":"committed"}'],
@@ -354,6 +372,9 @@ test("free text and message fields cannot hide a negated or metadata-only match"
     "never committed",
     "wasn't committed",
     "not successfully committed",
+    "committed : false",
+    "committed=0",
+    '"committed": false',
     "failed|expected=committed",
     "event: failed, expected: committed",
     'INFO {"event":"failed","expected":"committed"}',
@@ -368,6 +389,15 @@ test("free text and message fields cannot hide a negated or metadata-only match"
 });
 
 test("explicit failure markers and positive events remain verifiable", () => {
+  for (const outcome of ["committed: false", "committed=false"]) {
+    assert.deepEqual(
+      check(tour, "request_id=x received\nrequest_id=x " + outcome, [
+        "start=received",
+        "save=" + outcome,
+      ]),
+      pair,
+    );
+  }
   for (const line of [
     "request_id=x|event: committed|expected=failed",
     "INFO: request_id=x event: committed",
