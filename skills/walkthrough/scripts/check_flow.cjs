@@ -116,6 +116,8 @@ function textParts(text, ids) {
   if (/\{\s*"/.test(text)) throw new Error("use standalone JSON records without a log prefix");
   const parts = [];
   let event,
+    message,
+    duplicateMessage = false,
     offset = 0;
   for (const match of text.matchAll(textField)) {
     if (!match[1]) continue;
@@ -132,8 +134,9 @@ function textParts(text, ids) {
       throw new Error("invalid field delimiter");
     const field = idField.exec(name);
     if (field) {
-      // Empty IDs can swallow the next field. Preserve padded and namespaced IDs.
+      // In logfmt, whitespace after "=" ends an empty ID. Colon fields allow spaces.
       if (
+        (match[1].endsWith("=") && /\s/.test(match[0][match[1].length])) ||
         startsColonField.test(value) ||
         /^[\p{L}\p{N}_.-]+(?:=(?!=)|:$)/u.test(value) ||
         /^[ \t]+[:=]/.test(text.slice(offset))
@@ -144,11 +147,16 @@ function textParts(text, ids) {
       if (event !== undefined || !value.trim())
         throw new Error("expected one nonempty event field");
       event = value;
-    } else if (name === "message" || name === "msg") parts.push([value, false]);
-    else parts.push([match[0], true]);
+    } else if (name === "message" || name === "msg") {
+      duplicateMessage = message !== undefined;
+      message = value;
+    } else parts.push([match[0], true]);
   }
+  if (event !== undefined) return [[event, true]];
+  if (duplicateMessage) throw new Error("expected only one message or msg field");
+  if (message !== undefined) return [[message, false]];
   parts.push([text.slice(offset), false]);
-  return event === undefined ? parts : [[event, true]];
+  return parts;
 }
 
 // Reject fractional/exponent IDs before rounding can merge distinct runs.
@@ -198,6 +206,8 @@ function* traceRecords(evidence) {
         if (field) addId(ids, field[1], value);
       }
       const exact = "event" in record;
+      if (!exact && "message" in record && "msg" in record)
+        throw new Error("expected only one message or msg field");
       const text = exact
         ? record.event
         : "message" in record
@@ -209,7 +219,12 @@ function* traceRecords(evidence) {
       parts = [[text, exact]];
     } else parts = textParts(String(record), ids);
     for (const [name, value] of ids) addId(identities, name, value);
-    for (const [text, exact] of parts) yield { text, exact, ids };
+    // Keep qualifiers across interleaved metadata, but never across records.
+    let negated = false;
+    for (const [text, exact] of parts) {
+      yield { text, exact, ids, negated };
+      if (!exact) negated = negatedClause(text, negated);
+    }
   }
 }
 
@@ -222,15 +237,22 @@ function literalPattern(literal, runtime) {
 
 // A partial match in prose is weaker evidence than a named event. Require
 // a full marker for qualified outcomes and for keys such as "committed: false".
-function ambiguousMatch(text, start, end) {
-  const prefix = text
-    .slice(0, start)
-    .split(/[.!?;,\n|]/)
-    .at(-1);
+function negatedClause(text, prior) {
+  const clauses = text.split(/[.!?;,\n|]/);
   return (
-    /^(?:\\?["'])?\s*[:=]/.test(text.slice(end)) ||
+    (prior && clauses.length === 1) ||
+    /(?:\b(?:no|not|never|without|failed|expected|unconfirmed)\b|n['’]t\b)/i.test(clauses.at(-1))
+  );
+}
+
+function ambiguousMatch(text, start, end, negated) {
+  const prefix = text.slice(0, start);
+  return (
+    /^(?:\\?["'])?\s*(?:[:=]|\b(?:is\s+|was\s+)?(?:false|failed|denied|rejected)\b)/i.test(
+      text.slice(end),
+    ) ||
     /\{\s*\\?"/.test(text) ||
-    /(?:\b(?:no|not|never|without|failed|expected|unconfirmed)\b|n['’]t\b)/i.test(prefix) ||
+    negatedClause(prefix, negated) ||
     /(?:^|\s)[\w.-]+\s*[:=]\s*["']?$/.test(prefix)
   );
 }
@@ -255,7 +277,7 @@ function checkPath(tour, evidence, markers, runtime) {
   const events = new Map(),
     fields = new Set();
   let row = 0;
-  for (const { text, exact, ids } of rows) {
+  for (const { text, exact, ids, negated } of rows) {
     row++;
     for (const field of ids.keys()) fields.add(field);
     for (const [node, { literal, pattern }] of patterns) {
@@ -263,7 +285,7 @@ function checkPath(tour, evidence, markers, runtime) {
       pattern.lastIndex = 0;
       const match = pattern.exec(text);
       if (!match) continue;
-      if (runtime && !exact && ambiguousMatch(text, match.index, pattern.lastIndex))
+      if (runtime && !exact && ambiguousMatch(text, match.index, pattern.lastIndex, negated))
         throw new Error(node + ": ambiguous outcome; use an exact event field");
       pattern.lastIndex = match.index + (literal.codePointAt(0) > 0xffff ? 2 : 1);
       if (events.has(node) || pattern.test(text))

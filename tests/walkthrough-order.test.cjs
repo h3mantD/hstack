@@ -260,7 +260,7 @@ test("all matches require consistent IDs and unambiguous fields", () => {
 test("an empty ID cannot borrow the next assignment as its value", (t) => {
   const { cli, write, manifest } = fixture(t);
   const args = markers.flatMap((m) => ["--event", m]);
-  for (const field of ["user=", "user=foo", "user =", "équipe="]) {
+  for (const field of ["user=", "user=foo", "user =", "équipe=", "INFO", "[INFO]", "42"]) {
     const prefix = "request_id= " + field + " event=";
     const log = write(run.file, prefix + "received\n" + prefix + "committed");
     assert.match(cli(2, "--trace", log, ...args), /missing correlation ID/);
@@ -351,6 +351,11 @@ test("numeric lines in text logs remain untagged probes", () => {
 
 for (const [name, line] of [
   ["negated outcome", "request_id=x transaction was not committed"],
+  ["negation across metadata", "request_id=x NOT transaction=foo committed"],
+  ["failed outcome", "request_id=x committed failed"],
+  ["ambiguous unquoted message", "request_id=x message=not committed"],
+  ["duplicate message aliases", 'request_id=x msg="not" message="committed"'],
+  ["conflicting JSON messages", '{"request_id":"x","message":"committed","msg":"failed"}'],
   ["false colon value", "request_id=x committed: false"],
   ["false message assignment", 'request_id=x msg="committed=false"'],
   ["pipe metadata", "request_id=x failed|expected=committed"],
@@ -372,6 +377,8 @@ test("free text and message fields cannot hide a negated or metadata-only match"
     "never committed",
     "wasn't committed",
     "not successfully committed",
+    "committed false",
+    "committed is false",
     "committed : false",
     "committed=0",
     '"committed": false',
@@ -401,6 +408,8 @@ test("explicit failure markers and positive events remain verifiable", () => {
   for (const line of [
     "request_id=x|event: committed|expected=failed",
     "INFO: request_id=x event: committed",
+    "request_id=x transaction=failed committed",
+    "request_id=x event=committed msg=failed",
     "request_id=x event:committed, expected: failed",
     "request_id=x transaction committed.",
     'request_id=x message="transaction committed"',
