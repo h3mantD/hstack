@@ -247,7 +247,7 @@
       "name": "Install",
       "title": "What reaches your project?",
       "text": "The marketplace manifest lists skill directories by tier. The Skills CLI can install a whole group or just one folder. The catalog and manifest are maintained separately, and a unit test checks that their memberships agree.",
-      "note": "In a temporary Codex project, installing only walkthrough copied SKILL.md, assets/tour.html and scripts/check_flow.py. The 14 core skills stayed out. Keep all three files for graph generation and runtime verification.",
+      "note": "In a temporary Codex project, installing only walkthrough copied SKILL.md, assets/tour.html and scripts/check_flow.cjs. The 14 core skills stayed out. Keep all three files for graph generation and runtime verification.",
       "refs": [
         "manifest",
         "member",
@@ -280,7 +280,7 @@
     {
       "name": "Checks",
       "title": "Which check catches a stale explorer?",
-      "text": "On pushes and pull requests, CI validates the definitions, checks generated files, runs Python tests and enforces token budgets. The evaluation prompts in evals/ cover a separate question — how well agents actually use these skills.",
+      "text": "On pushes and pull requests, CI validates the definitions, checks generated files, runs Python and Node.js tests and enforces token budgets. The evaluation prompts in evals/ cover a separate question — how well agents actually use these skills.",
       "note": "Suppose you change the description in both SKILL.md and catalog.json and leave the generated files untouched. Which command first detects the stale search card?",
       "refs": [
         "commands",

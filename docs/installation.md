@@ -11,7 +11,7 @@ The grouped picker and unattended installation were tested with Skills CLI 1.12.
 - Node.js 22.20 or later, with npm/npx, if using the current Skills CLI. Check `node --version` and `npx --version`.
 - An approved environment for downloading and executing third-party packages. Follow your team's supply-chain and data-handling policies. Review the installer and skill contents first; pin approved versions where required.
 
-Python and PyYAML are needed only for HStack's development validator, not for installing or using the Markdown skills.
+The optional walkthrough skill uses Node.js 22 or later to verify traces. It requires no npm packages or Python. HStack’s development tools use Python and PyYAML.
 
 ## Quick start
 

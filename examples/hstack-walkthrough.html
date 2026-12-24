@@ -265,7 +265,7 @@ footer{justify-content:space-between;padding:15px}
           "icon": "M12 2l9 4v6q0 6-9 10-9-4-9-10V6zM8 12l3 3 5-6",
           "text": "Static validation, installer tests, snapshot checks and token budgets catch different kinds of drift.",
           "local": "../.github/workflows/skills.yml",
-          "source": ".github/workflows/skills.yml · L15–21",
+          "source": ".github/workflows/skills.yml · L19–25",
           "code": "      - run: python -m pip install -r requirements-dev.txt\n      - run: python scripts/validate_skills.py\n      - run: python scripts/site_catalog.py --check\n      - run: python scripts/site_docs.py --check\n      - run: python scripts/build_walkthrough.py --check\n      - run: python -B -m unittest discover -s tests\n      - run: python scripts/audit_tokens.py --check"
         },
         {
@@ -303,8 +303,8 @@ footer{justify-content:space-between;padding:15px}
           "icon": "M5 6a2 2 0 1 0 4 0a2 2 0 1 0-4 0M15 6a2 2 0 1 0 4 0a2 2 0 1 0-4 0M5 18a2 2 0 1 0 4 0a2 2 0 1 0-4 0M7 8v8M17 8q0 5-10 5",
           "text": "Pushes and pull requests run the validation workflow with read-only repository access.",
           "local": "../.github/workflows/skills.yml",
-          "source": ".github/workflows/skills.yml · L1–21",
-          "code": "name: Skill validation\non: [push, pull_request]\npermissions:\n  contents: read\njobs:\n  validate:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v7\n        with:\n          persist-credentials: false\n      - uses: actions/setup-python@v7\n        with:\n          python-version: '3.12'\n      - run: python -m pip install -r requirements-dev.txt\n      - run: python scripts/validate_skills.py\n      - run: python scripts/site_catalog.py --check\n      - run: python scripts/site_docs.py --check\n      - run: python scripts/build_walkthrough.py --check\n      - run: python -B -m unittest discover -s tests\n      - run: python scripts/audit_tokens.py --check"
+          "source": ".github/workflows/skills.yml · L1–25",
+          "code": "name: Skill validation\non: [push, pull_request]\npermissions:\n  contents: read\njobs:\n  validate:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v7\n        with:\n          persist-credentials: false\n      - uses: actions/setup-node@v6\n        with:\n          node-version: '22'\n      - run: node --test tests/walkthrough-order.test.cjs\n      - uses: actions/setup-python@v7\n        with:\n          python-version: '3.12'\n      - run: python -m pip install -r requirements-dev.txt\n      - run: python scripts/validate_skills.py\n      - run: python scripts/site_catalog.py --check\n      - run: python scripts/site_docs.py --check\n      - run: python scripts/build_walkthrough.py --check\n      - run: python -B -m unittest discover -s tests\n      - run: python scripts/audit_tokens.py --check"
         },
         {
           "id": "browser",
@@ -408,7 +408,7 @@ footer{justify-content:space-between;padding:15px}
       "id": "runs",
       "kind": "context",
       "local": "../.github/workflows/skills.yml",
-      "source": ".github/workflows/skills.yml · L15–21",
+      "source": ".github/workflows/skills.yml · L19–25",
       "code": "      - run: python -m pip install -r requirements-dev.txt\n      - run: python scripts/validate_skills.py\n      - run: python scripts/site_catalog.py --check\n      - run: python scripts/site_docs.py --check\n      - run: python scripts/build_walkthrough.py --check\n      - run: python -B -m unittest discover -s tests\n      - run: python scripts/audit_tokens.py --check"
     },
     {
@@ -748,7 +748,7 @@ footer{justify-content:space-between;padding:15px}
       "name": "Install",
       "title": "What reaches your project?",
       "text": "The marketplace manifest lists skill directories by tier. The Skills CLI can install a whole group or just one folder. The catalog and manifest are maintained separately, and a unit test checks that their memberships agree.",
-      "note": "In a temporary Codex project, installing only walkthrough copied SKILL.md, assets/tour.html and scripts/check_flow.py. The 14 core skills stayed out. Keep all three files for graph generation and runtime verification.",
+      "note": "In a temporary Codex project, installing only walkthrough copied SKILL.md, assets/tour.html and scripts/check_flow.cjs. The 14 core skills stayed out. Keep all three files for graph generation and runtime verification.",
       "refs": [
         {
           "local": "../.claude-plugin/marketplace.json",
@@ -827,12 +827,12 @@ footer{justify-content:space-between;padding:15px}
     {
       "name": "Checks",
       "title": "Which check catches a stale explorer?",
-      "text": "On pushes and pull requests, CI validates the definitions, checks generated files, runs Python tests and enforces token budgets. The evaluation prompts in evals/ cover a separate question — how well agents actually use these skills.",
+      "text": "On pushes and pull requests, CI validates the definitions, checks generated files, runs Python and Node.js tests and enforces token budgets. The evaluation prompts in evals/ cover a separate question — how well agents actually use these skills.",
       "note": "Suppose you change the description in both SKILL.md and catalog.json and leave the generated files untouched. Which command first detects the stale search card?",
       "refs": [
         {
           "local": "../.github/workflows/skills.yml",
-          "source": ".github/workflows/skills.yml · L15–21",
+          "source": ".github/workflows/skills.yml · L19–25",
           "code": "      - run: python -m pip install -r requirements-dev.txt\n      - run: python scripts/validate_skills.py\n      - run: python scripts/site_catalog.py --check\n      - run: python scripts/site_docs.py --check\n      - run: python scripts/build_walkthrough.py --check\n      - run: python -B -m unittest discover -s tests\n      - run: python scripts/audit_tokens.py --check"
         },
         {
