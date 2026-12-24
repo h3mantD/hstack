@@ -257,9 +257,21 @@ test("all matches require consistent IDs and unambiguous fields", () => {
     assert.throws(() => check(tour, evidence, markers), undefined, evidence);
 });
 
+test("an empty ID cannot borrow the next assignment as its value", (t) => {
+  const { cli, write, manifest } = fixture(t);
+  const args = markers.flatMap((m) => ["--event", m]);
+  for (const field of ["user=", "user=foo", "user =", "équipe="]) {
+    const prefix = "request_id= " + field + " event=";
+    const log = write(run.file, prefix + "received\n" + prefix + "committed");
+    assert.match(cli(2, "--trace", log, ...args), /missing correlation ID/);
+    assert.throws(() => manifest([{ file: run.file, events: markers }]), /missing correlation ID/);
+  }
+});
+
 test("accept consistent plain text, JSONL, mixed records and logfmt", () => {
   for (const evidence of [
     "run_id=42 received\nrun_id=42 transaction committed.",
+    "request_id=abc== event=received\nrequest_id=abc== event=committed",
     'request_id="123" received\nrequest_id="123" committed',
     '{"requestId":"x","message":"received"}\n{"requestId":"x","msg":"committed"}',
     '{"requestId":"x","event":"received"}\nrequest-id: x committed',

@@ -124,7 +124,9 @@ function textParts(text, ids) {
       throw new Error("invalid field delimiter");
     const field = idField.exec(name);
     if (field) {
-      if (/^[\w.-]+=[^=]/.test(value)) throw new Error("missing correlation ID before next field");
+      // An empty ID can consume the next key= token. Keep double padding (abc==).
+      if (/^[\p{L}\p{N}_.-]+=(?!=)/u.test(value) || /^[ \t]+=/.test(text.slice(offset)))
+        throw new Error("missing correlation ID before next field");
       addId(ids, field[1], value);
     } else if (name === "event") {
       if (event !== undefined || !value.trim())
