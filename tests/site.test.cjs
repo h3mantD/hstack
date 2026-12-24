@@ -415,3 +415,317 @@ test("only the most recent documentation copy shows feedback", async (t) => {
   assert.equal(await buttons.first().innerText(), "Copy");
   assert.equal(await buttons.nth(1).innerText(), "Copied");
 });
+
+const skillCount = require("../catalog.json").skills.length;
+const tourTemplate = resolve(__dirname, "../skills/walkthrough/assets/tour.html");
+
+test("offline walkthrough opens evidence for every component and connection", async (t) => {
+  const page = await browser.newPage({ offline: true });
+  t.after(() => page.close());
+  page.setDefaultTimeout(2500);
+  await page.goto(pathToFileURL(tourTemplate).href);
+  const data = JSON.parse(await page.textContent("#tour"));
+  const items = [...data.layers.flatMap(layer => layer.nodes), ...data.links];
+  for (const width of [360, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    const buttons = page.locator("#scene button");
+    assert.equal(await buttons.count(), items.length);
+    for (const [i, item] of items.entries()) {
+      await buttons.nth(i).click();
+      assert.equal(await page.textContent("#body"), item.text);
+      assert.equal(await page.textContent("#inspect summary"), item.source);
+      assert(await page.locator("path.active").count() > 0);
+    }
+    await page.click("#plus");
+    assert(await page.locator("#port").evaluate(el => el.scrollWidth > el.clientWidth));
+    await page.click("#reset");
+    assert.equal(await page.locator("path.active").count(), 0);
+    assert(await page.evaluate(() => document.body.scrollWidth <= innerWidth));
+  }
+});
+
+test("walkthrough adapts to a new graph and stops playback at its last node", async (t) => {
+  const page = await browser.newPage({ offline: true });
+  t.after(() => page.close());
+  await page.clock.install();
+  const code = '</script><script>window.injected = true</script>';
+  const data = {
+    title: "Order flow", snapshot: "Test", overview: "One order",
+    question: "Where does the order go?", answer: "The queue",
+    layers: [
+      { name: "Input", nodes: [{ id: "api", name: "API", file: "api.js",
+        text: "Accepts orders", source: "api.js L1", code }] },
+      { name: "Storage", nodes: [{ id: "queue", name: "Queue", file: "queue.js",
+        text: "Stores orders", source: "queue.js L1" }] },
+    ],
+    links: [{ from: "api", to: "queue", label: "sends",
+      text: "One message per order", source: "api.js L2" }],
+  };
+  const html = require("node:fs").readFileSync(tourTemplate, "utf8");
+  await page.setContent(html.replace(
+    /(<script type="application\/json" id="tour">)[\s\S]*?<\/script>/,
+    (_, start) => start + JSON.stringify(data).replaceAll("<", "\\u003c") + "</script>",
+  ));
+  assert.equal(await page.locator(".part").count(), 2);
+  await page.click("#play");
+  await page.clock.fastForward(14100);
+  assert.equal(await page.textContent("#inspect pre"), code);
+  assert.equal(await page.evaluate(() => window.injected), undefined);
+  await page.clock.fastForward(14100);
+  assert.equal(await page.textContent("#title"), "Queue");
+  await page.clock.fastForward(30000);
+  assert.equal(await page.textContent("#title"), "Queue");
+  await page.click("#next");
+  assert.equal(await page.textContent("#body"), data.overview);
+});
+
+test("HStack tour supports keyboard inspection and a complete guided tour", async (t) => {
+  const page = await browser.newPage({ offline: true, colorScheme: "dark" });
+  t.after(() => page.close());
+  page.setDefaultTimeout(3000);
+  await page.clock.install();
+  await page.goto(pathToFileURL(resolve(__dirname, "../examples/hstack-walkthrough.html")).href);
+  const data = JSON.parse(await page.textContent("#tour"));
+  const nodes = data.layers.flatMap(layer => layer.nodes);
+  for (const width of [320, 768, 1280]) {
+    await page.setViewportSize({ width, height: 768 });
+    await page.click("#reset");
+    const controls = page.locator("#scene button");
+    const overlaps = await controls.evaluateAll(buttons => {
+      const rects = buttons.map(button => button.getBoundingClientRect());
+      return rects.some((r, i) => rects.slice(i + 1).some(s =>
+        r.left < s.right && s.left < r.right && r.top < s.bottom && s.top < r.bottom));
+    });
+    assert.equal(overlaps, false, "Graph controls overlap at " + width);
+    assert(await page.locator("#port").evaluate(el => el.scrollHeight <= el.clientHeight), "Graph clipped at " + width);
+    assert(await page.evaluate(() => document.body.scrollWidth <= innerWidth));
+    if (width === 1280) assert((await page.locator("#next").boundingBox()).y < 725);
+    for (const [index, item] of [...nodes, ...data.links].entries()) {
+      await controls.nth(index).press("Enter");
+      assert.equal(await page.textContent("#body"), item.text);
+      assert.equal(await page.textContent("#inspect pre"), item.code);
+      assert.equal(await page.locator("#inspect a").getAttribute("href"), item.local);
+    }
+    await page.keyboard.press("Escape");
+    assert.equal(await page.locator(".active").count(), 0);
+  }
+  await page.click("#play");
+  for (const step of data.steps.slice(1)) {
+    await page.clock.fastForward(14100);
+    assert.equal(await page.textContent("#title"), step.title);
+  }
+  await page.locator(".choices button").nth(1).click();
+  assert.match(await page.textContent("#answer"), /catalog.js/);
+  await page.locator("nav button").nth(2).click();
+  assert.equal(await page.locator("option").count(), skillCount);
+});
+
+test("the standalone example uses the packaged viewer", () => {
+  const { readFileSync } = require("node:fs");
+  const viewer = file => readFileSync(file, "utf8").replace(
+    /<script type="application\/json" id="tour">[\s\S]*?<\/script>/, "");
+  assert.equal(viewer(resolve(__dirname, "../examples/hstack-walkthrough.html")), viewer(tourTemplate));
+});
+
+const tourExample = resolve(__dirname, "../examples/hstack-walkthrough.html");
+
+test("phone selection keeps the graph target and explanation together", async (t) => {
+  const page = await browser.newPage({ offline: true });
+  t.after(() => page.close());
+  page.setDefaultTimeout(2500);
+  for (const [width, height] of [[320, 568], [375, 667], [667, 375]]) {
+    await page.setViewportSize({ width, height });
+    for (const file of [tourExample, tourTemplate]) {
+      await page.goto(pathToFileURL(file).href);
+      for (const selector of [".part", ".wire"]) {
+        const target = page.locator(selector).filter({ hasText: selector === ".part" ? /^Catalog/ : "input" });
+        await target.click();
+        const box = await target.boundingBox();
+        const port = await page.locator("#port").boundingBox();
+        assert(box.y >= Math.max(0, port.y), selector + " above visible graph at " + width);
+        assert(box.y + box.height <= Math.min(height, port.y + port.height));
+        const body = await page.locator("#body").boundingBox();
+        assert(body.y >= 0 && body.y + 24 <= height);
+      }
+    }
+  }
+});
+
+test("Catalog node and chapter share the interactive skill picker", async (t) => {
+  const page = await browser.newPage({ offline: true });
+  t.after(() => page.close());
+  await page.goto(pathToFileURL(tourExample).href);
+  await page.locator(".part").filter({ hasText: /^Catalog/ }).click();
+  const picker = page.getByRole("combobox", { name: "Inspect a skill" });
+  assert.equal(await picker.locator("option").count(), skillCount);
+  await picker.selectOption("implement");
+  assert.match(await page.textContent("#answer"), /core · task-matched · scoped/);
+  await page.getByRole("button", { name: "Return to Catalog" }).click();
+  assert.equal(await picker.inputValue(), "implement");
+});
+
+test("HStack source evidence includes the claims and matches local lines", () => {
+  const { readFileSync } = require("node:fs");
+  const html = readFileSync(tourExample, "utf8");
+  const tour = JSON.parse(html.split('id="tour">')[1].split("</script>")[0]);
+  const graph = [...tour.layers.flatMap(layer => layer.nodes), ...tour.links];
+  const evidence = [...graph, ...tour.steps.flatMap(step => step.refs)];
+  for (const ref of evidence) {
+    const [, file, start, end] = ref.source.match(/^(.+) · L(\d+)–(\d+)$/);
+    assert.equal(ref.local, "../" + file);
+    const lines = readFileSync(resolve(__dirname, ref.local), "utf8").split("\n");
+    assert.equal(ref.code, lines.slice(Number(start) - 1, Number(end)).join("\n"), ref.source);
+  }
+  const excerpt = id => graph.find(item => item.id === id).code;
+  for (const id of ["manifest", "group"]) {
+    assert.match(excerpt(id), /"2-specialist"[\s\S]*"\.\/walkthrough"/);
+  }
+  assert.match(excerpt("ci"), /push, pull_request[\s\S]*contents: read/);
+  assert.match(excerpt("metadata"), /inconsistent metadata/);
+});
+
+test("phone playback keeps the highlighted route and explanation in view", async (t) => {
+  const page = await browser.newPage({ offline: true });
+  t.after(() => page.close());
+  await page.clock.install();
+  for (const [width, height] of [[320, 568], [375, 667], [568, 320], [667, 375], [844, 390]]) {
+    await page.setViewportSize({ width, height });
+    for (const file of [tourExample, tourTemplate]) {
+      await page.goto(pathToFileURL(file).href);
+      await page.click("#play");
+      const count = await page.locator("nav button").count();
+      for (let i = 1; i < count; i++) {
+        await page.clock.fastForward(14100);
+        const result = await page.evaluate(() => {
+          const port = document.querySelector("#port").getBoundingClientRect();
+          const active = document.querySelector("#scene [aria-pressed=true]");
+          const title = document.querySelector("#title").getBoundingClientRect();
+          const play = document.querySelector("#play").getBoundingClientRect();
+          const targets = active ? [active] : [...document.querySelectorAll("#scene button:not(.fade)")];
+          return {
+            visible: title.top >= -1 && play.top >= 0 && play.bottom <= innerHeight &&
+              targets.length > 0 && targets.every(button => {
+              const box = button.getBoundingClientRect();
+              return box.top >= Math.max(0, port.top) - 1 &&
+                box.bottom <= Math.min(innerHeight, port.bottom) + 1 &&
+                box.left >= port.left - 1 && box.right <= port.right + 1;
+            }),
+            text: document.querySelector("#body").getBoundingClientRect().top,
+          };
+        });
+        assert(result.visible && result.text >= 0 && result.text + 24 <= height,
+          JSON.stringify({ width, file, i, result }));
+      }
+    }
+  }
+});
+
+test("Fit keeps a tall graph visible on resize and selection reveals full symbols", async (t) => {
+  const page = await browser.newPage({ offline: true });
+  t.after(() => page.close());
+  const symbol = "DocumentRequestService.queueReminderAfterCommit()";
+  const layers = Array.from({ length: 9 }, (_, i) => ({
+    name: "Level " + i, nodes: [{ id: "n" + i, name: "Step " + i,
+      file: "service.ts", symbol: i ? symbol : undefined, text: "Details", source: "service.ts L1" }],
+  }));
+  const links = layers.slice(1).map((_, i) => ({
+    from: "n" + i, to: "n" + (i + 1), label: "calls", text: "Call site", source: "service.ts L2",
+  }));
+  const html = require("node:fs").readFileSync(tourTemplate, "utf8");
+  await page.setContent(html.replace(/(<script type="application\/json" id="tour">)[\s\S]*?<\/script>/,
+    (_, start) => start + JSON.stringify({ title: "Tall graph", overview: "Start", layers, links }) + "</script>"));
+  for (const [width, height] of [[1280, 800], [320, 568], [667, 375]]) {
+    await page.setViewportSize({ width, height });
+    await page.waitForFunction(() => {
+      const port = document.querySelector("#port");
+      return port.scrollWidth <= port.clientWidth + 1 && port.scrollHeight <= port.clientHeight + 1;
+    }, null, { timeout: 2000 });
+    assert.equal(await page.getAttribute("#fitAll", "aria-pressed"), "true");
+    assert(await page.evaluate(() => document.body.scrollWidth <= innerWidth));
+  }
+  assert.equal(await page.locator(".part small").first().textContent(), "service.ts");
+  await page.locator(".part").last().click();
+  assert.equal(await page.textContent("#symbol"), symbol);
+  assert.equal(await page.textContent("#fit"), "100%");
+  await page.click("#fitAll");
+  await page.locator(".wire").first().click();
+  assert.equal(await page.textContent("#symbol"), "Step 0 → " + symbol);
+  await page.click("#plus");
+  await page.click("#fitAll");
+  assert(await page.locator("#port").evaluate(el => el.scrollHeight <= el.clientHeight + 1));
+});
+
+for (const problem of ["backward execution links", "duplicate links"]) {
+  test("walkthrough rejects " + problem, async (t) => {
+    const page = await browser.newPage({ offline: true });
+    t.after(() => page.close());
+    const html = require("node:fs").readFileSync(tourTemplate, "utf8");
+    const error = page.waitForEvent("pageerror", { timeout: 2000 });
+    await page.setContent(html.replace(/(<script type="application\/json" id="tour">)([\s\S]*?)<\/script>/,
+      (_, start, payload) => {
+        const data = JSON.parse(payload);
+        const link = data.links[0];
+        if (problem === "duplicate links") data.links.push(link);
+        else [link.from, link.to] = [link.to, link.from];
+        return start + JSON.stringify(data).replaceAll("<", "\\u003c") + "</script>";
+      }));
+    assert.match((await error).message, /Check flow order/);
+  });
+}
+
+test("unmapped connections keep the current chapter and disclose missing evidence", async (t) => {
+  const page = await browser.newPage({ offline: true });
+  t.after(() => page.close());
+  const html = require("node:fs").readFileSync(tourTemplate, "utf8");
+  await page.setContent(html.replace(/(<script type="application\/json" id="tour">)([\s\S]*?)<\/script>/,
+    (_, start, payload) => {
+      const data = JSON.parse(payload);
+      data.steps = [{ name: "Intro" }, { name: "Build" }];
+      return start + JSON.stringify(data).replaceAll("<", "\\u003c") + "</script>";
+    }));
+  await page.click("#next");
+  await page.locator(".part").first().click();
+  await page.locator(".wire").first().click();
+  assert.match(await page.textContent("#note"), /Runtime verification unavailable/);
+  await page.getByRole("button", { name: "Return to Build" }).click({ timeout: 2000 });
+  assert.equal(await page.textContent("#title"), "Build");
+});
+
+test("a single chapter with an ID supports inspection without advancing past the end", async (t) => {
+  const page = await browser.newPage({ offline: true });
+  t.after(() => page.close());
+  const errors = [];
+  page.on("pageerror", error => errors.push(error.message));
+  const html = require("node:fs").readFileSync(tourTemplate, "utf8");
+  await page.setContent(html.replace('"layers":', '"steps":[{"id":"card","name":"Intro"}],"layers":'));
+  assert.deepEqual(errors, []);
+  assert.equal(await page.textContent("#title"), "Intro");
+  assert.equal(await page.locator("path.active").count(), 0);
+  assert(await page.isDisabled("#play"));
+  assert(await page.isDisabled("#next"));
+  await page.locator(".part").first().click();
+  assert(await page.locator("path.active").count() > 0);
+  await page.getByRole("button", { name: "Return to Intro" }).click({ timeout: 2000 });
+  assert.equal(await page.textContent("#title"), "Intro");
+  assert.deepEqual(errors, []);
+});
+
+test("manual zoom controls pause walkthrough playback and preserve the view", async (t) => {
+  const page = await browser.newPage({ offline: true, viewport: { width: 360, height: 740 } });
+  t.after(() => page.close());
+  await page.clock.install();
+  await page.goto(pathToFileURL(tourTemplate).href);
+  await page.click("#next");
+  for (const control of ["#plus", "#minus", "#fit", "#fitAll"]) {
+    await page.click("#play");
+    await page.click(control, { timeout: 2000 });
+    assert.match(await page.textContent("#play"), /Play tour/);
+    const state = () => page.evaluate(() => ["#title", "#fit", "#fitAll"].map(selector => {
+      const el = document.querySelector(selector);
+      return [el.textContent, el.getAttribute("aria-pressed")];
+    }));
+    const before = await state();
+    await page.clock.fastForward(15000);
+    assert.deepEqual(await state(), before);
+  }
+});

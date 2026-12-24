@@ -10,6 +10,8 @@ The skills in this release are original adaptations of engineering practices, no
 | [TStack](https://github.com/t3dotgg/tstack) | [`b4260d8`](https://github.com/t3dotgg/tstack/tree/b4260d887cf22bd26617cdf86847138577d46414) | MIT, copyright 2026 Theo Browne |
 | [Karpathy-inspired skills](https://github.com/multica-ai/andrej-karpathy-skills) | [`2c60614`](https://github.com/multica-ai/andrej-karpathy-skills/tree/2c606141936f1eeef17fa3043a72095b4765b9c2) | README and skill frontmatter state MIT; root LICENSE could not be located, repository metadata does not report a license. No file copied. Confirm rights before any redistribution of upstream material. |
 
+The optional `walkthrough` skill draws on the interactive architecture tours in [Google Cloud’s repo-walkthrough demo](https://github.com/GoogleCloudPlatform/devrel-demos/tree/main/agents/repo-walkthrough). HStack supplies its own offline graph template and instructions.
+
 ## Licensing and future imports
 
 - Repository owner selected MIT for original HStack material. The [root license](../LICENSE) applies to that material. The [third-party notices](../THIRD_PARTY_NOTICES.md) preserve verified upstream MIT notices and identify unresolved questions; this does not relicense upstream works.

@@ -14,7 +14,7 @@ From your application repository:
 npx skills add h3mantD/hstack
 ```
 
-For just the 14 recommended skills, move down from **Select All** to **1 Core**, press **Space**, check that **14/55** are selected, then press **Enter**. Choose your client and installation scope. You can also select individual skills or entire Specialist and Advanced groups.
+For just the 14 recommended skills, move down from **Select All** to **1 Core**, press **Space**, check that **14/56** are selected, then press **Enter**. Choose your client and installation scope. You can also select individual skills or entire Specialist and Advanced groups.
 
 If your installer shows a flat list, use the explicit core command (Claude Code example).
 
@@ -30,6 +30,37 @@ Start a fresh agent session and invoke `onboard-repo` in the target project. Rev
 
 The grouped picker was tested with Skills CLI 1.12.2 in a temporary project. Discovery inside coding clients and the full behavioral suite remain pending.
 
+## Optional walkthroughs
+
+Install [walkthrough](skills/walkthrough/SKILL.md) from **2 Specialist** or install from a local checkout with `npx skills add /path/to/hstack --skill walkthrough`. Try one of these prompts in a fresh session.
+
+- “Use walkthrough to show a new contributor how this repository handles one request.”
+- “Use walkthrough on PR #42. Trace the same input before and after the change.”
+- “Use walkthrough to make an interactive HTML tour of the selected function, including its error path.”
+
+By default, walkthrough creates a standalone HTML architecture graph. Use Fit to see the whole graph. Select a component or connection to inspect method names and source excerpts, or play the guided tour. Open the [HStack walkthrough](examples/hstack-walkthrough.html) or the [reusable graph template](skills/walkthrough/assets/tour.html) locally. Both work offline without a server or API key. Ask for “chat only” to skip file creation.
+
+Walkthrough verifies every execution link against runtime traces by default. It reports missing links when a run is blocked or you request static analysis. Context links are excluded. The [checker](skills/walkthrough/scripts/check_flow.py) compares markers within each run and counts shared links once. It returns exit code 1 for incomplete coverage and 2 for invalid evidence. Source matches never count as execution.
+
+Run `python skills/walkthrough/scripts/check_flow.py tour.html --traces runs.json` from this checkout. The manifest lists local, redacted logs relative to its directory. For example, two runs could cover a shared entry point and two outcomes.
+
+```json
+[
+  {"file":"success.log","events":["api=request received","store=record saved"]},
+  {"file":"failure.log","events":["api=request received","reject=invalid input"]}
+]
+```
+
+Use a separate log for each invocation. For JSON and JSONL, prefer records like `{"request_id":"42","event":"record saved"}`. A string `event` must match the marker exactly. Without `event`, only the string `message` or `msg` is searched. Duplicate JSON keys are rejected. In text logs, an explicit `event=value` also requires an exact match. Quote multiword events. Other assignments such as `section=4` require the full assignment as the marker, except for `message` and `msg`. In free text, word boundaries prevent `committed` from matching `uncommitted`. Choose markers that distinguish success from failure.
+
+The checker recognizes request, invocation, trace, correlation and run IDs in top-level JSON fields and text such as `request_id=42`. Each matched event requires an ID. All detected IDs must agree across the matched events. Split interleaved logs by request before checking. Untagged logs cannot earn runtime coverage.
+
+If the application lacks IDs, generate one at the start of each isolated invocation (for example, `python -c "import uuid; print(uuid.uuid4())"`). Propagate it through the test harness and log `invocation_id=<value>` on each event. Use a separate ID for each request in a multi-request test. A job-scoped CI export can use its provider-issued job ID for job-level steps. Never assign a new ID to historical lines to infer that they belong together. If recapture is blocked, report the affected links as unverified.
+
+The checker rejects conflicting paths for the same invocation, even across different files. It identifies each run by the first available ID in this order — invocation, request, correlation, trace, run. Node IDs must be nonempty strings without `=`. The agent must confirm each log's revision, invocation and instrumentation. Use `--trace run.log --event api=received --event store=committed` for a single path, or omit trace arguments to list all required links.
+
+To maintain the example, edit [its narrative and graph](examples/hstack-walkthrough.json) or the [viewer template](skills/walkthrough/assets/tour.html). Run `python scripts/build_walkthrough.py` to refresh the viewer, catalog choices, source excerpts and line numbers. Use `python scripts/build_walkthrough.py --check` to detect drift. If a cited section moves or changes, review its text and update the source anchors in [the builder](scripts/build_walkthrough.py) when needed.
+
 ## Update installed skills
 
 From the project root, update only the HStack skills already tracked in that project.
@@ -43,7 +74,7 @@ For a user-wide install, replace `-p` with `-g`. See the [update guide](docs/ins
 ## Documentation
 
 - [Review and approval checklist](docs/release-review.md) — decisions, limitations and release gates.
-- [Skill catalog](docs/catalog.md) — all 55 skills, including their boundaries and sources.
+- [Skill catalog](docs/catalog.md) — all 56 skills, including their boundaries and sources.
 - [SDLC workflows](docs/workflows.md) — feature, bug fix, refactor, QA, architecture and delivery.
 - [Engineering baseline](docs/engineering-baseline.md) — short cross-skill principles.
 - [Project context and configuration](docs/project-context.md) — minimal documentation conventions.
@@ -71,7 +102,7 @@ For a user-wide install, replace `-p` with `-g`. See the [update guide](docs/ins
 | [handoff](skills/handoff/SKILL.md) | Transfer or resume engineering work across sessions or owners. |
 | [retro](skills/retro/SKILL.md) | Review a completed task or sprint for actionable improvements. |
 
-The catalog also includes 33 on-demand specialist skills and 8 advanced skills. Do not enable all skills globally by default. Choose only what the team's workflow needs.
+The catalog also includes 34 on-demand specialist skills and 8 advanced skills. Do not enable all skills globally by default. Choose only what the team's workflow needs.
 
 ## Usage
 

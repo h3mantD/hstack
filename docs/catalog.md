@@ -2,7 +2,7 @@
 
 **Core** = suggested pilot. **Specialist** = opt in per role/task. **Advanced** = explicit invocation plus confirmed runtime capability and budget. Activation is advisory: explicit means requested by name or an authorized workflow; task-matched means relevant to the requested task. Scoped means edits only where separately granted. Read-only refers to canonical files and remote state, not a grant to access all data.
 
-Current distribution: **55 total — 14 core, 33 specialist, 8 advanced.** Use the [installation guide](installation.md#core-pack-recommended) to install the recommended pilot or select individual skills. See [getting started](getting-started.md) for a first-task walkthrough.
+Current distribution: **56 total — 14 core, 34 specialist, 8 advanced.** Use the [installation guide](installation.md#core-pack-recommended) to install the recommended pilot or select individual skills. See [getting started](getting-started.md) for a first-task walkthrough.
 
 ## Context
 
@@ -77,6 +77,7 @@ Current distribution: **55 total — 14 core, 33 specialist, 8 advanced.** Use t
 | [swarm](../skills/swarm/SKILL.md) | advanced | explicit | scoped | Delegate independent tasks in parallel and integrate verified results. | P:swarm, M:implement-spec |
 | [compare-solutions](../skills/compare-solutions/SKILL.md) | advanced | explicit | read-only | Compare competing solutions against agreed decision criteria. | P:arena, P:architect, M:prototype |
 | [how](../skills/how/SKILL.md) | specialist | task-matched | read-only | Explain current code behavior using source evidence. | P:how, P:teach |
+| [walkthrough](../skills/walkthrough/SKILL.md) | specialist | explicit | scoped | Create a guided tour of a repository, PR, diff or code path with an interactive HTML architecture graph by default. | Google Cloud:repo-walkthrough |
 | [why](../skills/why/SKILL.md) | specialist | task-matched | read-only | Trace historical engineering rationale through records and commits. | P:why, M:domain-modeling |
 | [bro](../skills/bro/SKILL.md) | specialist | task-matched | read-only | Simplify a technical explanation on request while preserving caveats. | P:bro, M:wait-what |
 | [unslop](../skills/unslop/SKILL.md) | specialist | task-matched | read-only | Polish existing prose for clarity while preserving meaning. | P:unslop, P:technical-writing |

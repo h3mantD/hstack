@@ -1,0 +1,313 @@
+{
+  "title": "Inside HStack",
+  "layers": [
+    {
+      "name": "Source",
+      "nodes": [
+        {
+          "id": "skill",
+          "name": "Skill folder",
+          "file": "SKILL.md",
+          "step": 1,
+          "icon": "M3 6h7l2 2h9v12H3z M7 12h10M7 16h6",
+          "text": "The folder contains both the agent instructions and the HTML example. The walkthrough skill uses these together.",
+          "ref": "template"
+        },
+        {
+          "id": "manifest",
+          "name": "Manifest",
+          "file": "marketplace.json",
+          "step": 3,
+          "icon": "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z",
+          "text": "This list puts walkthrough in the 2-specialist installer group. It points to the same folder that holds the instructions.",
+          "ref": "specialist"
+        },
+        {
+          "id": "catalog",
+          "name": "Catalog",
+          "file": "catalog.json",
+          "step": 2,
+          "icon": "M4 6a8 3 0 1 0 16 0a8 3 0 1 0-16 0M4 6v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0",
+          "text": "Choose a skill to see its tier, activation and scope.",
+          "useStepChoices": true,
+          "ref": "record"
+        }
+      ]
+    },
+    {
+      "name": "Tooling",
+      "nodes": [
+        {
+          "id": "cli",
+          "name": "Skills CLI",
+          "file": "npx skills",
+          "step": 3,
+          "icon": "M3 4h18v16H3zM7 9l3 3-3 3M13 15h4",
+          "text": "The external installer resolves your selection and places the skill folder in your project.",
+          "ref": "install"
+        },
+        {
+          "id": "checks",
+          "name": "Checks",
+          "file": "scripts/ · tests/",
+          "step": 5,
+          "icon": "M12 2l9 4v6q0 6-9 10-9-4-9-10V6zM8 12l3 3 5-6",
+          "text": "Static validation, installer tests, snapshot checks and token budgets catch different kinds of drift.",
+          "ref": "commands"
+        },
+        {
+          "id": "builder",
+          "name": "Site builder",
+          "file": "site_catalog.py",
+          "step": 4,
+          "icon": "M8 6l-6 6 6 6M16 6l6 6-6 6M14 3l-4 18",
+          "text": "The Python generator extracts the name, category, tier and description. This smaller snapshot powers offline search.",
+          "ref": "build"
+        }
+      ]
+    },
+    {
+      "name": "Clients & CI",
+      "nodes": [
+        {
+          "id": "agent",
+          "name": "Coding agent",
+          "file": "Client session",
+          "step": 3,
+          "icon": "M4 4h16v13H9l-5 4zM8 9h8M8 13h4",
+          "text": "A direct request selects the skill. The client and project permissions determine which actions are available.",
+          "ref": "client"
+        },
+        {
+          "id": "ci",
+          "name": "GitHub Actions",
+          "file": "skills.yml",
+          "step": 5,
+          "icon": "M5 6a2 2 0 1 0 4 0a2 2 0 1 0-4 0M15 6a2 2 0 1 0 4 0a2 2 0 1 0-4 0M5 18a2 2 0 1 0 4 0a2 2 0 1 0-4 0M7 8v8M17 8q0 5-10 5",
+          "text": "Pushes and pull requests run the validation workflow with read-only repository access.",
+          "ref": "ci"
+        },
+        {
+          "id": "browser",
+          "name": "Explorer",
+          "file": "docs/index.html",
+          "step": 4,
+          "icon": "M2 4h20v16H2zM2 9h20M8 9v11",
+          "text": "The browser reads catalog.js, filters the records and turns each matching skill into a card.",
+          "ref": "render",
+          "symbol": "render()"
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "to": "cli",
+      "label": "package",
+      "step": 3,
+      "text": "Install the entire walkthrough directory to include the graph template alongside the instructions.",
+      "from": "skill",
+      "id": "package",
+      "ref": "folder"
+    },
+    {
+      "to": "cli",
+      "label": "group",
+      "step": 3,
+      "text": "The manifest tells the picker which folders appear together under Specialist.",
+      "from": "manifest",
+      "id": "group",
+      "ref": "specialist"
+    },
+    {
+      "to": "checks",
+      "label": "tiers",
+      "step": 3,
+      "text": "The installer test compares each manifest group with the catalog entries for that tier.",
+      "from": "manifest",
+      "id": "tiers",
+      "ref": "groups"
+    },
+    {
+      "to": "checks",
+      "label": "metadata",
+      "step": 2,
+      "text": "The validator checks that the skill’s tier, mode, activation and category agree with the catalog.",
+      "from": "catalog",
+      "id": "metadata",
+      "ref": "metadata"
+    },
+    {
+      "to": "builder",
+      "label": "input",
+      "step": 4,
+      "text": "The generator reads the catalog and keeps just four fields per skill.",
+      "from": "catalog",
+      "id": "input",
+      "ref": "build"
+    },
+    {
+      "to": "checks",
+      "label": "rules",
+      "step": 2,
+      "text": "The validator compares the Markdown description with the catalog description. A mismatch fails validation.",
+      "from": "skill",
+      "id": "rules",
+      "ref": "description"
+    },
+    {
+      "to": "agent",
+      "label": "install",
+      "step": 3,
+      "text": "After installation, start a fresh client session and ask for a walkthrough.",
+      "from": "cli",
+      "id": "install",
+      "ref": "instructions"
+    },
+    {
+      "to": "checks",
+      "label": "runs",
+      "step": 5,
+      "text": "The workflow runs the same validation commands you can run locally.",
+      "from": "ci",
+      "id": "runs",
+      "ref": "commands",
+      "kind": "context"
+    },
+    {
+      "to": "browser",
+      "label": "catalog.js",
+      "step": 4,
+      "text": "The generated snapshot loads before app.js. Rebuilding it brings the explorer up to date.",
+      "from": "builder",
+      "id": "catalog.js",
+      "ref": "scripts"
+    }
+  ],
+  "steps": [
+    {
+      "name": "Overview",
+      "title": "Where does HStack run?",
+      "text": "HStack is a collection of instructions for coding agents. The client reads the skill you select and applies it to your project. The Python scripts maintain the collection.",
+      "note": "Select a component or connection to see its source. Play the tour to follow walkthrough from its folder to the skill explorer.",
+      "refs": [
+        "client",
+        "workflows"
+      ],
+      "route": []
+    },
+    {
+      "name": "Skill",
+      "title": "What did the agent read?",
+      "text": "The first lines of SKILL.md identify walkthrough as a specialist that you request explicitly. The body tells the agent how to trace one example and show the evidence. The shared execution contract sets the same boundaries across skills.",
+      "note": "Try changing the request below. The same skill selects different evidence depending on what you want to understand.",
+      "refs": [
+        "header",
+        "modes",
+        "output",
+        "contract"
+      ],
+      "choices": [
+        {
+          "name": "Repository",
+          "answer": "Follow one skill from its folder to the explorer."
+        },
+        {
+          "name": "Pull request",
+          "answer": "Search for walkthrough before and after this change. The new version adds one Specialist card."
+        },
+        {
+          "name": "Code",
+          "answer": "Follow render() in app.js. A tier mismatch excludes a skill before any card is built."
+        }
+      ],
+      "initial": 0,
+      "route": [
+        "package",
+        "rules"
+      ]
+    },
+    {
+      "name": "Catalog",
+      "title": "How is a skill registered?",
+      "text": "Each skill has a matching record in catalog.json. The validator compares names and metadata across the two files. A new folder alone would fail the check because the sets of names would differ.",
+      "note": "Choose a skill to compare its tier, activation and scope.",
+      "refs": [
+        "record",
+        "validator",
+        "description"
+      ],
+      "prompt": "Inspect a skill",
+      "route": [
+        "metadata",
+        "rules"
+      ]
+    },
+    {
+      "name": "Install",
+      "title": "What reaches your project?",
+      "text": "The marketplace manifest lists skill directories by tier. The Skills CLI can install a whole group or just one folder. The catalog and manifest are maintained separately, and a unit test checks that their memberships agree.",
+      "note": "In a temporary Codex project, installing only walkthrough copied SKILL.md, assets/tour.html and scripts/check_flow.py. The 14 core skills stayed out. Keep all three files for graph generation and runtime verification.",
+      "refs": [
+        "manifest",
+        "member",
+        "groups",
+        "install"
+      ],
+      "route": [
+        "package",
+        "group",
+        "install"
+      ]
+    },
+    {
+      "name": "Explorer",
+      "title": "How does a skill become a search result?",
+      "text": "The catalog generator keeps four fields per skill and writes a browser snapshot. The explorer loads it before app.js. The render function filters that data and builds one card per match. The separate site_docs.py generator turns Markdown guides into guides.js.",
+      "note": "Try the tier filter with the search fixed to walkthrough. A matching name still has to pass the tier check.",
+      "refs": [
+        "build",
+        "scripts",
+        "cards",
+        "guides"
+      ],
+      "initial": 1,
+      "route": [
+        "input",
+        "catalog.js"
+      ]
+    },
+    {
+      "name": "Checks",
+      "title": "Which check catches a stale explorer?",
+      "text": "On pushes and pull requests, CI validates the definitions, checks generated files, runs Python tests and enforces token budgets. The evaluation prompts in evals/ cover a separate question — how well agents actually use these skills.",
+      "note": "Suppose you change the description in both SKILL.md and catalog.json and leave the generated files untouched. Which command first detects the stale search card?",
+      "refs": [
+        "commands",
+        "drift",
+        "budgets",
+        "eval"
+      ],
+      "choices": [
+        {
+          "name": "validate_skills.py",
+          "answer": "Both descriptions agree. This check passes."
+        },
+        {
+          "name": "site_catalog.py --check",
+          "answer": "Correct. The generator compares its output with docs/assets/catalog.js. Run python scripts/site_catalog.py to rebuild the snapshot, then repeat the check."
+        },
+        {
+          "name": "unittest discover",
+          "answer": "The installer test compares group membership. CI checks generated files first."
+        }
+      ],
+      "route": [
+        "tiers",
+        "metadata",
+        "rules",
+        "runs"
+      ]
+    }
+  ]
+}

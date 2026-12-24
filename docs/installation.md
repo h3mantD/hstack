@@ -27,9 +27,9 @@ Then install interactively:
 npx skills add h3mantD/hstack
 ```
 
-To select the recommended core pack in the interactive picker, press **↓** once from **Select All** to highlight **1 Core**. Press **Space** to select the group. Check for **14/55** selected, then press **Enter**. Choose the client and project scope when prompted.
+To select the recommended core pack in the interactive picker, press **↓** once from **Select All** to highlight **1 Core**. Press **Space** to select the group. Check for **14/56** selected, then press **Enter**. Choose the client and project scope when prompted.
 
-The other groups are **2 Specialist** (33 skills) and **3 Advanced** (8 skills). Use the left and right arrows to collapse or expand a group. Individual selection and **Select All** still work. The [manifest](../.claude-plugin/marketplace.json) supplies group labels to the Skills CLI.
+The other groups are **2 Specialist** (34 skills) and **3 Advanced** (8 skills). Use the left and right arrows to collapse or expand a group. Individual selection and **Select All** still work. The [manifest](../.claude-plugin/marketplace.json) supplies group labels to the Skills CLI.
 
 If you see a flat list, use the [explicit core command](#core-pack-recommended). For unattended installs, use the second example there. A bare noninteractive install may select all skills. Selecting Core does not remove previously installed skills.
 

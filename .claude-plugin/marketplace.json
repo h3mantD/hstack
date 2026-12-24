@@ -57,6 +57,7 @@
         "./verify-ui",
         "./ci-audit",
         "./how",
+        "./walkthrough",
         "./why",
         "./bro",
         "./unslop",

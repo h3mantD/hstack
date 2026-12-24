@@ -771,6 +771,23 @@
       ]
     },
     {
+      "name": "walkthrough",
+      "category": "Collaboration",
+      "tier": "specialist",
+      "mode": "scoped",
+      "activation": "explicit",
+      "description": "Create a guided tour of a repository, PR, diff or code path with an interactive HTML architecture graph by default.",
+      "sources": [
+        "Google Cloud:repo-walkthrough"
+      ],
+      "related": [
+        "onboard-repo",
+        "code-review",
+        "how",
+        "why"
+      ]
+    },
+    {
       "name": "why",
       "category": "Collaboration",
       "tier": "specialist",

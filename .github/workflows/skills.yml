@@ -16,5 +16,6 @@ jobs:
       - run: python scripts/validate_skills.py
       - run: python scripts/site_catalog.py --check
       - run: python scripts/site_docs.py --check
+      - run: python scripts/build_walkthrough.py --check
       - run: python -B -m unittest discover -s tests
       - run: python scripts/audit_tokens.py --check
