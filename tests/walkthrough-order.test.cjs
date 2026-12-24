@@ -283,10 +283,24 @@ test("an empty ID cannot consume a colon-delimited field", (t) => {
   }
 });
 
+test("padded IDs remain intact in direct and manifest mode", (t) => {
+  const { cli, write, manifest } = fixture(t);
+  const args = markers.flatMap((m) => ["--event", m]);
+  const log = write(
+    run.file,
+    "request_id=YWJjZGU= event=received\nrequest_id=YWJjZGU= event=committed",
+  );
+  assert.match(cli(1, "--trace", log, ...args), /1\/2/);
+  assert.deepEqual(manifest([{ file: run.file, events: markers }]), [pair]);
+  write(run.file, "request_id=YWJjZGU= event=received\nrequest_id=YWJjZGU event=committed");
+  assert.throws(() => manifest([{ file: run.file, events: markers }]), /conflicting/);
+});
+
 test("accept consistent plain text, JSONL, mixed records and logfmt", () => {
   for (const evidence of [
     "run_id=42 received\nrun_id=42 transaction committed.",
     "request_id=abc== event=received\nrequest_id=abc== event=committed",
+    'request_id: "YWJjZGU=" event: received\nrequest_id: "YWJjZGU=" event: committed',
     "request_id=job:42 event: received\nrequest_id=job:42 event: committed",
     'request_id="123" received\nrequest_id="123" committed',
     '{"requestId":"x","message":"received"}\n{"requestId":"x","msg":"committed"}',
@@ -353,6 +367,13 @@ for (const [name, line] of [
   ["negated outcome", "request_id=x transaction was not committed"],
   ["negation across metadata", "request_id=x NOT transaction=foo committed"],
   ["failed outcome", "request_id=x committed failed"],
+  ["empty event", "request_id=x event= committed failed"],
+  ["empty message", "request_id=x msg=\tcommitted failed"],
+  ["unquoted message continuation", "request_id=x message=committed failed"],
+  ["unquoted event continuation", "request_id=x event=committed is not true"],
+  ["negated suffix", "request_id=x committed is not true"],
+  ["failure after metadata", "request_id=x committed transaction=foo failed"],
+  ["failure across multiple fields", "request_id=x committed is job=1 user=alice not true"],
   ["ambiguous unquoted message", "request_id=x message=not committed"],
   ["duplicate message aliases", 'request_id=x msg="not" message="committed"'],
   ["conflicting JSON messages", '{"request_id":"x","message":"committed","msg":"failed"}'],
@@ -379,6 +400,8 @@ test("free text and message fields cannot hide a negated or metadata-only match"
     "not successfully committed",
     "committed false",
     "committed is false",
+    "committed is not true",
+    "committed wasn't successful",
     "committed : false",
     "committed=0",
     '"committed": false',
@@ -409,6 +432,8 @@ test("explicit failure markers and positive events remain verifiable", () => {
     "request_id=x|event: committed|expected=failed",
     "INFO: request_id=x event: committed",
     "request_id=x transaction=failed committed",
+    "request_id=x committed transaction=failed",
+    "request_id=x committed job=1; cleanup failed",
     "request_id=x event=committed msg=failed",
     "request_id=x event:committed, expected: failed",
     "request_id=x transaction committed.",

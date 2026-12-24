@@ -105,7 +105,7 @@ const key =
   /[\p{L}\p{N}_.-]+\s*=/.source +
   "|" +
   colonKey.source +
-  ")[ \t]*";
+  "[ \t]*)";
 const textField = new RegExp(
   key + "(" + quoted.source + "|[^\\s,;|\\]}]*)|(?<!\\w)(?:" + quoted.source + ")",
   "giu",
@@ -118,14 +118,24 @@ function textParts(text, ids) {
   let event,
     message,
     duplicateMessage = false,
+    unquotedOutcome = false,
     offset = 0;
+  function addProse(end) {
+    const prose = text.slice(offset, end);
+    if (unquotedOutcome && /^[ \t]+[^\s,;|\]}]/.test(prose))
+      throw new Error("quote multiword event and message values");
+    parts.push([prose, false]);
+  }
   for (const match of text.matchAll(textField)) {
     if (!match[1]) continue;
-    parts.push([text.slice(offset, match.index), false]);
+    addProse(match.index);
     offset = match.index + match[0].length;
-    const name = match[1].slice(0, -1).trim().toLowerCase();
+    const key = match[1].trimEnd();
+    const name = key.slice(0, -1).trim().toLowerCase();
     let value = match[2];
-    if (/^["']/.test(value)) {
+    const isQuoted = /^["']/.test(value);
+    unquotedOutcome = !isQuoted && ["event", "message", "msg"].includes(name);
+    if (isQuoted) {
       if (value.length < 2 || value.at(-1) !== value[0])
         throw new Error("unterminated quoted field");
       value = value.slice(1, -1);
@@ -134,11 +144,12 @@ function textParts(text, ids) {
       throw new Error("invalid field delimiter");
     const field = idField.exec(name);
     if (field) {
-      // In logfmt, whitespace after "=" ends an empty ID. Colon fields allow spaces.
+      // Only colon fields consume spaces. Adjacent trailing "=" is ID padding.
       if (
-        (match[1].endsWith("=") && /\s/.test(match[0][match[1].length])) ||
+        !value.trim() ||
         startsColonField.test(value) ||
-        /^[\p{L}\p{N}_.-]+(?:=(?!=)|:$)/u.test(value) ||
+        /^[\p{L}\p{N}_.-]+(?:=[^=]|:$)/u.test(value) ||
+        (!isQuoted && key.endsWith(":") && /^[\p{L}\p{N}_.-]+=$/u.test(value)) ||
         /^[ \t]+[:=]/.test(text.slice(offset))
       )
         throw new Error("missing correlation ID before next field");
@@ -152,10 +163,10 @@ function textParts(text, ids) {
       message = value;
     } else parts.push([match[0], true]);
   }
+  addProse(text.length);
   if (event !== undefined) return [[event, true]];
   if (duplicateMessage) throw new Error("expected only one message or msg field");
   if (message !== undefined) return [[message, false]];
-  parts.push([text.slice(offset), false]);
   return parts;
 }
 
@@ -219,11 +230,13 @@ function* traceRecords(evidence) {
       parts = [[text, exact]];
     } else parts = textParts(String(record), ids);
     for (const [name, value] of ids) addId(identities, name, value);
-    // Keep qualifiers across interleaved metadata, but never across records.
-    let negated = false;
+    // Keep prose on both sides of metadata available for qualification checks.
+    // Search each part separately so a marker cannot span unrelated fields.
+    const context = parts.map(([text, exact]) => (exact ? "" : text)).join(" ");
+    let offset = 0;
     for (const [text, exact] of parts) {
-      yield { text, exact, ids, negated };
-      if (!exact) negated = negatedClause(text, negated);
+      yield { text, exact, ids, context, offset };
+      offset += (exact ? 0 : text.length) + 1;
     }
   }
 }
@@ -237,22 +250,19 @@ function literalPattern(literal, runtime) {
 
 // A partial match in prose is weaker evidence than a named event. Require
 // a full marker for qualified outcomes and for keys such as "committed: false".
-function negatedClause(text, prior) {
-  const clauses = text.split(/[.!?;,\n|]/);
+function ambiguousMatch(text, start, end) {
+  const prefix = text
+    .slice(0, start)
+    .split(/[.!?;,\n|]/)
+    .at(-1);
+  const suffix = text.slice(end);
   return (
-    (prior && clauses.length === 1) ||
-    /(?:\b(?:no|not|never|without|failed|expected|unconfirmed)\b|n['’]t\b)/i.test(clauses.at(-1))
-  );
-}
-
-function ambiguousMatch(text, start, end, negated) {
-  const prefix = text.slice(0, start);
-  return (
-    /^(?:\\?["'])?\s*(?:[:=]|\b(?:is\s+|was\s+)?(?:false|failed|denied|rejected)\b)/i.test(
-      text.slice(end),
+    /^(?:\\?["'])?\s*[:=]/.test(suffix) ||
+    /^\s*(?:(?:is|was|has|had|did)\s+)?(?:not|never|false|failed|denied|rejected|(?:is|was|has|had|did)n['’]t)\b/i.test(
+      suffix,
     ) ||
     /\{\s*\\?"/.test(text) ||
-    negatedClause(prefix, negated) ||
+    /(?:\b(?:no|not|never|without|failed|expected|unconfirmed)\b|n['’]t\b)/i.test(prefix) ||
     /(?:^|\s)[\w.-]+\s*[:=]\s*["']?$/.test(prefix)
   );
 }
@@ -277,7 +287,7 @@ function checkPath(tour, evidence, markers, runtime) {
   const events = new Map(),
     fields = new Set();
   let row = 0;
-  for (const { text, exact, ids, negated } of rows) {
+  for (const { text, exact, ids, context, offset } of rows) {
     row++;
     for (const field of ids.keys()) fields.add(field);
     for (const [node, { literal, pattern }] of patterns) {
@@ -285,7 +295,11 @@ function checkPath(tour, evidence, markers, runtime) {
       pattern.lastIndex = 0;
       const match = pattern.exec(text);
       if (!match) continue;
-      if (runtime && !exact && ambiguousMatch(text, match.index, pattern.lastIndex, negated))
+      if (
+        runtime &&
+        !exact &&
+        ambiguousMatch(context, offset + match.index, offset + pattern.lastIndex)
+      )
         throw new Error(node + ": ambiguous outcome; use an exact event field");
       pattern.lastIndex = match.index + (literal.codePointAt(0) > 0xffff ? 2 : 1);
       if (events.has(node) || pattern.test(text))
