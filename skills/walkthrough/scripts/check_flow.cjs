@@ -95,9 +95,18 @@ function addId(ids, field, value) {
 
 // Consume quoted values as units so messages cannot inject ID fields.
 const quoted = /"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/;
+const outcomeKey = /^(?:committed|succeeded|success|ok|applied|persisted)$/i;
+function negativeOutcome(name, value) {
+  return (
+    outcomeKey.test(name) &&
+    (value === false ||
+      value === 0 ||
+      (typeof value === "string" && /^(?:false|no|0|failed|denied|rejected)$/i.test(value.trim())))
+  );
+}
 // Restrict colon fields so a level prefix like "INFO:" cannot consume the ID.
 const colonKey =
-  /(?:event|expected|message|msg|(?:request|invocation|trace|correlation|run)[_-]?id)\s*:/;
+  /(?:event|expected|message|msg|committed|succeeded|success|ok|applied|persisted|(?:request|invocation|trace|correlation|run)[_-]?id)\s*:/;
 const startsColonField = new RegExp("^" + colonKey.source, "iu");
 const key =
   /(?<![^\s,;|\[{])/.source +
@@ -111,12 +120,28 @@ const textField = new RegExp(
   "giu",
 );
 
+function decodeQuoted(token) {
+  // Convert single-quoted strings to JSON without re-escaping existing pairs.
+  if (token[0] === "'") {
+    const body = token
+      .slice(1, -1)
+      .replace(/\\.|"/g, (part) => (part === "\\'" ? "'" : part === '"' ? '\\"' : part));
+    token = '"' + body + '"';
+  }
+  try {
+    return JSON.parse(token);
+  } catch {
+    throw new Error("invalid escape in quoted field");
+  }
+}
+
 function textParts(text, ids) {
   // Never split an embedded JSON object into searchable free-text fields.
   if (/\{\s*"/.test(text)) throw new Error("use standalone JSON records without a log prefix");
   const parts = [];
   let event,
     message,
+    negative = false,
     duplicateMessage = false,
     unquotedOutcome = false,
     offset = 0;
@@ -138,11 +163,13 @@ function textParts(text, ids) {
     if (isQuoted) {
       if (value.length < 2 || value.at(-1) !== value[0])
         throw new Error("unterminated quoted field");
-      value = value.slice(1, -1);
+      value = decodeQuoted(value);
     } else if (/["']/.test(value)) throw new Error("invalid quoted field");
     if (offset < text.length && !" \t,;|]}".includes(text[offset]))
       throw new Error("invalid field delimiter");
     const field = idField.exec(name);
+    if (outcomeKey.test(name) && !value.trim()) throw new Error("empty outcome field");
+    if (negativeOutcome(name, value)) negative = true;
     if (field) {
       // Only colon fields consume spaces. Adjacent trailing "=" is ID padding.
       if (
@@ -164,10 +191,11 @@ function textParts(text, ids) {
     } else parts.push([match[0], true]);
   }
   addProse(text.length);
-  if (event !== undefined) return [[event, true]];
+  if (event !== undefined) return [[event, true, negative]];
   if (duplicateMessage) throw new Error("expected only one message or msg field");
-  if (message !== undefined) return [[message, false]];
-  return parts;
+  if (message !== undefined) return [[message, false, negative]];
+  // A full metadata assignment can itself describe the negative branch.
+  return parts.map(([text, exact]) => [text, exact, !exact && negative]);
 }
 
 // Reject fractional/exponent IDs before rounding can merge distinct runs.
@@ -212,7 +240,9 @@ function* traceRecords(evidence) {
         ("file" in record && Array.isArray(record.events))
       )
         throw new Error("expected runtime events, got tour or trace metadata");
+      let negative = false;
       for (const [name, value] of Object.entries(record)) {
+        if (negativeOutcome(name, value)) negative = true;
         const field = idField.exec(name);
         if (field) addId(ids, field[1], value);
       }
@@ -227,15 +257,15 @@ function* traceRecords(evidence) {
             ? record.msg
             : "";
       if (typeof text !== "string") throw new Error("expected a string event or message");
-      parts = [[text, exact]];
+      parts = [[text, exact, negative]];
     } else parts = textParts(String(record), ids);
     for (const [name, value] of ids) addId(identities, name, value);
     // Keep prose on both sides of metadata available for qualification checks.
     // Search each part separately so a marker cannot span unrelated fields.
     const context = parts.map(([text, exact]) => (exact ? "" : text)).join(" ");
     let offset = 0;
-    for (const [text, exact] of parts) {
-      yield { text, exact, ids, context, offset };
+    for (const [text, exact, negative] of parts) {
+      yield { text, exact, ids, context, offset, negative };
       offset += (exact ? 0 : text.length) + 1;
     }
   }
@@ -250,6 +280,7 @@ function literalPattern(literal, runtime) {
 
 // A partial match in prose is weaker evidence than a named event. Require
 // a full marker for qualified outcomes and for keys such as "committed: false".
+const qualifier = /(?:\b(?:no|not|never|without|failed|expected|unconfirmed)\b|n['’]t\b)/i;
 function ambiguousMatch(text, start, end) {
   const prefix = text
     .slice(0, start)
@@ -262,7 +293,8 @@ function ambiguousMatch(text, start, end) {
       suffix,
     ) ||
     /\{\s*\\?"/.test(text) ||
-    /(?:\b(?:no|not|never|without|failed|expected|unconfirmed)\b|n['’]t\b)/i.test(prefix) ||
+    qualifier.test(prefix) ||
+    qualifier.test(suffix.split(/[.!?;,\n|]/, 1)[0]) ||
     /(?:^|\s)[\w.-]+\s*[:=]\s*["']?$/.test(prefix)
   );
 }
@@ -286,15 +318,18 @@ function checkPath(tour, evidence, markers, runtime) {
     : [{ text: evidence, exact: false, ids: new Map() }];
   const events = new Map(),
     fields = new Set();
+  const taggedRows = new Set();
   let row = 0;
-  for (const { text, exact, ids, context, offset } of rows) {
+  for (const { text, exact, ids, context, offset, negative } of rows) {
     row++;
-    for (const field of ids.keys()) fields.add(field);
+    if (ids.size) taggedRows.add([...ids.keys()].sort().join(","));
     for (const [node, { literal, pattern }] of patterns) {
       if (exact && text !== literal) continue;
       pattern.lastIndex = 0;
       const match = pattern.exec(text);
       if (!match) continue;
+      if (negative) throw new Error(node + ": event conflicts with a negative outcome field");
+      for (const field of ids.keys()) fields.add(field);
       if (
         runtime &&
         !exact &&
@@ -314,6 +349,12 @@ function checkPath(tour, evidence, markers, runtime) {
       throw new Error(
         node + ": missing correlation ID; recapture with a unique invocation_id on every event",
       );
+  }
+  // Extra debug fields are optional, but a tagged row must share an ID with
+  // the probes. traceRecords already checked values for every shared field.
+  for (const names of taggedRows) {
+    if (!names.split(",").some((name) => fields.has(name)))
+      throw new Error("unrelated correlation IDs; isolate one invocation");
   }
   const ordered = [...events.values()].sort((a, b) => a.row - b.row || a.start - b.start);
   for (let i = 1; i < ordered.length; i++) {

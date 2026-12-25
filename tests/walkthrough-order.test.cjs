@@ -368,6 +368,7 @@ for (const [name, line] of [
   ["negation across metadata", "request_id=x NOT transaction=foo committed"],
   ["failed outcome", "request_id=x committed failed"],
   ["empty event", "request_id=x event= committed failed"],
+  ["empty outcome", "request_id=x event=committed committed= false"],
   ["empty message", "request_id=x msg=\tcommitted failed"],
   ["unquoted message continuation", "request_id=x message=committed failed"],
   ["unquoted event continuation", "request_id=x event=committed is not true"],
@@ -448,4 +449,88 @@ test("explicit failure markers and positive events remain verifiable", () => {
       ]),
       pair,
     );
+});
+
+test("quoted text values decode escapes like JSON", () => {
+  const log = String.raw`request_id="\u0078" event="received \"cart\""
+request_id=x event='saved O\'Reilly\\cart'`;
+  assert.deepEqual(check(tour, log, ['start=received "cart"', "save=saved O'Reilly\\cart"]), pair);
+  assert.throws(
+    () => check(tour, 'request_id=x event="received\\q"\nrequest_id=x committed', markers),
+    /escape/,
+  );
+});
+
+test("negative outcome fields contradict a matched event in text and JSON", (t) => {
+  const { write, manifest, cli } = fixture(t);
+  for (const line of [
+    "request_id=x event=committed committed=false",
+    'request_id=x success="NO" event=committed',
+    '{"request_id":"x","event":"committed","committed":false}',
+    '{"request_id":"x","event":"committed","ok":0}',
+    "request_id=x persisted: denied event=committed",
+  ]) {
+    const log = write(run.file, "request_id=x received\n" + line);
+    assert.match(
+      cli(2, "--trace", log, ...markers.flatMap((m) => ["--event", m])),
+      /negative outcome/,
+    );
+    assert.throws(() => manifest([{ file: run.file, events: markers }]), /negative outcome/);
+  }
+  assert.deepEqual(
+    check(
+      tour,
+      "request_id=x received\nrequest_id=x event=committed level=info cached=false ok=true",
+      markers,
+    ),
+    pair,
+  );
+});
+
+test("postfix qualifiers are bounded by their own clause", () => {
+  const prefix = "invocation_id=r1 received\ninvocation_id=r1 order committed";
+  const m = ["start=received", "save=order committed"];
+  for (const suffix of [
+    " (not confirmed)",
+    " (unconfirmed). cleanup complete",
+    " (not confirmed) job=2; done",
+  ])
+    assert.throws(() => check(tour, prefix + suffix, m), /ambiguous/);
+  assert.deepEqual(check(tour, prefix + ". cleanup not requested", m), pair);
+});
+
+test("debug fields do not become required, but conflicts still invalidate the run", () => {
+  const rows = [
+    { invocation_id: "x", event: "received" },
+    { invocation_id: "x", trace_id: "t", event: "debug" },
+    { invocation_id: "x", event: "committed" },
+  ];
+  const verify = () => check(tour, rows.map((row) => JSON.stringify(row)).join("\n"), markers);
+  assert.deepEqual(verify(), pair);
+  delete rows[1].invocation_id;
+  assert.throws(verify, /unrelated correlation/);
+  rows[1].invocation_id = "x";
+  rows[2].trace_id = "t";
+  assert.throws(verify, /missing correlation/);
+  rows[0].trace_id = "t";
+  rows[1].invocation_id = "other";
+  assert.throws(verify, /conflicting/);
+});
+
+test("the documented installed checker runs from the subject project", (t) => {
+  const { dir, write } = fixture(t);
+  const skill = join(dir, "installed skills", "walkthrough");
+  fs.cpSync(join(__dirname, "../skills/walkthrough"), skill, { recursive: true });
+  const instructions = fs.readFileSync(join(skill, "SKILL.md"), "utf8");
+  assert.ok(
+    instructions.includes('node "<skill-dir>/scripts/check_flow.cjs" tour.html --traces runs.json'),
+  );
+  write(run.file, success);
+  write("runs.json", [run]);
+  const result = spawnSync(
+    process.execPath,
+    [join(skill, "scripts/check_flow.cjs"), "tour.html", "--traces", "runs.json"],
+    { cwd: dir, encoding: "utf8" },
+  );
+  assert.equal(result.status, 0, result.stderr);
 });
