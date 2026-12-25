@@ -96,13 +96,14 @@ function addId(ids, field, value) {
 // Consume quoted values as units so messages cannot inject ID fields.
 const quoted = /"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/;
 const outcomeKey = /^(?:committed|succeeded|success|ok|applied|persisted)$/i;
-function negativeOutcome(name, value) {
-  return (
-    outcomeKey.test(name) &&
-    (value === false ||
-      value === 0 ||
-      (typeof value === "string" && /^(?:false|no|0|failed|denied|rejected)$/i.test(value.trim())))
-  );
+const failureEvent = /^(?:failed|failure|denied|rejected|aborted|error)$/i;
+function outcomeValue(value) {
+  if (typeof value === "boolean") return value;
+  if (typeof value !== "string" && typeof value !== "number") return null;
+  const token = String(value).trim();
+  if (/^(?:true|yes|1(?:\.0+)?|success|succeeded)$/i.test(token)) return true;
+  if (/^(?:false|no|0(?:\.0+)?)$/i.test(token) || failureEvent.test(token)) return false;
+  return null;
 }
 // Restrict colon fields so a level prefix like "INFO:" cannot consume the ID.
 const colonKey =
@@ -135,13 +136,12 @@ function decodeQuoted(token) {
   }
 }
 
-function textParts(text, ids) {
+function textParts(text, ids, outcomes) {
   // Never split an embedded JSON object into searchable free-text fields.
   if (/\{\s*"/.test(text)) throw new Error("use standalone JSON records without a log prefix");
   const parts = [];
   let event,
     message,
-    negative = false,
     duplicateMessage = false,
     unquotedOutcome = false,
     offset = 0;
@@ -168,8 +168,8 @@ function textParts(text, ids) {
     if (offset < text.length && !" \t,;|]}".includes(text[offset]))
       throw new Error("invalid field delimiter");
     const field = idField.exec(name);
-    if (outcomeKey.test(name) && !value.trim()) throw new Error("empty outcome field");
-    if (negativeOutcome(name, value)) negative = true;
+    const outcome = outcomeKey.test(name) ? outcomeValue(value) : undefined;
+    if (outcome !== undefined) outcomes.add(outcome);
     if (field) {
       // Only colon fields consume spaces. Adjacent trailing "=" is ID padding.
       if (
@@ -188,14 +188,13 @@ function textParts(text, ids) {
     } else if (name === "message" || name === "msg") {
       duplicateMessage = message !== undefined;
       message = value;
-    } else parts.push([match[0], true]);
+    } else parts.push([match[0], true, outcome === false]);
   }
   addProse(text.length);
-  if (event !== undefined) return [[event, true, negative]];
+  if (event !== undefined) return [[event, true, failureEvent.test(event)]];
   if (duplicateMessage) throw new Error("expected only one message or msg field");
-  if (message !== undefined) return [[message, false, negative]];
-  // A full metadata assignment can itself describe the negative branch.
-  return parts.map(([text, exact]) => [text, exact, !exact && negative]);
+  if (message !== undefined) return [[message, false]];
+  return parts;
 }
 
 // Reject fractional/exponent IDs before rounding can merge distinct runs.
@@ -232,6 +231,7 @@ function* traceRecords(evidence) {
   const identities = new Map();
   for (const record of records(evidence)) {
     const ids = new Map();
+    const outcomes = new Set();
     let parts;
     if (record && typeof record === "object") {
       if (
@@ -240,9 +240,8 @@ function* traceRecords(evidence) {
         ("file" in record && Array.isArray(record.events))
       )
         throw new Error("expected runtime events, got tour or trace metadata");
-      let negative = false;
       for (const [name, value] of Object.entries(record)) {
-        if (negativeOutcome(name, value)) negative = true;
+        if (outcomeKey.test(name)) outcomes.add(outcomeValue(value));
         const field = idField.exec(name);
         if (field) addId(ids, field[1], value);
       }
@@ -257,15 +256,15 @@ function* traceRecords(evidence) {
             ? record.msg
             : "";
       if (typeof text !== "string") throw new Error("expected a string event or message");
-      parts = [[text, exact, negative]];
-    } else parts = textParts(String(record), ids);
+      parts = [[text, exact, exact && failureEvent.test(text)]];
+    } else parts = textParts(String(record), ids, outcomes);
     for (const [name, value] of ids) addId(identities, name, value);
     // Keep prose on both sides of metadata available for qualification checks.
     // Search each part separately so a marker cannot span unrelated fields.
     const context = parts.map(([text, exact]) => (exact ? "" : text)).join(" ");
     let offset = 0;
-    for (const [text, exact, negative] of parts) {
-      yield { text, exact, ids, context, offset, negative };
+    for (const [text, exact, failure = false] of parts) {
+      yield { text, exact, ids, context, offset, outcomes, failure };
       offset += (exact ? 0 : text.length) + 1;
     }
   }
@@ -320,7 +319,7 @@ function checkPath(tour, evidence, markers, runtime) {
     fields = new Set();
   const taggedRows = new Set();
   let row = 0;
-  for (const { text, exact, ids, context, offset, negative } of rows) {
+  for (const { text, exact, ids, context, offset, outcomes, failure } of rows) {
     row++;
     if (ids.size) taggedRows.add([...ids.keys()].sort().join(","));
     for (const [node, { literal, pattern }] of patterns) {
@@ -328,7 +327,15 @@ function checkPath(tour, evidence, markers, runtime) {
       pattern.lastIndex = 0;
       const match = pattern.exec(text);
       if (!match) continue;
-      if (negative) throw new Error(node + ": event conflicts with a negative outcome field");
+      // Check only matched records. Exact assignments must agree with sibling flags too.
+      if (runtime && outcomes.size) {
+        if (outcomes.size > 1 || outcomes.has(null))
+          throw new Error(node + ": conflicting or invalid outcome fields");
+        if (failure && outcomes.has(true))
+          throw new Error(node + ": failure conflicts with a positive outcome field");
+        if (!failure && outcomes.has(false))
+          throw new Error(node + ": event conflicts with a negative outcome field");
+      }
       for (const field of ids.keys()) fields.add(field);
       if (
         runtime &&

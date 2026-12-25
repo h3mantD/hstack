@@ -487,6 +487,43 @@ test("negative outcome fields contradict a matched event in text and JSON", (t) 
   );
 });
 
+test("exact assignment markers cannot bypass conflicting outcome flags", (t) => {
+  const { write, manifest, cli } = fixture(t);
+  for (const [row, marker] of [
+    ["committed=true committed=false", "committed=true"],
+    ["committed=false COMMITTED=true", "committed=false"],
+    ["committed=true success=false", "committed=true"],
+    ["success=false section=4", "section=4"],
+    ["event=committed ok=0.0", "committed"],
+    ["event=committed success=null", "committed"],
+  ]) {
+    const log = write(run.file, "request_id=x received\nrequest_id=x " + row);
+    const events = ["start=received", "save=" + marker];
+    cli(2, "--trace", log, ...events.flatMap((m) => ["--event", m]));
+    assert.throws(() => manifest([{ file: run.file, events }]), /outcome/);
+  }
+});
+
+test("explicit failure events agree with false flags in both record formats", () => {
+  for (const line of [
+    "request_id=x event=failed success=false",
+    '{"request_id":"x","event":"failed","success":false}',
+  ])
+    assert.deepEqual(
+      check(tour, "request_id=x received\n" + line, ["start=received", "save=failed"]),
+      pair,
+    );
+  for (const line of [
+    "request_id=x event=failed success=true",
+    '{"request_id":"x","event":"failed","success":true}',
+    '{"request_id":"x","event":"failed","success":false,"ok":true}',
+  ])
+    assert.throws(
+      () => check(tour, "request_id=x received\n" + line, ["start=received", "save=failed"]),
+      /outcome/,
+    );
+});
+
 test("postfix qualifiers are bounded by their own clause", () => {
   const prefix = "invocation_id=r1 received\ninvocation_id=r1 order committed";
   const m = ["start=received", "save=order committed"];
