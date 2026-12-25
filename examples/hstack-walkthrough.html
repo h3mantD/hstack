@@ -265,7 +265,7 @@ footer{justify-content:space-between;padding:15px}
           "icon": "M12 2l9 4v6q0 6-9 10-9-4-9-10V6zM8 12l3 3 5-6",
           "text": "Static validation, installer tests, snapshot checks and token budgets catch different kinds of drift.",
           "local": "../.github/workflows/skills.yml",
-          "source": ".github/workflows/skills.yml · L19–25",
+          "source": ".github/workflows/skills.yml · L20–26",
           "code": "      - run: python -m pip install -r requirements-dev.txt\n      - run: python scripts/validate_skills.py\n      - run: python scripts/site_catalog.py --check\n      - run: python scripts/site_docs.py --check\n      - run: python scripts/build_walkthrough.py --check\n      - run: python -B -m unittest discover -s tests\n      - run: python scripts/audit_tokens.py --check"
         },
         {
@@ -292,7 +292,7 @@ footer{justify-content:space-between;padding:15px}
           "icon": "M4 4h16v13H9l-5 4zM8 9h8M8 13h4",
           "text": "A direct request selects the skill. The client and project permissions determine which actions are available.",
           "local": "../README.md",
-          "source": "README.md · L111–113",
+          "source": "README.md · L113–115",
           "code": "The optional specialist `hstack` recommends a short workflow on explicit request. For example, “Use hstack to choose how to investigate this regression without edits.” Direct skill requests skip the router. Related skills are references. Load only the steps and templates needed for the task.\n\nEach `skills/\u003cname>/SKILL.md` is a portable Markdown instruction file. Install the whole skill directory with its supporting assets. A client may expose a slash command, mention or explicit instruction instead. The catalog's tier, activation and mode metadata are advisory; they are not runtime permissions. See [installation](docs/installation.md) for update, lockfile restore, removal and troubleshooting instructions."
         },
         {
@@ -303,8 +303,8 @@ footer{justify-content:space-between;padding:15px}
           "icon": "M5 6a2 2 0 1 0 4 0a2 2 0 1 0-4 0M15 6a2 2 0 1 0 4 0a2 2 0 1 0-4 0M5 18a2 2 0 1 0 4 0a2 2 0 1 0-4 0M7 8v8M17 8q0 5-10 5",
           "text": "Pushes and pull requests run the validation workflow with read-only repository access.",
           "local": "../.github/workflows/skills.yml",
-          "source": ".github/workflows/skills.yml · L1–25",
-          "code": "name: Skill validation\non: [push, pull_request]\npermissions:\n  contents: read\njobs:\n  validate:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v7\n        with:\n          persist-credentials: false\n      - uses: actions/setup-node@v6\n        with:\n          node-version: '22'\n      - run: node --test tests/walkthrough-order.test.cjs\n      - uses: actions/setup-python@v7\n        with:\n          python-version: '3.12'\n      - run: python -m pip install -r requirements-dev.txt\n      - run: python scripts/validate_skills.py\n      - run: python scripts/site_catalog.py --check\n      - run: python scripts/site_docs.py --check\n      - run: python scripts/build_walkthrough.py --check\n      - run: python -B -m unittest discover -s tests\n      - run: python scripts/audit_tokens.py --check"
+          "source": ".github/workflows/skills.yml · L1–26",
+          "code": "name: Skill validation\non: [push, pull_request]\npermissions:\n  contents: read\njobs:\n  validate:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v7\n        with:\n          persist-credentials: false\n      - uses: actions/setup-node@v6\n        with:\n          node-version: '22'\n      - run: node --test tests/walkthrough-order.test.cjs\n      - run: node skills/walkthrough/scripts/check_sources.cjs examples/hstack-walkthrough.html --head \"$(git rev-parse HEAD)\"\n      - uses: actions/setup-python@v7\n        with:\n          python-version: '3.12'\n      - run: python -m pip install -r requirements-dev.txt\n      - run: python scripts/validate_skills.py\n      - run: python scripts/site_catalog.py --check\n      - run: python scripts/site_docs.py --check\n      - run: python scripts/build_walkthrough.py --check\n      - run: python -B -m unittest discover -s tests\n      - run: python scripts/audit_tokens.py --check"
         },
         {
           "id": "browser",
@@ -330,7 +330,7 @@ footer{justify-content:space-between;padding:15px}
       "from": "skill",
       "id": "package",
       "local": "../README.md",
-      "source": "README.md · L113–113",
+      "source": "README.md · L115–115",
       "code": "Each `skills/\u003cname>/SKILL.md` is a portable Markdown instruction file. Install the whole skill directory with its supporting assets. A client may expose a slash command, mention or explicit instruction instead. The catalog's tier, activation and mode metadata are advisory; they are not runtime permissions. See [installation](docs/installation.md) for update, lockfile restore, removal and troubleshooting instructions."
     },
     {
@@ -408,7 +408,7 @@ footer{justify-content:space-between;padding:15px}
       "id": "runs",
       "kind": "context",
       "local": "../.github/workflows/skills.yml",
-      "source": ".github/workflows/skills.yml · L19–25",
+      "source": ".github/workflows/skills.yml · L20–26",
       "code": "      - run: python -m pip install -r requirements-dev.txt\n      - run: python scripts/validate_skills.py\n      - run: python scripts/site_catalog.py --check\n      - run: python scripts/site_docs.py --check\n      - run: python scripts/build_walkthrough.py --check\n      - run: python -B -m unittest discover -s tests\n      - run: python scripts/audit_tokens.py --check"
     },
     {
@@ -432,7 +432,7 @@ footer{justify-content:space-between;padding:15px}
       "refs": [
         {
           "local": "../README.md",
-          "source": "README.md · L111–113",
+          "source": "README.md · L113–115",
           "code": "The optional specialist `hstack` recommends a short workflow on explicit request. For example, “Use hstack to choose how to investigate this regression without edits.” Direct skill requests skip the router. Related skills are references. Load only the steps and templates needed for the task.\n\nEach `skills/\u003cname>/SKILL.md` is a portable Markdown instruction file. Install the whole skill directory with its supporting assets. A client may expose a slash command, mention or explicit instruction instead. The catalog's tier, activation and mode metadata are advisory; they are not runtime permissions. See [installation](docs/installation.md) for update, lockfile restore, removal and troubleshooting instructions."
         },
         {
@@ -832,7 +832,7 @@ footer{justify-content:space-between;padding:15px}
       "refs": [
         {
           "local": "../.github/workflows/skills.yml",
-          "source": ".github/workflows/skills.yml · L19–25",
+          "source": ".github/workflows/skills.yml · L20–26",
           "code": "      - run: python -m pip install -r requirements-dev.txt\n      - run: python scripts/validate_skills.py\n      - run: python scripts/site_catalog.py --check\n      - run: python scripts/site_docs.py --check\n      - run: python scripts/build_walkthrough.py --check\n      - run: python -B -m unittest discover -s tests\n      - run: python scripts/audit_tokens.py --check"
         },
         {

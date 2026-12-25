@@ -42,6 +42,8 @@ By default, walkthrough creates a standalone HTML architecture graph. Use Fit to
 
 Walkthrough verifies every execution link against runtime traces by default. It reports missing links when a run is blocked or you request static analysis. Context links are excluded. The [checker](skills/walkthrough/scripts/check_flow.cjs) compares markers within each run and counts shared links once. It returns exit code 1 for incomplete coverage and 2 for invalid evidence. Source matches never count as execution.
 
+From the subject Git repository, check every node and link with `node "<skill-dir>/scripts/check_sources.cjs" tour.html --head FULL_COMMIT_ID`. The [source checker](skills/walkthrough/scripts/check_sources.cjs) reads committed files and checks each `source` locator (`src/app.js · L8–10`) against consecutive whole lines in `code`, ignoring surrounding whitespace per line. For multiple ranges (`L8, L12–14`), separate excerpts with a line containing only `…`. For comparisons pass `--base FULL_BASE_ID` too and prefix each locator with `Base · ` or `Head · `. Invalid or missing references exit with code 2. Review the meaning of each excerpt separately.
+
 Run `node skills/walkthrough/scripts/check_flow.cjs tour.html --traces runs.json` from this checkout with Node.js 22 or later. For an installed skill, run `node "<skill-dir>/scripts/check_flow.cjs" tour.html --traces runs.json` from the project directory. Replace `<skill-dir>` with the absolute directory containing the installed walkthrough SKILL.md. The manifest lists local, redacted logs relative to its directory. For example, two runs could cover a shared entry point and two outcomes.
 
 ```json

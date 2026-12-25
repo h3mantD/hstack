@@ -659,3 +659,115 @@ test("the documented installed checker runs from the subject project", (t) => {
   );
   assert.equal(result.status, 0, result.stderr);
 });
+
+function sourceFixture(t) {
+  const { dir, write } = fixture(t);
+  const git = (...args) =>
+    require("node:child_process")
+      .execFileSync(
+        "git",
+        [
+          "-c",
+          "user.name=Fixture",
+          "-c",
+          "user.email=test@example.invalid",
+          "-c",
+          "commit.gpgsign=false",
+          ...args,
+        ],
+        { cwd: dir, encoding: "utf8" },
+      )
+      .trim();
+  git("init", "-q");
+  const commit = (value) => {
+    write("test file.js", value);
+    git("add", "test file.js");
+    git("commit", "-qm", "fixture");
+    return git("rev-parse", "HEAD");
+  };
+  const base = commit("old\nsecond\nthird\n");
+  const head = commit("new\nsecond\nthird\n");
+  write("test file.js", "uncommitted\n");
+  const data = structuredClone(tour);
+  data.links[1].kind = "context";
+  const items = [...data.layers.flatMap((layer) => layer.nodes), ...data.links];
+  for (const item of items)
+    Object.assign(item, { source: "test file.js · L1–2", code: "new\nsecond" });
+  return { dir, write, head, base, items, data };
+}
+
+test("installed source checker reports all stale nodes and links against committed files", (t) => {
+  const { dir, write, head, items, data } = sourceFixture(t);
+  const skill = join(dir, "installed skill");
+  fs.cpSync(join(__dirname, "../skills/walkthrough"), skill, { recursive: true });
+  const run = (...args) => {
+    const html = write("tour.html", TAG + JSON.stringify(data) + "</script>");
+    return spawnSync(process.execPath, [join(skill, "scripts/check_sources.cjs"), html, ...args], {
+      cwd: dir,
+      encoding: "utf8",
+    });
+  };
+  const valid = run("--head", head);
+  assert.equal(valid.status, 0, valid.stderr);
+  assert.match(valid.stdout, /5\/5/);
+  items[0].source = "test file.js · L1–4";
+  items[1].code = "uncommitted";
+  items[3].source = "test file.js · L2–3";
+  items[4].source = "missing.js · L1";
+  const result = run("--head", head);
+  assert.equal(result.status, 2);
+  for (const label of ["start (", "save (", "start → save (", "save → send ("])
+    assert.ok(result.stderr.includes(label), result.stderr);
+  assert.equal(run("--head", head, "--head", head).status, 2);
+});
+
+test("source ranges require ordered whole lines and one excerpt per range", (t) => {
+  const { checkSources } = require("../skills/walkthrough/scripts/check_sources.cjs");
+  const { dir, head, items, data } = sourceFixture(t);
+  const verify = () => checkSources(data, dir, head);
+  const change = (range, code) =>
+    Object.assign(items[0], { source: head.slice(0, 7) + " · test file.js · " + range, code });
+  change("L3, L1-L2", "third\n…\n  new\r\nsecond");
+  assert.equal(verify(), 5);
+  for (const [range, code] of [
+    ["L0", "new"],
+    ["L3–1", "new"],
+    ["L4", "third"],
+    ["L1-L3", "new\nthird"],
+    ["L1-2", "second\nnew"],
+    ["L1", "ne"],
+    ["L1", "new\nnew"],
+    ["L1", "…"],
+    ["L1", null],
+    ["L1, L3", "new"],
+  ]) {
+    change(range, code);
+    assert.throws(verify);
+  }
+  for (const source of [
+    null,
+    "../test file.js · L1",
+    "/test file.js · L1",
+    "test file.js",
+    "deadbeef · test file.js · L1",
+  ]) {
+    Object.assign(items[0], { source, code: "new" });
+    assert.throws(verify);
+  }
+  assert.throws(() => checkSources(data, dir, "HEAD"), /full Git/);
+});
+
+test("PR locators require explicit sides and match only their pinned revision", (t) => {
+  const { checkSources } = require("../skills/walkthrough/scripts/check_sources.cjs");
+  const { dir, base, head, items, data } = sourceFixture(t);
+  const verify = () => checkSources(data, dir, head, base);
+  assert.throws(verify, /Base or Head/);
+  for (const item of items) item.source = "Head · " + item.source;
+  items[0].source = "BASE " + base.slice(0, 8) + " · test file.js · L1";
+  items[0].code = "old";
+  assert.equal(verify(), 5);
+  items[0].source = "Head · test file.js · L1";
+  assert.throws(verify, /excerpt mismatch/);
+  items[0].source = "Base " + head + " · test file.js · L1";
+  assert.throws(verify, /revision mismatch/);
+});

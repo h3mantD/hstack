@@ -13,6 +13,7 @@ jobs:
         with:
           node-version: '22'
       - run: node --test tests/walkthrough-order.test.cjs
+      - run: node skills/walkthrough/scripts/check_sources.cjs examples/hstack-walkthrough.html --head "$(git rev-parse HEAD)"
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
