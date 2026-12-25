@@ -2,7 +2,7 @@
 name: babysit-pr
 description: Inspect PR checks and reviews once or monitor on request. Report blockers.
 metadata:
-  version: 0.2.1
+  version: 0.3.0
   category: delivery
   tier: advanced
   activation: explicit

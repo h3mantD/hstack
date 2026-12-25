@@ -2,7 +2,7 @@
 name: to-tickets
 description: Split an agreed specification into verifiable tickets with dependencies.
 metadata:
-  version: 0.2.1
+  version: 0.3.0
   category: planning
   tier: specialist
   activation: explicit

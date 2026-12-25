@@ -2,7 +2,7 @@
 name: hstack
 description: On explicit request, select the smallest HStack workflow for a task.
 metadata:
-  version: 0.2.1
+  version: 0.3.0
   category: planning
   tier: specialist
   activation: explicit

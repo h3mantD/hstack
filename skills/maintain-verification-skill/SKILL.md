@@ -2,7 +2,7 @@
 name: maintain-verification-skill
 description: Check a project verification skill for drift, with optional authorized updates.
 metadata:
-  version: 0.2.1
+  version: 0.3.0
   category: context
   tier: specialist
   activation: explicit

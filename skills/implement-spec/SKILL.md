@@ -2,7 +2,7 @@
 name: implement-spec
 description: Coordinate isolated workstreams for a large approved specification.
 metadata:
-  version: 0.2.1
+  version: 0.3.0
   category: development
   tier: advanced
   activation: explicit

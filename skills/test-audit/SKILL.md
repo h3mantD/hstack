@@ -2,7 +2,7 @@
 name: test-audit
 description: Assess test coverage gaps, brittleness and feedback cost.
 metadata:
-  version: 0.2.1
+  version: 0.3.0
   category: quality
   tier: specialist
   activation: task-matched

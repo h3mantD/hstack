@@ -2,7 +2,7 @@
 name: research
 description: Investigate technical questions using primary sources and repository evidence.
 metadata:
-  version: 0.2.1
+  version: 0.3.0
   category: collaboration
   tier: specialist
   activation: task-matched

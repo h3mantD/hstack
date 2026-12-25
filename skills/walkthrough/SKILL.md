@@ -2,7 +2,7 @@
 name: walkthrough
 description: Create a guided tour of a repository, PR, diff or code path with an interactive HTML architecture graph by default.
 metadata:
-  version: 0.2.1
+  version: 0.3.0
   category: collaboration
   tier: specialist
   activation: explicit

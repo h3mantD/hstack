@@ -2,7 +2,7 @@
 name: refine-ticket
 description: Turn a ticket or informal request into testable acceptance criteria and assess readiness.
 metadata:
-  version: 0.2.1
+  version: 0.3.0
   category: planning
   tier: core
   activation: task-matched

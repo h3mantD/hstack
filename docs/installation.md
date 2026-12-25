@@ -76,10 +76,10 @@ Omit `-g` for project-local installation; explicitly choose project scope if the
 Teams can pin a HStack tag or full commit SHA supported by the installer, for example:
 
 ```bash
-npx skills add h3mantD/hstack@v0.2.1 -a codex --skill onboard-repo --skill record-decision
+npx skills add h3mantD/hstack@v0.3.0 -a codex --skill onboard-repo --skill record-decision
 ```
 
-This example pins the v0.2.1 release. Substitute a reviewed tag or full commit SHA as needed. Pin the Skills CLI package version as well if your tooling policy requires it; a pinned HStack source alone does not pin the installer.
+This example pins the v0.3.0 release. Substitute a reviewed tag or full commit SHA as needed. Pin the Skills CLI package version as well if your tooling policy requires it; a pinned HStack source alone does not pin the installer.
 
 ## Private repository access
 

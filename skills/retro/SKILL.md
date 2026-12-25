@@ -2,7 +2,7 @@
 name: retro
 description: Review a completed task or sprint for actionable improvements.
 metadata:
-  version: 0.2.1
+  version: 0.3.0
   category: improvement
   tier: core
   activation: task-matched

@@ -2,7 +2,7 @@
 name: verify-change
 description: Verify acceptance criteria and regressions on the changed artifact.
 metadata:
-  version: 0.2.1
+  version: 0.3.0
   category: quality
   tier: core
   activation: task-matched

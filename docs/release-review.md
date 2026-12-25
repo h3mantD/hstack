@@ -1,4 +1,10 @@
-# Release review — v0.2.1
+# Release review — v0.3.0
+
+This release adds the optional [walkthrough skill](walkthrough.md) and brings HStack to 56 skills across 14 core, 34 specialist and 8 advanced skills. The core selection stays the same. The site now includes a searchable skill explorer, an install command builder, searchable guides and an [interactive example](walkthrough.html).
+
+Walkthrough generates an offline architecture graph for a repository, pull request or code path. Its Node.js checkers compare excerpts with pinned Git revisions and report which execution links have runtime evidence. Missing traces remain visible. The [generation trials](walkthrough.md#what-the-trials-covered) cover three examples. They do not establish accuracy across arbitrary projects or discovery in every client.
+
+## Historical review — v0.2.1
 
 This internal patch groups the Skills CLI picker into Core (14), Specialist (33) and Advanced (8). It documents unattended installs and scoped updates, and moves CI actions to Node.js 24. Skill instructions and tier membership are unchanged.
 

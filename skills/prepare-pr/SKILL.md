@@ -2,7 +2,7 @@
 name: prepare-pr
 description: Prepare a complete pull request (PR) or merge request with scope, risks and verification evidence.
 metadata:
-  version: 0.2.1
+  version: 0.3.0
   category: delivery
   tier: core
   activation: task-matched

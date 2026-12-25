@@ -2,7 +2,7 @@
 name: tdd
 description: Implement test-first using red, green and refactor cycles.
 metadata:
-  version: 0.2.1
+  version: 0.3.0
   category: development
   tier: core
   activation: explicit

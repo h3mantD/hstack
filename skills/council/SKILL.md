@@ -2,7 +2,7 @@
 name: council
 description: Request independent model opinions on high-stakes decisions.
 metadata:
-  version: 0.2.1
+  version: 0.3.0
   category: quality
   tier: advanced
   activation: explicit

@@ -2,7 +2,7 @@
 name: qa
 description: Run QA and repair findings only when both are requested.
 metadata:
-  version: 0.2.1
+  version: 0.3.0
   category: quality
   tier: specialist
   activation: explicit

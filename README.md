@@ -1,6 +1,6 @@
 # HStack — Engineering Skills
 
-> **v0.2.1 · Grouped skill installation** — Standard release for internal use. See the [validation scope](docs/release-review.md).
+> **v0.3.0 · Interactive walkthroughs and skill explorer** — Standard release for internal use. See the [validation scope](docs/release-review.md).
 
 Portable, team-oriented engineering skills for an existing software development lifecycle. Use individual skills or compose them into risk-based workflows. No proprietary coding harness, tracker, model, or technology stack is assumed.
 
