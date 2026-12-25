@@ -261,6 +261,12 @@ const catalog = {
       "description": "Explain current code behavior using source evidence."
     },
     {
+      "name": "walkthrough",
+      "category": "Collaboration",
+      "tier": "specialist",
+      "description": "Create a guided tour of a repository, PR, diff or code path with an interactive HTML architecture graph by default."
+    },
+    {
       "name": "why",
       "category": "Collaboration",
       "tier": "specialist",

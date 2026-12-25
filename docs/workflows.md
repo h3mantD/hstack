@@ -5,6 +5,7 @@ These are compositional recipes, not an executable orchestrator. A human can inv
 | Workflow | Ordered skills / gates | Exit condition |
 |---|---|---|
 | Repository onboarding | `onboard-repo` → optional `domain-modeling` / `create-verification-skill` | Approved context and verification pointers; missing facts recorded |
+| Interactive walkthrough | [`walkthrough`](walkthrough.md) → inspect sources and traces | A guided graph with source references, observed paths and any unverified links identified |
 | Backlog refinement | `triage` → `refine-ticket` → optional `grill-me` or `grill-with-docs` → `to-spec` | Ready requirement or explicitly blocked |
 | Standard feature | `plan-change` → `implement` (use `tdd` if appropriate) → `code-review` → `verify-change` → `prepare-pr` | Scoped diff, evidence, PR draft or explicitly authorized PR |
 | Large feature | `grill-with-docs` → `architect` → `blast-radius` → `to-spec` → `to-tickets` → `implement-spec` → review/verify | Verified dependency graph and integrated behavior |

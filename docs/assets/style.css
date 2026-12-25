@@ -220,6 +220,11 @@ code {
   color: var(--accent);
   font-size: 13px;
 }
+.hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
 .guide:hover {
   text-decoration: underline;
 }

@@ -16,6 +16,8 @@ Example instruction:
 
 Review the findings. Confirm document authority, ADR location and decision owner, issue tracker, testing strategy and verification commands. Reuse existing authoritative documentation rather than duplicating it. Approve only necessary local changes.
 
+To see how a request travels through the codebase, try an [interactive walkthrough](walkthrough.md). You can [explore the HStack example](walkthrough.html) before installing the optional skill.
+
 A possible layout after onboarding:
 
 ```text

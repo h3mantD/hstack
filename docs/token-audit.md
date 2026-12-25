@@ -15,6 +15,8 @@ The original 54 skills fell from 35,845 to 25,858 instruction tokens (27.9%). Th
 | Feature with TDD | 4,685 | 3,526 |
 | Optional Markdown assets | 1,800 | 1,840 |
 
+The current checkout adds the optional `walkthrough` skill to the release figures above. Its 38 listing tokens and 1,514 instruction tokens bring the totals to 1,568 and 27,666. The Markdown asset count excludes the offline HTML template.
+
 ## Reproduce
 
 Install [development dependencies](../requirements-dev.txt) in an isolated Python environment and run from the repository root.
@@ -25,7 +27,7 @@ python -B -m unittest discover -s tests
 python scripts/audit_tokens.py --check --csv docs/tokens-current.csv
 ```
 
-The first audit may need network access to cache the public tokenizer vocabulary. Counting runs locally. CI runs these checks without writing the CSV. Compare the [baseline](../evals/tokens-baseline.csv) and [release snapshot](tokens-current.csv). Regenerate the snapshot when reporting new results.
+The first audit may need network access to cache the public tokenizer vocabulary. Counting runs locally. CI runs these checks without writing the CSV. Compare the [baseline](../evals/tokens-baseline.csv) and [current snapshot](tokens-current.csv). Regenerate the snapshot when reporting new results.
 
 The audit uses tiktoken 0.14.0 with `o200k_base`. Each file is counted separately, including frontmatter. The discovery estimate uses one line per skill in the form `- name: description (file: skills/name/SKILL.md)` plus a newline. Client formatting and truncation vary. Optional assets are counted separately. Execution contracts and repeated introductions are subsets of skill files. Each workflow counts each listed file once, excluding discovery, templates, tool traffic, task content and responses.
 
