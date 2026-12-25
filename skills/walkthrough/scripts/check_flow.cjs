@@ -246,18 +246,15 @@ function* traceRecords(evidence) {
         const field = idField.exec(name);
         if (field) addId(ids, field[1], value);
       }
-      const exact = "event" in record;
-      if (!exact && "message" in record && "msg" in record)
-        throw new Error("expected only one message or msg field");
-      const text = exact
-        ? record.event
-        : "message" in record
-          ? record.message
-          : "msg" in record
-            ? record.msg
-            : "";
-      if (typeof text !== "string") throw new Error("expected a string event or message");
-      parts = [[text, exact, exact && failureEvent.test(text)]];
+      if ("event" in record) {
+        if (typeof record.event !== "string") throw new Error("expected a string event");
+        parts = [[record.event, true, failureEvent.test(record.event)]];
+      } else {
+        const messages = [record.message, record.msg].filter((value) => typeof value === "string");
+        if (messages.length > 1) throw new Error("expected only one string message or msg field");
+        // Keep an empty row for ID checks without searching structured metadata.
+        parts = [[messages[0] ?? "", false]];
+      }
     } else parts = textParts(String(record), ids, outcomes);
     for (const [name, value] of ids) addId(identities, name, value);
     // Keep prose on both sides of metadata available for qualification checks.

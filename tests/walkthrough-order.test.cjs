@@ -587,6 +587,43 @@ test("postfix qualifiers are bounded by their own clause", () => {
   assert.deepEqual(check(tour, prefix + ". cleanup not requested", m), pair);
 });
 
+test("non-string debug messages do not invalidate JSON or JSONL traces", (t) => {
+  const { write, manifest, cli } = fixture(t);
+  const args = events.flatMap((m) => ["--event", m]);
+  const rows = ["enter()", "commit()", "publish()"].map((event) => ({ request_id: "42", event }));
+  for (const field of ["message", "msg"]) {
+    const debug = [{ step: 1, event: "commit()" }, ["publish()"], null, 42, false].map((value) => ({
+      request_id: "42",
+      [field]: value,
+    }));
+    const records = [rows[0], ...debug, ...rows.slice(1)];
+    for (const data of [records, records.map((row) => JSON.stringify(row)).join("\n")]) {
+      const log = write(run.file, data);
+      assert.match(cli(0, "--trace", log, ...args), /2\/2/);
+      assert.deepEqual(manifest([run]), [["start", "save", "send"]]);
+    }
+  }
+});
+
+test("ignored messages cannot supply markers, hide conflicting IDs or override events", () => {
+  const first = { request_id: "x", event: "received" };
+  const last = { request_id: "x", event: "committed" };
+  const verify = (...rows) => check(tour, JSON.stringify([first, ...rows]), markers);
+  for (const message of [{ event: "committed" }, ["committed"], null, 42, false])
+    assert.throws(() => verify({ request_id: "x", message }), /missing or ambiguous/);
+  assert.throws(() => verify({ request_id: "other", msg: {} }, last), /conflicting/);
+  assert.throws(
+    () => verify({ run_id: "different", message: null }, last),
+    /unrelated correlation/,
+  );
+  assert.throws(
+    () => verify({ request_id: "x", event: null, message: "committed" }),
+    /string event/,
+  );
+  assert.deepEqual(verify({ request_id: "x", message: {}, msg: "committed" }), pair);
+  assert.deepEqual(verify({ request_id: "x", message: "committed", msg: null }), pair);
+});
+
 test("debug fields do not become required, but conflicts still invalidate the run", () => {
   const rows = [
     { invocation_id: "x", event: "received" },
