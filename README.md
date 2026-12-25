@@ -32,6 +32,8 @@ The grouped picker was tested with Skills CLI 1.12.2 in a temporary project. Dis
 
 ## Optional walkthroughs
 
+[Walkthrough guide](docs/walkthrough.md) · [Interactive example](docs/walkthrough.html) · [Fresh generation trials](docs/walkthrough.md#what-the-trials-covered)
+
 Install [walkthrough](skills/walkthrough/SKILL.md) from **2 Specialist** or install from a local checkout with `npx skills add /path/to/hstack --skill walkthrough`. Try one of these prompts in a fresh session.
 
 - “Use walkthrough to show a new contributor how this repository handles one request.”
@@ -63,7 +65,7 @@ If the application lacks IDs, generate one at the start of each isolated invocat
 
 The checker rejects conflicting paths for the same invocation, even across different files. It identifies each run by the first available ID in this order — invocation, request, correlation, trace, run. Node IDs must be nonempty strings without `=`. The agent must confirm each log's revision, invocation and instrumentation. Use `--trace run.log --event api=received --event store=committed` for a single path, or omit trace arguments to list all required links.
 
-To maintain the example, edit [its narrative and graph](examples/hstack-walkthrough.json) or the [viewer template](skills/walkthrough/assets/tour.html). Run `python scripts/build_walkthrough.py` to refresh the viewer, catalog choices, source excerpts and line numbers. Use `python scripts/build_walkthrough.py --check` to detect drift. If a cited section moves or changes, review its text and update the source anchors in [the builder](scripts/build_walkthrough.py) when needed.
+To maintain the example, edit [its narrative and graph](examples/hstack-walkthrough.json) or the [viewer template](skills/walkthrough/assets/tour.html). Run `python scripts/build_walkthrough.py` to refresh both the offline and site examples, including catalog choices, source excerpts and line numbers. Use `python scripts/build_walkthrough.py --check` to detect drift. If a cited section moves or changes, review its text and update the source anchors in [the builder](scripts/build_walkthrough.py) when needed.
 
 ## Update installed skills
 

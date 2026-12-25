@@ -102,10 +102,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
-    output = ROOT / OUTPUT
     content = render(ROOT)
-    if args.check:
-        if not output.exists() or output.read_text(encoding="utf-8") != content:
-            raise SystemExit("Refresh the example with python scripts/build_walkthrough.py")
-    else:
-        output.write_text(content, encoding="utf-8")
+    for output in (ROOT / OUTPUT, ROOT / "docs/walkthrough.html"):
+        if args.check:
+            if not output.exists() or output.read_text(encoding="utf-8") != content:
+                raise SystemExit(f"Refresh {output.name} with python scripts/build_walkthrough.py")
+        else:
+            output.write_text(content, encoding="utf-8")

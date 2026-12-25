@@ -254,7 +254,7 @@ footer{justify-content:space-between;padding:15px}
           "icon": "M3 4h18v16H3zM7 9l3 3-3 3M13 15h4",
           "text": "The external installer resolves your selection and places the skill folder in your project.",
           "local": "../README.md",
-          "source": "README.md · L35–35",
+          "source": "README.md · L37–37",
           "code": "Install [walkthrough](skills/walkthrough/SKILL.md) from **2 Specialist** or install from a local checkout with `npx skills add /path/to/hstack --skill walkthrough`. Try one of these prompts in a fresh session."
         },
         {
@@ -292,7 +292,7 @@ footer{justify-content:space-between;padding:15px}
           "icon": "M4 4h16v13H9l-5 4zM8 9h8M8 13h4",
           "text": "A direct request selects the skill. The client and project permissions determine which actions are available.",
           "local": "../README.md",
-          "source": "README.md · L113–115",
+          "source": "README.md · L115–117",
           "code": "The optional specialist `hstack` recommends a short workflow on explicit request. For example, “Use hstack to choose how to investigate this regression without edits.” Direct skill requests skip the router. Related skills are references. Load only the steps and templates needed for the task.\n\nEach `skills/\u003cname>/SKILL.md` is a portable Markdown instruction file. Install the whole skill directory with its supporting assets. A client may expose a slash command, mention or explicit instruction instead. The catalog's tier, activation and mode metadata are advisory; they are not runtime permissions. See [installation](docs/installation.md) for update, lockfile restore, removal and troubleshooting instructions."
         },
         {
@@ -330,7 +330,7 @@ footer{justify-content:space-between;padding:15px}
       "from": "skill",
       "id": "package",
       "local": "../README.md",
-      "source": "README.md · L115–115",
+      "source": "README.md · L117–117",
       "code": "Each `skills/\u003cname>/SKILL.md` is a portable Markdown instruction file. Install the whole skill directory with its supporting assets. A client may expose a slash command, mention or explicit instruction instead. The catalog's tier, activation and mode metadata are advisory; they are not runtime permissions. See [installation](docs/installation.md) for update, lockfile restore, removal and troubleshooting instructions."
     },
     {
@@ -396,7 +396,7 @@ footer{justify-content:space-between;padding:15px}
       "from": "cli",
       "id": "install",
       "local": "../README.md",
-      "source": "README.md · L35–41",
+      "source": "README.md · L37–43",
       "code": "Install [walkthrough](skills/walkthrough/SKILL.md) from **2 Specialist** or install from a local checkout with `npx skills add /path/to/hstack --skill walkthrough`. Try one of these prompts in a fresh session.\n\n- “Use walkthrough to show a new contributor how this repository handles one request.”\n- “Use walkthrough on PR #42. Trace the same input before and after the change.”\n- “Use walkthrough to make an interactive HTML tour of the selected function, including its error path.”\n\nBy default, walkthrough creates a standalone HTML architecture graph. Use Fit to see the whole graph. Select a component or connection to inspect method names and source excerpts, or play the guided tour. Open the [HStack walkthrough](examples/hstack-walkthrough.html) or the [reusable graph template](skills/walkthrough/assets/tour.html) locally. Both work offline without a server or API key. Ask for “chat only” to skip file creation."
     },
     {
@@ -432,13 +432,13 @@ footer{justify-content:space-between;padding:15px}
       "refs": [
         {
           "local": "../README.md",
-          "source": "README.md · L113–115",
+          "source": "README.md · L115–117",
           "code": "The optional specialist `hstack` recommends a short workflow on explicit request. For example, “Use hstack to choose how to investigate this regression without edits.” Direct skill requests skip the router. Related skills are references. Load only the steps and templates needed for the task.\n\nEach `skills/\u003cname>/SKILL.md` is a portable Markdown instruction file. Install the whole skill directory with its supporting assets. A client may expose a slash command, mention or explicit instruction instead. The catalog's tier, activation and mode metadata are advisory; they are not runtime permissions. See [installation](docs/installation.md) for update, lockfile restore, removal and troubleshooting instructions."
         },
         {
           "local": "../docs/workflows.md",
-          "source": "docs/workflows.md · L7–9",
-          "code": "| Repository onboarding | `onboard-repo` → optional `domain-modeling` / `create-verification-skill` | Approved context and verification pointers; missing facts recorded |\n| Backlog refinement | `triage` → `refine-ticket` → optional `grill-me` or `grill-with-docs` → `to-spec` | Ready requirement or explicitly blocked |\n| Standard feature | `plan-change` → `implement` (use `tdd` if appropriate) → `code-review` → `verify-change` → `prepare-pr` | Scoped diff, evidence, PR draft or explicitly authorized PR |"
+          "source": "docs/workflows.md · L7–10",
+          "code": "| Repository onboarding | `onboard-repo` → optional `domain-modeling` / `create-verification-skill` | Approved context and verification pointers; missing facts recorded |\n| Interactive walkthrough | [`walkthrough`](walkthrough.md) → inspect sources and traces | A guided graph with source references, observed paths and any unverified links identified |\n| Backlog refinement | `triage` → `refine-ticket` → optional `grill-me` or `grill-with-docs` → `to-spec` | Ready requirement or explicitly blocked |\n| Standard feature | `plan-change` → `implement` (use `tdd` if appropriate) → `code-review` → `verify-change` → `prepare-pr` | Scoped diff, evidence, PR draft or explicitly authorized PR |"
         }
       ],
       "route": []
@@ -767,7 +767,7 @@ footer{justify-content:space-between;padding:15px}
         },
         {
           "local": "../README.md",
-          "source": "README.md · L35–35",
+          "source": "README.md · L37–37",
           "code": "Install [walkthrough](skills/walkthrough/SKILL.md) from **2 Specialist** or install from a local checkout with `npx skills add /path/to/hstack --skill walkthrough`. Try one of these prompts in a fresh session."
         }
       ],
@@ -800,7 +800,7 @@ footer{justify-content:space-between;padding:15px}
         },
         {
           "local": "../scripts/site_docs.py",
-          "source": "scripts/site_docs.py · L53–59",
+          "source": "scripts/site_docs.py · L54–60",
           "code": "    output = DOCS / \"assets/guides.js\"\n    content = \"// Generated by scripts/site_docs.py\\nconst guides = \" + json.dumps(guides, indent=2) + \";\\n\"\n    if args.check:\n        if not output.exists() or output.read_text(encoding=\"utf-8\") != content:\n            raise SystemExit(\"Refresh the guides with python scripts/site_docs.py\")\n    else:\n        output.write_text(content, encoding=\"utf-8\")"
         }
       ],

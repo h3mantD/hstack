@@ -15,7 +15,7 @@ The original 54 skills fell from 35,845 to 25,858 instruction tokens (27.9%). Th
 | Feature with TDD | 4,685 | 3,526 |
 | Optional Markdown assets | 1,800 | 1,840 |
 
-The current checkout adds the optional `walkthrough` skill to the release figures above. Its 38 listing tokens and 1,345 instruction tokens bring the totals to 1,568 and 27,497. The Markdown asset count excludes the offline HTML template.
+The current checkout adds the optional `walkthrough` skill to the release figures above. Its 38 listing tokens and 1,514 instruction tokens bring the totals to 1,568 and 27,666. The Markdown asset count excludes the offline HTML template.
 
 ## Reproduce
 

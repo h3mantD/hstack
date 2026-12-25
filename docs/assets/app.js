@@ -266,6 +266,7 @@ const resetCommandCopy = bindCopy($('[data-copy="custom"]'));
 
 for (const [title, names] of Object.entries({
   "Repository onboarding": ["onboard-repo", "domain-modeling"],
+  "Interactive walkthrough": ["walkthrough"],
   "Standard feature": [
     "plan-change",
     "implement",

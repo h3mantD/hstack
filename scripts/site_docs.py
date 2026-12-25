@@ -12,6 +12,7 @@ REPO_ONLY = {"release-review", "token-audit"}
 GUIDES = {
     "getting-started": "Getting started",
     "installation": "Installation",
+    "walkthrough": "Interactive walkthroughs",
     "project-context": "Project context",
     "workflows": "Workflows",
     "catalog": "Skill catalog",

@@ -11,7 +11,7 @@ The grouped picker and unattended installation were tested with Skills CLI 1.12.
 - Node.js 22.20 or later, with npm/npx, if using the current Skills CLI. Check `node --version` and `npx --version`.
 - An approved environment for downloading and executing third-party packages. Follow your team's supply-chain and data-handling policies. Review the installer and skill contents first; pin approved versions where required.
 
-The optional walkthrough skill uses Node.js 22 or later to verify traces. It requires no npm packages or Python. HStack’s development tools use Python and PyYAML.
+The optional [walkthrough skill](walkthrough.md) uses Node.js 22 or later for both checkers and Git to read pinned source revisions. Keep the scripts and HTML template together when copying the skill. It requires no npm packages or Python. HStack’s development tools use Python and PyYAML.
 
 ## Quick start
 

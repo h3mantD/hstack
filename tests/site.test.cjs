@@ -729,3 +729,21 @@ test("manual zoom controls pause walkthrough playback and preserve the view", as
     assert.deepEqual(await state(), before);
   }
 });
+
+test("the homepage and walkthrough guide open the same interactive example", async (t) => {
+  const page = await openSite(t);
+  const demo = new URL("walkthrough.html", home).href;
+  for (const width of [360, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto(home);
+    assert.equal(await page.locator(".hero-links a").last().evaluate(a => a.href), demo);
+    assert.ok(await page.evaluate(() => document.body.scrollWidth <= innerWidth));
+    await page.goto(home + "#docs/walkthrough");
+    await page.waitForSelector("#prose a[href='walkthrough.html']");
+    assert.ok(await page.evaluate(() => document.body.scrollWidth <= innerWidth));
+    await page.click("#prose a[href='walkthrough.html']");
+    await page.waitForSelector("#scene button");
+    assert.equal(page.url(), demo);
+    assert.equal(JSON.parse(await page.textContent("#tour")).title, "Inside HStack");
+  }
+});
