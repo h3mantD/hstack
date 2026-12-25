@@ -171,13 +171,14 @@ function textParts(text, ids, outcomes) {
     const outcome = outcomeKey.test(name) ? outcomeValue(value) : undefined;
     if (outcome !== undefined) outcomes.add(outcome);
     if (field) {
-      // Only colon fields consume spaces. Adjacent trailing "=" is ID padding.
+      // Only unquoted tokens can borrow the next field as an ID.
       if (
         !value.trim() ||
-        startsColonField.test(value) ||
-        /^[\p{L}\p{N}_.-]+(?:=[^=]|:$)/u.test(value) ||
-        (!isQuoted && key.endsWith(":") && /^[\p{L}\p{N}_.-]+=$/u.test(value)) ||
-        /^[ \t]+[:=]/.test(text.slice(offset))
+        (!isQuoted &&
+          (startsColonField.test(value) ||
+            /^[\p{L}\p{N}_.-]+(?:=[^=]|:$)/u.test(value) ||
+            (key.endsWith(":") && /^[\p{L}\p{N}_.-]+=$/u.test(value)) ||
+            /^[ \t]+[:=]/.test(text.slice(offset))))
       )
         throw new Error("missing correlation ID before next field");
       addId(ids, field[1], value);
@@ -285,9 +286,10 @@ function ambiguousMatch(text, start, end) {
     .slice(0, start)
     .split(/[.!?;,\n|]/)
     .at(-1);
-  const suffix = text.slice(end);
+  // A quoted marker has the same surrounding qualifiers as a bare marker.
+  const suffix = text.slice(end).replace(/^\\?["']/, "");
   return (
-    /^(?:\\?["'])?\s*[:=]/.test(suffix) ||
+    /^\s*[:=]/.test(suffix) ||
     /^\s*(?:(?:is|was|has|had|did)\s+)?(?:not|never|false|failed|denied|rejected|(?:is|was|has|had|did)n['’]t)\b/i.test(
       suffix,
     ) ||
@@ -352,10 +354,18 @@ function checkPath(tour, evidence, markers, runtime) {
   for (const node of patterns.keys()) {
     if (!events.has(node))
       throw new Error(node + ": marker missing or ambiguous; narrow the input");
-    if (runtime && (!fields.size || events.get(node).ids.size !== fields.size))
+    if (!runtime) continue;
+    const ids = events.get(node).ids;
+    if (!fields.size)
       throw new Error(
         node + ": missing correlation ID; recapture with a unique invocation_id on every event",
       );
+    const missing = [...fields]
+      .filter((field) => !ids.has(field))
+      .sort()
+      .map((field) => field + "_id");
+    if (missing.length)
+      throw new Error(node + ": missing correlation ID fields: " + missing.join(", "));
   }
   // Extra debug fields are optional, but a tagged row must share an ID with
   // the probes. traceRecords already checked values for every shared field.

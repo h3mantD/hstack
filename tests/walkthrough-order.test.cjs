@@ -524,6 +524,57 @@ test("explicit failure events agree with false flags in both record formats", ()
     );
 });
 
+test("closing quotes cannot hide negative outcomes in messages", (t) => {
+  const { write, manifest, cli } = fixture(t);
+  const args = markers.flatMap((m) => ["--event", m]);
+  for (const suffix of ["false", "denied", "rejected", "was false"]) {
+    const message = '"committed" ' + suffix;
+    const log = write(
+      run.file,
+      '{"request_id":"x","event":"received"}\n' + JSON.stringify({ request_id: "x", message }),
+    );
+    assert.match(cli(2, "--trace", log, ...args), /ambiguous outcome/);
+    assert.throws(() => manifest([{ file: run.file, events: markers }]), /ambiguous outcome/);
+    for (const line of ["'committed' " + suffix, "msg=" + JSON.stringify(message)])
+      assert.throws(
+        () => check(tour, "request_id=x received\nrequest_id=x " + line, markers),
+        /ambiguous outcome/,
+      );
+  }
+  assert.deepEqual(
+    check(tour, 'request_id=x received\nrequest_id=x "committed". cleanup failed', markers),
+    pair,
+  );
+});
+
+test("quoted correlation IDs are opaque even when they resemble fields", () => {
+  for (const id of ["event:42", "user=foo", "ok:42", "team:"]) {
+    const first = 'request_id="' + id + '" event=received\n';
+    assert.deepEqual(
+      check(tour, first + "request_id: '" + id + "' event=committed", markers),
+      pair,
+    );
+    assert.throws(
+      () => check(tour, first + "request_id=other event=committed", markers),
+      /conflicting/,
+    );
+  }
+  for (const id of ["", " ", "unknown", "null"])
+    assert.throws(
+      () => check(tour, 'request_id="' + id + '" received committed', markers),
+      /correlation ID/,
+    );
+});
+
+test("missing correlation diagnostics name the probe and all absent fields", () => {
+  const evidence = "request_id=x received\nrequestId=x trace-id=t runId=r committed";
+  assert.throws(
+    () => check(tour, evidence, markers),
+    /start: missing correlation ID fields: run_id, trace_id/,
+  );
+  assert.deepEqual(check(tour, "run_id=r traceId=t " + evidence, markers), pair);
+});
+
 test("postfix qualifiers are bounded by their own clause", () => {
   const prefix = "invocation_id=r1 received\ninvocation_id=r1 order committed";
   const m = ["start=received", "save=order committed"];
@@ -548,7 +599,7 @@ test("debug fields do not become required, but conflicts still invalidate the ru
   assert.throws(verify, /unrelated correlation/);
   rows[1].invocation_id = "x";
   rows[2].trace_id = "t";
-  assert.throws(verify, /missing correlation/);
+  assert.throws(verify, /start: missing correlation ID fields: trace_id/);
   rows[0].trace_id = "t";
   rows[1].invocation_id = "other";
   assert.throws(verify, /conflicting/);
