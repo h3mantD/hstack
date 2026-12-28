@@ -3,10 +3,8 @@ const skills = catalog.skills;
 const selected = new Set();
 const paths = {
   workflow: "M3 3h6v6H3z M15 15h6v6h-6z M6 9v6a3 3 0 0 0 3 3h6",
-  sun: "M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2",
   check: "M4 12l5 5L20 6",
   copy: "M9 9h12v12H9z M15 6V3H3v12h3",
-  moon: "M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z",
   search: "M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15l6 6",
   Context: "M3 5h7l2 3h9v12H3z",
   Planning: "M4 5h16v15H4zM8 3v4m8-4v4M4 10h16",
@@ -20,21 +18,6 @@ const icon = (name) =>
   '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="' +
   paths[name] +
   '"/></svg>';
-function setTheme(dark) {
-  document.body.classList.toggle("dark", dark);
-  $("#theme").setAttribute("aria-pressed", dark);
-  $("#theme").innerHTML = icon(dark ? "sun" : "moon");
-}
-setTheme(document.body.classList.contains("dark"));
-$("#theme").onclick = () => {
-  const dark = !document.body.classList.contains("dark");
-  setTheme(dark);
-  try {
-    localStorage.setItem(themeKey, dark ? "dark" : "light");
-  } catch {
-    // The toggle still works for this session.
-  }
-};
 $(".search").insertAdjacentHTML("afterbegin", icon("search"));
 $('[data-copy="quick"]').innerHTML = icon("copy");
 $("#release").textContent = "v" + catalog.release;
@@ -264,30 +247,4 @@ function bindCopy(button, code = $("#" + button.dataset.copy)) {
 bindCopy($('[data-copy="quick"]'));
 const resetCommandCopy = bindCopy($('[data-copy="custom"]'));
 
-for (const [title, names] of Object.entries({
-  "Repository onboarding": ["onboard-repo", "domain-modeling"],
-  "Interactive walkthrough": ["walkthrough"],
-  "Standard feature": [
-    "plan-change",
-    "implement",
-    "code-review",
-    "verify-change",
-    "prepare-pr",
-  ],
-  "Bug fix": ["fix-bug", "code-review", "verify-change", "prepare-pr"],
-})) {
-  const row = document.createElement("div");
-  row.innerHTML =
-    "<strong>" +
-    title +
-    "</strong><code>" +
-    names.join(" → ") +
-    "</code><button>Add skills</button>";
-  row.querySelector("button").onclick = () => {
-    names.forEach((name) => selected.add(name));
-    sync();
-    openBuilder();
-  };
-  $("#recipes").append(row);
-}
 render();

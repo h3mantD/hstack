@@ -106,15 +106,11 @@ test("skill search navigates directly to the card, including after reload", asyn
   }
 });
 
-test("theme survives reload, landmarks are named and samples accept keyboard focus", async (t) => {
+test("black background survives reload, landmarks are named and samples accept keyboard focus", async (t) => {
   const page = await openSite(t, "#docs/installation");
-  assert.equal(await page.getAttribute("#theme", "aria-pressed"), "true");
-  await page.click("#theme");
+  await page.evaluate(() => localStorage.setItem("hstack:theme", "light"));
   await page.reload();
-  assert.equal(await page.getAttribute("#theme", "aria-pressed"), "false");
-  await page.click("#theme");
-  await page.reload();
-  assert.equal(await page.getAttribute("#theme", "aria-pressed"), "true");
+  assert.equal(await page.evaluate(() => getComputedStyle(document.body).backgroundColor), "rgb(0, 0, 0)");
   const labels = await page
     .locator("#docs aside")
     .evaluateAll((els) => els.map((el) => el.getAttribute("aria-label")));
@@ -303,7 +299,7 @@ test("Back returns to the link that opened another guide", async (t) => {
   assert(y >= 0 && y < 720);
 });
 
-test("search hints use the theme's muted color and tier badges adapt to it", async (t) => {
+test("search hints use the theme's muted color and tier badges are distinct", async (t) => {
   const page = await openSite(t);
   const colors = () =>
     page.evaluate(() => {
@@ -321,11 +317,36 @@ test("search hints use the theme's muted color and tier badges adapt to it", asy
       };
     });
   const dark = await colors();
-  await page.click("#theme");
-  const light = await colors();
-  for (const theme of [dark, light])
-    assert.deepEqual(theme.hints, [theme.muted, theme.muted]);
-  dark.badges.forEach((color, i) => assert.notEqual(color, light.badges[i]));
+  assert.deepEqual(dark.hints, [dark.muted, dark.muted]);
+  assert.notEqual(dark.badges[0], dark.badges[1]);
+});
+
+test("factory repair loop and workflow installation", async (t) => {
+  const page = await openSite(t);
+  await page.check("#failure");
+  await page.click("#stations button:nth-child(4)");
+  assert.match(await page.innerText("#phase"), /FAILED/);
+  await page.locator("#seek").fill("525");
+  assert.equal(await page.innerText("#operation"), "fix-bug");
+  await page.click("#add");
+  assert.equal(await page.locator("#picked button").count(), 6);
+  await page.click("#close");
+  await page.selectOption("#recipe", "Bug fix");
+  assert.equal(await page.locator("#stations button").count(), 4);
+  assert.equal(await page.isVisible("#failure"), false);
+});
+
+test("guide icons and skill pagination survive search", async (t) => {
+  const page = await openSite(t, "#docs/getting-started");
+  assert.equal(await page.locator("#pages canvas").count(), 8);
+  await page.selectOption("#section-jump", "2-onboard-your-repository");
+  await page.waitForURL(home + "#docs/getting-started/2-onboard-your-repository");
+  await page.click('nav a[href="#skills"]');
+  await page.click("#next");
+  assert.match(await page.innerText("#pages-count"), /^2 /);
+  await page.fill("#query", "onboard repo");
+  await page.waitForSelector('[data-skill="onboard-repo"]');
+  assert.equal(await page.isVisible("#next"), false);
 });
 
 test("Back closes the command builder without losing the selection", async (t) => {

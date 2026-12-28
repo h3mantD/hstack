@@ -315,7 +315,7 @@ footer{justify-content:space-between;padding:15px}
           "text": "The browser reads catalog.js, filters the records and turns each matching skill into a card.",
           "symbol": "render()",
           "local": "../docs/assets/app.js",
-          "source": "docs/assets/app.js · L81–103",
+          "source": "docs/assets/app.js · L64–86",
           "code": "function render() {\n  for (const button of $(\"#tiers\").children)\n    button.setAttribute(\"aria-pressed\", button.textContent === tier);\n  const term = searchText(query.value);\n  const matches = skills.filter(\n    (s) =>\n      (!category.value || category.value === s.category) &&\n      (tier === \"all\" || tier === s.tier) &&\n      [s.name, s.description, s.category].some((field) =>\n        searchText(field).includes(term),\n      ),\n  );\n  $(\"#count\").textContent = matches.length;\n  $(\"#empty\").hidden = !!matches.length;\n  $(\"#cards\").replaceChildren();\n  for (const skill of matches) {\n    const card = document.createElement(\"article\");\n    card.innerHTML =\n      '\u003cdiv class=\"top\">' +\n      icon(skill.category) +\n      \"\u003ca>\u003c/a>\u003cbutton>\u003c/button>\u003c/div>\u003cp>\u003c/p>\u003csmall>\u003c/small>\";\n    const link = card.querySelector(\"a\");\n    appendMatch(link, skill.name, term);"
         }
       ]
@@ -795,7 +795,7 @@ footer{justify-content:space-between;padding:15px}
         },
         {
           "local": "../docs/assets/app.js",
-          "source": "docs/assets/app.js · L81–97",
+          "source": "docs/assets/app.js · L64–80",
           "code": "function render() {\n  for (const button of $(\"#tiers\").children)\n    button.setAttribute(\"aria-pressed\", button.textContent === tier);\n  const term = searchText(query.value);\n  const matches = skills.filter(\n    (s) =>\n      (!category.value || category.value === s.category) &&\n      (tier === \"all\" || tier === s.tier) &&\n      [s.name, s.description, s.category].some((field) =>\n        searchText(field).includes(term),\n      ),\n  );\n  $(\"#count\").textContent = matches.length;\n  $(\"#empty\").hidden = !!matches.length;\n  $(\"#cards\").replaceChildren();\n  for (const skill of matches) {\n    const card = document.createElement(\"article\");"
         },
         {
