@@ -349,6 +349,10 @@ test("pagination moves keyboard focus to the first visible skill", async (t) => 
   }
 });
 
+async function chooseWorkflow(page, name) {
+  await page.locator("#filmstrip").getByRole("button", { name, exact: true }).click();
+}
+
 test("factory repair loop and workflow installation", async (t) => {
   const page = await openSite(t);
   await page.check("#failure");
@@ -359,7 +363,7 @@ test("factory repair loop and workflow installation", async (t) => {
   await page.click("#add");
   assert.equal(await page.locator("#picked button").count(), 6);
   await page.click("#close");
-  await page.selectOption("#recipe", "Bug fix");
+  await chooseWorkflow(page, "Bug fix");
   assert.equal(await page.locator("#stations button").count(), 4);
   assert.equal(await page.isVisible("#failure"), false);
 });
@@ -840,7 +844,7 @@ test("failed verification sends Build to repair, including via the canvas", asyn
     await page.click("#stations button:nth-child(4)");
     assert.match(await page.innerText("#phase"), /FAILED/);
     if (useCanvas) {
-      const canvas = page.locator("#workflows canvas");
+      const canvas = page.locator(".scene canvas");
       const { width, height } = await canvas.boundingBox();
       await canvas.click({ position: { x: width * 0.3, y: height / 2 } });
     } else {
@@ -872,21 +876,21 @@ test("workflow links preserve recipes across tabs, reload and history", async (t
     link.click({ modifiers: ["ControlOrMeta"] }),
   ]);
   await other.waitForLoadState();
-  assert.equal(await page.inputValue("#recipe"), "Standard feature");
-  assert.equal(await other.inputValue("#recipe"), "Bug fix");
+  assert.equal(await page.textContent("#workflow-title"), "Standard feature");
+  assert.equal(await other.textContent("#workflow-title"), "Bug fix");
   await other.close();
   await link.click();
   await page.waitForURL(home + "#workflows/bug-fix");
   await page.reload();
-  assert.equal(await page.inputValue("#recipe"), "Bug fix");
-  await page.selectOption("#recipe", "Independent QA");
+  assert.equal(await page.textContent("#workflow-title"), "Bug fix");
+  await chooseWorkflow(page, "Independent QA");
   await page.reload();
-  assert.equal(await page.inputValue("#recipe"), "Independent QA");
+  assert.equal(await page.textContent("#workflow-title"), "Independent QA");
   await page.goBack();
   await page.waitForSelector("#docs");
   await page.goForward();
   await page.waitForSelector("#workflows");
-  assert.equal(await page.inputValue("#recipe"), "Independent QA");
+  assert.equal(await page.textContent("#workflow-title"), "Independent QA");
 });
 
 test("palette and guide search prefer the exact skill over a workflow", async (t) => {
@@ -908,8 +912,8 @@ test("workflow navigation retains the active recipe and scrolls on a repeated li
   assert.equal(page.url(), home + "#workflows/bug-fix");
   await page.waitForFunction(() => document.querySelector("#workflows").getBoundingClientRect().top < 40);
   await page.reload();
-  assert.equal(await page.inputValue("#recipe"), "Bug fix");
-  await page.selectOption("#recipe", "Independent QA");
+  assert.equal(await page.textContent("#workflow-title"), "Bug fix");
+  await chooseWorkflow(page, "Independent QA");
   await page.click('nav a[href^="#docs"]');
   assert.equal(await link.getAttribute("href"), "#workflows/independent-qa");
   await page.keyboard.press("Control+k");
@@ -917,15 +921,15 @@ test("workflow navigation retains the active recipe and scrolls on a repeated li
   await page.keyboard.press("Enter");
   await page.waitForURL(home + "#workflows/independent-qa");
   await page.reload();
-  assert.equal(await page.inputValue("#recipe"), "Independent QA");
+  assert.equal(await page.textContent("#workflow-title"), "Independent QA");
 });
 
 test("same-hash Back and Forward dismiss the palette without restarting playback", async (t) => {
   const page = await openSite(t, "#workflows/bug-fix");
   // Create two history entries with the same URL through the recipe picker.
   await page.click('nav a[href="#skills"]');
-  await page.selectOption("#recipe", "Refactor");
-  await page.selectOption("#recipe", "Bug fix");
+  await chooseWorkflow(page, "Refactor");
+  await chooseWorkflow(page, "Bug fix");
   await page.locator("#seek").fill("650");
   for (const direction of ["goBack", "goForward"]) {
     await page.keyboard.press("Control+k");
@@ -957,7 +961,7 @@ for (const width of [375, 1280]) {
     assert.equal(await page.inputValue("#seek"), "0");
     await page.locator("#seek").fill("525");
     await page.goto(home + "#workflows/bug-fix");
-    await page.waitForFunction(() => document.querySelector("#recipe").value === "Bug fix");
+    await page.waitForFunction(() => document.querySelector("#workflow-title").textContent === "Bug fix");
     assert.equal(await page.isChecked("#failure"), false);
     assert.match(await page.innerText("#phase"), /1 \/ 4/);
   });
@@ -969,10 +973,10 @@ test("scrubbing every workflow renders intermediate frames and completion withou
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto(home + "#workflows");
-  const recipes = await page.locator("#recipe option").allTextContents();
-  assert.ok(recipes.length);
+  const recipes = await page.locator("#filmstrip button").evaluateAll(buttons => buttons.map(b => b.title));
+  assert.equal(recipes.length, 7);
   for (const recipe of recipes) {
-    await page.selectOption("#recipe", recipe);
+    await chooseWorkflow(page, recipe);
     await page.locator("#seek").evaluate((seek) => {
       for (let value = 0; value <= 1000; value += 20) {
         seek.value = value;
@@ -991,10 +995,111 @@ test("keyboard workflow links put the first station next in the tab order", asyn
   for (const selector of [recipeLink, repeatLink]) {
     await page.locator(selector).press("Enter");
     await page.waitForSelector("#workflows");
-    assert.equal(await page.evaluate(() => document.activeElement.id), "workflows");
+    assert.equal(await page.evaluate(() => document.activeElement.id), "workflow-title");
     await page.keyboard.press("Tab");
     assert(await page.locator("#stations button").first().evaluate(
       (button) => button === document.activeElement,
     ));
+  }
+});
+
+test("filmstrip wraps, supports arrow keys and preserves paused progress on reselection", async (t) => {
+  const page = await browser.newPage({ reducedMotion: "reduce", viewport: { width: 375, height: 760 } });
+  t.after(() => page.close());
+  await page.goto(home + "#workflows");
+  await page.click("#flow-prev");
+  assert.equal(await page.textContent("#workflow-title"), "Independent QA");
+  assert.equal(page.url(), home + "#workflows/independent-qa");
+  await page.click("#flow-next");
+  assert.equal(await page.textContent("#workflow-title"), "Standard feature");
+  await chooseWorkflow(page, "Bug fix");
+  await page.keyboard.press("ArrowRight");
+  const active = page.locator('#filmstrip button[aria-pressed="true"]');
+  assert.equal(await active.getAttribute("aria-label"), "Refactor");
+  assert(await active.evaluate(button => button.matches(":focus")));
+  assert.equal(await page.textContent("#play"), "Play");
+  assert.equal(await page.locator(".scene").evaluate(el => el.getAnimations().length), 0);
+  await page.locator("#seek").fill("635");
+  await active.click();
+  assert.equal(await page.inputValue("#seek"), "635");
+  await page.locator("#seek").press("ArrowRight");
+  assert.equal(await page.inputValue("#seek"), "636");
+  assert.equal(await page.textContent("#workflow-title"), "Refactor");
+});
+
+test("filmstrip arrow wrap reveals the already selected thumbnail on mobile", async (t) => {
+  const page = await openSite(t, "#workflows/independent-qa");
+  const buttons = page.locator("#filmstrip button");
+  for (const [start, key, target] of [
+    [buttons.first(), "ArrowLeft", buttons.last()],
+    [buttons.last(), "ArrowRight", buttons.first()],
+  ]) {
+    await target.click();
+    await page.locator("#seek").fill("635");
+    await start.press(key);
+    assert(
+      await target.evaluate((button) => {
+        const strip = button.parentElement.getBoundingClientRect();
+        const rect = button.getBoundingClientRect();
+        return (
+          button.matches(":focus") &&
+          rect.left >= strip.left &&
+          rect.right <= strip.right
+        );
+      }),
+    );
+    assert.equal(await page.inputValue("#seek"), "635");
+  }
+});
+
+test("workflow changes respect manual pause and active playback", async (t) => {
+  const page = await openSite(t, "#workflows/standard-feature");
+  await page.click("#play");
+  assert.equal(await page.textContent("#play"), "Play");
+  await page.click("#flow-next");
+  assert.equal(await page.textContent("#workflow-title"), "Bug fix");
+  assert.equal(await page.textContent("#play"), "Play");
+  assert.equal(await page.inputValue("#seek"), "0");
+  await chooseWorkflow(page, "Refactor");
+  assert.equal(await page.textContent("#play"), "Play");
+  await page.click('.hero-links a[href="#docs/workflows"]');
+  await page.click('.guide-path a[href="#workflows/independent-qa"]');
+  await page.waitForSelector("#workflow-title:focus");
+  assert.equal(await page.textContent("#play"), "Play");
+  await page.click("#play");
+  await page.click("#flow-next");
+  assert.equal(await page.textContent("#play"), "Pause");
+  await page.waitForFunction(
+    () => Number(document.querySelector("#seek").value) > 0,
+  );
+});
+
+test("filmstrip resize keeps focus visible without changing the selected workflow", async (t) => {
+  const page = await openSite(t, "#workflows/independent-qa");
+  await page.locator("#seek").fill("635");
+  for (const inside of [true, false]) {
+    await page.setViewportSize({ width: 812, height: 375 });
+    const focus = inside ? "#filmstrip button:first-child" : "#add";
+    await page.focus(focus);
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.evaluate(
+      () =>
+        new Promise((resolve) =>
+          requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+        ),
+    );
+    assert(
+      await page.locator(focus).evaluate((el) => el === document.activeElement),
+    );
+    const visible = inside ? ":focus" : '[aria-pressed="true"]';
+    assert(
+      await page.locator("#filmstrip button" + visible).evaluate((button) => {
+        const strip = button.parentElement.getBoundingClientRect();
+        const rect = button.getBoundingClientRect();
+        return rect.left >= strip.left && rect.right <= strip.right;
+      }),
+    );
+    assert.equal(await page.textContent("#workflow-title"), "Independent QA");
+    assert.equal(await page.inputValue("#seek"), "635");
   }
 });

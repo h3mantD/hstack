@@ -94,7 +94,7 @@ function createFactoryRenderer(canvas, resultAt) {
   skyline();
   function train(t) {
     for (let j = 0; j < 4; j++) {
-      const x = (Math.floor(t * 34) % 1020) - 215 + j * 52;
+      const x = (Math.floor(t * 34 + 154) % 1020) - 215 + j * 52;
       R(x, 112, 50, 12, "#444473");
       R(x + 2, 111, 46, 1, metal);
       R(x, 121, 50, 2, plum);
@@ -203,7 +203,12 @@ function createFactoryRenderer(canvas, resultAt) {
     // Approach, lift and return the package before the belt moves.
     const reach = Math.min(1, p / 0.14, Math.max(0, (0.65 - p) / 0.11));
     const lift = Math.sin(Math.PI * Math.min(1, Math.max(0, (p - 0.14) / 0.4)));
-    return { reach, lift, x: Math.round(15 * lift), y: Math.round(22 * lift) };
+    return {
+      reach,
+      lift,
+      x: Math.round(15 * lift),
+      y: Math.round(22 * lift),
+    };
   }
   function arm(t, on, p) {
     const { reach, lift: f, x, y } = grip(on ? p : 0);
@@ -296,9 +301,12 @@ function createFactoryRenderer(canvas, resultAt) {
   }
   function scanner(t, on, p, status) {
     const scanning = status === "working";
-    const c = { waiting: metal, working: purple, failed: pink, passed: aqua }[
-      status
-    ];
+    const c = {
+      waiting: metal,
+      working: purple,
+      failed: pink,
+      passed: aqua,
+    }[status];
     R(-31, 75, 62, 71, deep);
     for (let j = 0; j < 8; j++) R(-31, 80 + j * 8, 62, 1, edge);
     for (const x of [-48, 30]) {
@@ -418,8 +426,249 @@ function createFactoryRenderer(canvas, resultAt) {
       L(-4, 86, 12, 67, aqua, 4);
     }
   }
+  // A far layer in negative Y leaves the production floor at its native coordinates.
+  function annex(x, t, a, sign) {
+    ctx.save();
+    ctx.translate(x, 0);
+    ctx.scale(sign, 1);
+    R(-44, 64, 7, 76, shade);
+    R(-42, 28, 2, 43, metal);
+    light(-41, 28, a);
+    wire(-40, 38, 28, 64, 15, shade);
+    casing(-57, 60, 119, 85, shade, metal, edge);
+    casing(-52, 65, 108, 73, deep, edge, metal);
+    for (let j = 0; j < 3; j++) {
+      const u = -48 + 34 * j;
+      for (let k = 0; k < 6; k++) {
+        const y = 68 + 11 * k;
+        casing(u, y, 30, 10, edge, shade, deep);
+        R(u + 4, y + 3, 2, 3, Math.sin(t * 3 + k + j) > 0 ? a : plum);
+        R(u + 8, y + 3, 2, 3, metal);
+        vents(u + 13, y + 2, 4);
+      }
+    }
+    for (let j = 0; j < 2; j++) {
+      const u = -18 + j * 44;
+      casing(u - 19, 42, 38, 18, edge, shade, deep);
+      for (let k = 0; k < 6; k++) {
+        const h = 6 + Math.sin(t * 4 + k + j) * 4;
+        R(u - 14 + k * 5, 56 - h, 3, h, k % 2 ? a : plum);
+      }
+    }
+    for (let j = 0; j < 3; j++) {
+      const u = 61 + j * 12;
+      R(u, 83 + j * 14, 52, 4, shade);
+      R(u, 83 + j * 14, 52, 1, metal);
+      R(u + 49, 83 + j * 14, 4, 63 - j * 14, shade);
+      R(u + 49, 83 + j * 14, 1, 63 - j * 14, metal);
+      R(u + ((t * 24 + 18 * j) % 43), 84 + j * 14, 6, 1, a);
+    }
+    for (let j = 0; j < 2; j++) {
+      const u = 67 + j * 19;
+      casing(u, 126, 18, 19, plum, purple, edge);
+      L(u + 2, 128, u + 15, 142, shade, 2);
+      L(u + 2, 142, u + 15, 128, shade, 2);
+      R(u + 5, 128, 7, 2, ice);
+    }
+    ctx.restore();
+  }
+  function night(t, id, a) {
+    for (let k = 0; k < 114; k++) {
+      const x = (k * 163 + id * 23) % 800,
+        y = ((k * k * 13 + 31 * k) % 86) - 51;
+      R(x, y, 1, 1, Math.sin(k + t * 1.6) > 0.72 ? ice : shade);
+    }
+    const mx = 598 - id * 59,
+      my = -18;
+    for (let y = -24; y <= 24; y++) {
+      const w = Math.floor(Math.sqrt(576 - y * y));
+      R(
+        mx - w,
+        my + y,
+        w * 2 + 1,
+        1,
+        y < -13 ? pale : y < -4 ? ice : y < 7 ? a : plum,
+      );
+    }
+    for (let k = 0; k < 6; k++)
+      R(mx - 26, my + 3 + k * 4, 53, 1 + (k % 2), "black");
+    for (let k = 0; k < 3; k++) {
+      const x = ((t * (3 + k) + k * 267 + 440) % 930) - 84,
+        y = -17 + k * 7;
+      R(x, y, 76, 2, edge);
+      R(x + 13, y - 2, 29, 2, shade);
+      R(x + 21, y - 5, 15, 3, edge);
+    }
+    const meteor = (t + id + 1) % 7;
+    if (meteor < 1.3) {
+      const x = 85 + meteor * 140,
+        y = -52 + meteor * 35;
+      for (let k = 0; k < 7; k++)
+        R(
+          x - 6 * k,
+          y - 1.5 * k,
+          5,
+          1,
+          [pale, a, a, teal, shade, edge, deep][k],
+        );
+      star(x, y, a);
+    }
+    // Suspended power lines and a motorized cargo trolley.
+    for (const m of [0, 800]) {
+      const s = m ? -1 : 1;
+      ctx.save();
+      ctx.translate(m, 0);
+      ctx.scale(s, 1);
+      for (let k = 0; k < 8; k++) {
+        L(0, -46 + k * 12, 14, -34 + k * 12, shade);
+        L(14, -46 + k * 12, 0, -34 + k * 12, edge);
+      }
+      R(14, -48, 3, 109, shade);
+      R(0, -48, 2, 106, metal);
+      for (let k = 0; k < 3; k++) {
+        const y = -42 + k * 14;
+        R(0, y, 36, 3, shade);
+        R(30, y - 3, 3, 4, metal);
+        wire(31, y - 3, 248, y + 54, 18 + k * 4, "#393957");
+        L(13, y + 10, 30, y + 2, shade);
+      }
+      light(15, -49, Math.sin(t * 3) > 0 ? pink : plum);
+      ctx.restore();
+    }
+    const u = 0.48 + 0.44 * Math.sin(t * 0.38),
+      gx = 31 + 217 * u,
+      gy = -17 + 54 * u + 26 * 4 * u * (1 - u);
+    R(gx - 1, gy, 2, 11, metal);
+    disc(gx, gy, 3, shade);
+    disc(gx, gy, 1, ice);
+    casing(gx - 10, gy + 9, 21, 13, shade, metal, edge);
+    R(gx - 8, gy + 12, 17, 4, deep);
+    for (let k = 0; k < 4; k++) R(gx - 7 + k * 4, gy + 13, 3, 2, sun);
+    R(gx - 8, gy + 18, 17, 1, a);
+    // Courier drone with independent thrust and swaying payload.
+    const dx = -32 + ((t * 21 + 316 + id * 83) % 864),
+      dy = -31 + Math.sin(t * 1.8) * 4;
+    ctx.save();
+    ctx.translate(Math.round(dx), Math.round(dy));
+    for (const s of [-1, 1]) {
+      R(s * 12 - 1, -6, 3, 7, metal);
+      R(s * 12 - 6, -7, 12, 1, shade);
+      const r = 2 + Math.abs(Math.sin(t * 29)) * 5;
+      R(s * 12 - r, -8, r * 2, 1, ice);
+      R(s * 12 - 2, 1, 4, 2, a);
+      for (let k = 0; k < 3; k++)
+        R(s * 12 - 1, 4 + ((k * 3 + Math.floor(t * 11)) % 10), 1, 2, teal);
+    }
+    R(-13, -2, 27, 2, ice);
+    casing(-8, -5, 17, 9, metal);
+    R(-5, -3, 11, 4, deep);
+    R(1, -2, 4, 2, a);
+    const drift = Math.round(Math.sin(t * 2) * 2);
+    for (let s of [-1, 1]) L(s * 6, 4, s * 4 + drift, 10, metal);
+    casing(drift - 5, 10, 11, 8, sun, pale, plum);
+    R(drift, 10, 2, 6, shade);
+    ctx.restore();
+  }
+  function floorDetail(t, a) {
+    for (let k = 0; k < 10; k++) {
+      const x = k * 80;
+      R(x, 181, 80, 9, deep);
+      R(x, 182, 76, 2, shade);
+      R(x + 8, 186, 61, 2, plum);
+      for (const j of [5, 65]) {
+        R(x + j, 181, 5, 9, metal);
+        R(x + j + 1, 182, 2, 7, shade);
+      }
+      R(x + 12 + ((t * 29 + k * 16) % 46), 186, 6, 1, a);
+      for (let j = 0; j < 4; j++) R(x + 22 + j * 9, 192, 6, 2, edge);
+    }
+  }
+  function effects(machine, p, t, a, active, status) {
+    for (const s of [-1, 1]) {
+      const x = s * 56;
+      R(x - 3, 139, 7, 7, edge);
+      R(x - 2, 137, 5, 3, metal);
+      light(x, 137, active ? a : status === "passed" ? teal : shade);
+    }
+    if (!active) return;
+    if (machine === "arm" && p > 0.17 && p < 0.54) {
+      const g = grip(p),
+        y = 127 - g.y;
+      for (let k = 0; k < 19; k++) {
+        const f = (p * 10 + k * 0.347) % 1,
+          x = g.x + (k % 2 ? 1 : -1) * (14 + (16 + (k % 7) * 3) * f);
+        R(
+          x,
+          y - 22 * f + 34 * f * f - ((k * 3) % 8),
+          (k % 3) + 1,
+          2,
+          f < 0.24 ? pale : f < 0.65 ? sun : pink,
+        );
+      }
+      light(g.x + 14, y, pale);
+    }
+    if (machine === "bot") {
+      for (let k = 0; k < 3; k++) {
+        const f = (t * 0.65 + k / 3) % 1,
+          x = 43 + f * 12,
+          y = 108 - 58 * f;
+        ctx.globalAlpha = Math.sin(f * Math.PI);
+        R(x, y, 13, 16, plum);
+        R(x + 1, y + 1, 11, 14, deep);
+        for (let j = 0; j < 4; j++)
+          R(x + 3, y + 4 + j * 2, 7 - j, 1, j === 0 ? a : ice);
+        ctx.globalAlpha = 1;
+      }
+    }
+    if (machine === "screen") {
+      const y = 67 + Math.floor((t * 25) % 35);
+      R(-38, y, 40, 1, teal);
+      for (let k = 0; k < 8; k++)
+        R(-36 + k * 8, 43, 5, 2, p * 15 > k ? a : shade);
+    }
+    if (machine === "scan" && p < 0.54) {
+      for (let k = 0; k < 25; k++) {
+        const f = (t * 0.7 + k * 0.41) % 1;
+        R(-25 + k * 2, 127 - f * 44, 1, 2, k % 3 ? teal : a);
+      }
+    }
+    if (machine === "rocket" && p > 0.22) {
+      for (let k = 0; k < 33; k++) {
+        const f = (k * 0.381 + t * 1.6) % 1;
+        ctx.globalAlpha = (1 - f) * 0.7;
+        disc(
+          (k % 2 ? -1 : 1) * (8 + f * 48),
+          139 - f * 12 - (k % 6),
+          Math.floor(2 + f * 5),
+          k % 3 ? metal : ice,
+        );
+      }
+      ctx.globalAlpha = 1;
+    }
+    if (status === "passed" && machine !== "rocket") {
+      const y = 21 - Math.round(3 * Math.sin(p * 14));
+      disc(0, y, 9, deep);
+      disc(0, y, 8, a);
+      disc(0, y, 6, edge);
+      L(-4, y, -1, y + 3, a, 2);
+      L(-1, y + 3, 4, y - 3, a, 2);
+      for (let j = 0; j < 8; j++) {
+        const f = (p - 0.54) * 2.2;
+        if (f < 0.86)
+          R(
+            Math.cos(j * 0.785) * (10 + 18 * f),
+            y + Math.sin(j * 0.785) * (10 + 14 * f),
+            2,
+            2,
+            j % 2 ? sun : a,
+          );
+      }
+    }
+  }
   const machines = { bot: robot, arm, screen, scan: scanner, rocket };
   return function renderFrame({
+    id,
+    tone,
     stations,
     active: i,
     target,
@@ -431,8 +680,10 @@ function createFactoryRenderer(canvas, resultAt) {
   }) {
     const rejected = stations[i].status === "failed";
     const position = (j) => ((j + 0.5) * canvas.width) / stations.length;
-    ctx.clearRect(0, 0, 800, 186);
+    ctx.setTransform(1, 0, 0, 1, 0, 56);
+    ctx.clearRect(0, -56, 800, 254);
     ctx.drawImage(sky, 0, 0);
+    night(t, id, tone);
     for (let j = 0; j < 12; j++)
       star(
         21 + ((j * 227) % 750),
@@ -440,6 +691,11 @@ function createFactoryRenderer(canvas, resultAt) {
         Math.sin(t * 2 + j) > 0 ? purple : shade,
       );
     train(t);
+    if (stations.length <= 2) {
+      const offset = stations.length === 1 ? 155 : 64;
+      annex(offset, t, tone, 1);
+      annex(800 - offset, t, tone, -1);
+    }
     for (const x of [124, 598]) {
       light(x + 7, x === 124 ? 36 : 50, Math.sin(3 * t) > 0 ? pink : shade);
       for (let j = 0; j < 5; j++) {
@@ -454,10 +710,10 @@ function createFactoryRenderer(canvas, resultAt) {
       ctx.save();
       ctx.translate(Math.round(x), 0);
       machines[stations[j].machine](t, i === j, p, stations[j].status);
-      if (j === i && !finished) {
+      effects(stations[j].machine, p, t, tone, j === i, stations[j].status);
+      if (j === i && !finished && stations[j].status === "working") {
         const y = 13 + Math.round(Math.sin(t * 4) * 2);
-        for (let a = 0; a < 5; a++)
-          R(a - 5, y + a, 11 - a * 2, 1, rejected ? pink : aqua);
+        for (let a = 0; a < 5; a++) R(a - 5, y + a, 11 - a * 2, 1, tone);
       }
       ctx.restore();
     }
@@ -503,6 +759,7 @@ function createFactoryRenderer(canvas, resultAt) {
         for (let k = 0; k < 3; k++)
           R(x - 8, y + 5 + 4 * k, 16 - 3 * k, 2, shade);
     }
+    floorDetail(t, tone);
     return x;
   };
 }

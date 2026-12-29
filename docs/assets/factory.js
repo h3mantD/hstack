@@ -116,9 +116,9 @@
     "Interactive walkthrough": ["tour"],
     "Independent QA": ["qa", "verify"],
   };
-  const canvas = $("#workflows canvas");
-  const recipe = $("#recipe"),
-    fail = $("#failure"),
+  const canvas = $(".scene canvas");
+  let recipe = "Standard feature";
+  const fail = $("#failure"),
     play = $("#play");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   let line, routeSteps, cursor, elapsed, running, finished, last, time;
@@ -137,12 +137,24 @@
   const station = () => line.indexOf(machineKey(current()));
   const failed = () => fail.checked && cursor === 3 && current() === "verify";
   const renderFrame = createFactoryRenderer(canvas, resultAt);
-  for (const name of Object.keys(recipes)) recipe.add(new Option(name, name));
+  const filmstrip = createFilmstrip(
+    recipes,
+    steps,
+    resultAt,
+    reduce,
+    (title) => {
+      history.replaceState(history.state, "", workflowHash(title));
+      recipe = title;
+      loadFlow();
+    },
+  );
 
   const workflowLink = $('nav a[href="#workflows"]');
-  function loadFlow(autoplay) {
-    workflowLink.href = workflowHash(recipe.value);
-    line = recipes[recipe.value];
+  // Only the first load defaults to playing. Keep the current state on changes.
+  function loadFlow(autoplay = !reduce.matches && (running ?? true)) {
+    workflowLink.href = workflowHash(recipe);
+    line = recipes[recipe];
+    filmstrip.show(recipe);
     fail.parentElement.hidden = line !== recipes["Standard feature"];
     if (fail.parentElement.hidden) fail.checked = false;
     routeSteps = fail.checked
@@ -199,6 +211,10 @@
       button.setAttribute("aria-current", i === station());
       const status = stateAt(i);
       button.dataset.state = status;
+      button.style.setProperty(
+        "--stage-progress",
+        status === "passed" ? "100%" : "0%",
+      );
       button.setAttribute("aria-label", button.textContent + ", " + status);
       button.classList.toggle("done", status === "passed");
     });
@@ -208,7 +224,7 @@
     "#workflows/" + title.toLowerCase().replaceAll(" ", "-");
   function focusWorkflow() {
     const section = $("#workflows");
-    section.focus({ preventScroll: true });
+    $("#workflow-title").focus({ preventScroll: true });
     section.scrollIntoView();
   }
   function restoreWorkflow() {
@@ -216,12 +232,13 @@
     const title = Object.keys(recipes).find(
       (name) => workflowHash(name) === location.hash,
     );
-    recipe.value = title ?? "Standard feature";
+    recipe = title ?? "Standard feature";
     // A new URL can still point to the simulation already on screen.
-    if (line !== recipes[recipe.value]) {
+    if (line !== recipes[recipe]) {
       fail.checked = false;
-      loadFlow(!reduce.matches);
+      loadFlow();
     } else {
+      filmstrip.center();
       draw();
     }
     focusWorkflow();
@@ -243,12 +260,13 @@
     event.preventDefault();
     focusWorkflow();
   });
-  recipe.onchange = () => {
-    // Changing the picker updates the share URL without adding history entries.
-    history.replaceState(history.state, "", workflowHash(recipe.value));
-    loadFlow(!reduce.matches);
+  reduce.onchange = () => {
+    if (reduce.matches && running) {
+      running = false;
+      update();
+    }
   };
-  fail.onchange = () => loadFlow(!reduce.matches);
+  fail.onchange = () => loadFlow();
   $("#restart").onclick = () => loadFlow(false);
   play.onclick = () => {
     if (finished) return loadFlow(true);
@@ -272,6 +290,7 @@
       t = time / 1000,
       i = station();
     const x = renderFrame({
+      ...filmstrip.theme,
       stations: line.map((key, index) => ({
         machine: steps[key][4],
         status: stateAt(index),
@@ -284,6 +303,10 @@
       seconds: t,
       finished,
     });
+    $("#stations").children[i].style.setProperty(
+      "--stage-progress",
+      p * 100 + "%",
+    );
     const overflow = canvas.clientWidth - scene.clientWidth;
     scene.scrollLeft = Math.max(
       0,
@@ -344,6 +367,6 @@
   setupJumpMenu(workflowLink);
   setupLibrary(Object.keys(recipes), workflowHash, reduce);
   if (location.hash.startsWith("#workflows/")) restoreWorkflow();
-  else loadFlow(!reduce.matches);
+  else loadFlow();
   requestAnimationFrame(frame);
 })();
