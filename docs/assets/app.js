@@ -164,7 +164,7 @@ $("#reset").onclick = () => {
   render();
   query.focus();
 };
-const dialog = $("dialog");
+const dialog = $("dialog[aria-labelledby=title]");
 let optionsScroll = 0;
 function showPreview(expanded) {
   const content = $(".builder-content");

@@ -83,6 +83,15 @@ for (const name of guideNames) {
   }
 }
 
+// Both search surfaces resolve exact skill names before same-named workflows.
+function byTitleMatch(term) {
+  function rank(item) {
+    if (searchText(item.title) !== term) return 0;
+    return item.name === "catalog" && item.anchor.startsWith("skill-") ? 2 : 1;
+  }
+  return (a, b) => rank(b) - rank(a);
+}
+
 function filterGuides() {
   const term = searchText(guideSearch.value);
   const pages = $("#pages");
@@ -90,12 +99,7 @@ function filterGuides() {
   if (term) {
     guideList.open = true;
     const matches = sections.filter((s) => searchText(s.text).includes(term));
-    // A skill and a workflow may share a name (e.g. refactor).
-    function rank(section) {
-      if (searchText(section.title) !== term) return 0;
-      return section.anchor.startsWith("skill-") ? 2 : 1;
-    }
-    matches.sort((a, b) => rank(b) - rank(a));
+    matches.sort(byTitleMatch(term));
     for (const section of matches) {
       const label = section.anchor
         ? guides[section.name].title + " · " + section.title
@@ -267,6 +271,7 @@ function renderGuide(name) {
 
 function route(event) {
   if (dialog.open) dialog.close();
+  $("#jump-menu")?.close();
   resetActiveCopy?.();
   outlineJump = undefined;
   const [prefix, name, anchor] = location.hash.split("/");
@@ -339,3 +344,77 @@ document.addEventListener("click", (event) => {
   }
 });
 route();
+
+function setupJumpMenu(workflowLink) {
+  // Use the same anchors as documentation search and the skill explorer.
+  if (/Mac|iPhone|iPad/.test(navigator.platform))
+    $("#jump-open kbd").textContent = "⌘ K";
+  const menu = $("#jump-menu"),
+    queryBox = $("#jump-query"),
+    results = $("#jump-results");
+  const destinations = [
+    { title: "Skill explorer", hash: "#skills" },
+    {
+      title: "Workflow factory",
+      get hash() {
+        return workflowLink.hash;
+      },
+    },
+    ...sections.map(({ title, name, anchor }) => ({
+      title,
+      name,
+      anchor,
+      group: anchor ? guides[name].title : "Guide",
+      hash: "#docs/" + name + (anchor ? "/" + anchor : ""),
+    })),
+  ];
+  function listDestinations() {
+    const term = searchText(queryBox.value);
+    const ranked = destinations
+      .filter((item) => searchText(item.title).includes(term))
+      .sort(byTitleMatch(term));
+    results.replaceChildren();
+    for (const item of ranked.slice(0, 12)) {
+      const entry = document.createElement("a");
+      entry.href = item.hash;
+      const label = document.createElement("small");
+      label.textContent = item.group || "Home";
+      entry.append(item.title, label);
+      entry.onclick = () => menu.close();
+      results.append(entry);
+    }
+    if (!results.children.length)
+      results.textContent = "No matches. Try a skill or guide title.";
+  }
+  function openMenu() {
+    if (dialog.open || menu.open) return;
+    queryBox.value = "";
+    listDestinations();
+    menu.showModal();
+    queryBox.focus();
+  }
+  // Same-URL history traversal emits popstate without hashchange.
+  window.addEventListener("popstate", () => menu.close());
+  $("#jump-open").onclick = openMenu;
+  $("#jump-close").onclick = () => menu.close();
+  queryBox.oninput = listDestinations;
+  menu.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" && event.target === queryBox) {
+      results.firstElementChild?.click();
+    } else if (["ArrowDown", "ArrowUp"].includes(event.key)) {
+      event.preventDefault();
+      const options = [queryBox, ...results.children];
+      const i = options.indexOf(event.target);
+      options[
+        (i + (event.key === "ArrowDown" ? 1 : -1) + options.length) %
+          options.length
+      ].focus();
+    }
+  });
+  document.addEventListener("keydown", (event) => {
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+      event.preventDefault();
+      openMenu();
+    }
+  });
+}

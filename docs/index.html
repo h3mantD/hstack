@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>HStack — Engineering skills for coding agents</title>
+    <link rel="icon" href="assets/mark.svg" />
     <meta
       name="description"
       content="Explore HStack engineering skills, build a custom install command and follow workflows for coding agents."
@@ -15,6 +16,9 @@
     <script defer src="assets/guides.js"></script>
     <script defer src="assets/docs.js"></script>
     <link rel="stylesheet" href="assets/factory.css" />
+    <script defer src="assets/pixels.js"></script>
+    <script defer src="assets/factory-art.js"></script>
+    <script defer src="assets/library.js"></script>
     <script defer src="assets/factory.js"></script>
   </head>
   <body class="dark">
@@ -33,6 +37,21 @@
           <a href="#skills">Skills</a><a href="#workflows">Workflows</a
           ><a href="#docs/getting-started">Docs</a>
         </nav>
+        <button
+          id="jump-open"
+          aria-label="Search guides and skills"
+          title="Search (Ctrl or Command + K)"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+            fill="none"
+          >
+            <circle cx="10" cy="10" r="7" />
+            <path d="M15 15l6 6" /></svg
+          ><kbd>Ctrl K</kbd>
+        </button>
         <a
           class="github"
           href="https://github.com/h3mantD/hstack"
@@ -68,8 +87,13 @@
           </div>
         </div>
       </section>
-      <section id="workflows" class="wrap">
-        <h2 class="sr-only">Workflow factory</h2>
+      <section
+        id="workflows"
+        class="wrap"
+        tabindex="-1"
+        aria-labelledby="workflow-title"
+      >
+        <h2 class="sr-only" id="workflow-title">Workflow factory</h2>
         <div class="scene">
           <canvas
             width="800"
@@ -203,12 +227,15 @@
       </div>
       <aside id="outline" aria-label="On this page">
         <strong>On this page</strong
-        ><progress
-          id="reading"
-          max="100"
-          value="0"
-          aria-label="Reading progress"
-        ></progress>
+        ><span class="reading-track"
+          ><span id="walker" aria-hidden="true"></span
+          ><progress
+            id="reading"
+            max="100"
+            value="0"
+            aria-label="Reading progress"
+          ></progress
+        ></span>
         <div></div>
       </aside>
     </main>
@@ -267,6 +294,17 @@
           Copy command
         </button>
       </div>
+    </dialog>
+    <dialog id="jump-menu" aria-label="Quick navigation">
+      <div class="row">
+        <input
+          id="jump-query"
+          type="search"
+          aria-label="Search by title"
+          placeholder="Find a skill, guide or section…"
+        /><button id="jump-close">Close</button>
+      </div>
+      <div id="jump-results"></div>
     </dialog>
     <div class="sr-only" id="copy-status" role="status"></div>
   </body>

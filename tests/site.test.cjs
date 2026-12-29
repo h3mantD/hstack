@@ -132,7 +132,7 @@ test("a long mobile command uses one scroll area with actions in reach", async (
   await page.click("#core");
   const body = page.locator(".builder-content");
   assert(await body.evaluate((el) => el.scrollHeight > el.clientHeight));
-  for (const selector of ["#picked", "#custom", "dialog"]) {
+  for (const selector of ["#picked", "#custom", "dialog[aria-labelledby=title]"]) {
     assert(
       await page
         .locator(selector)
@@ -317,8 +317,36 @@ test("search hints use the theme's muted color and tier badges are distinct", as
       };
     });
   const dark = await colors();
-  assert.deepEqual(dark.hints, [dark.muted, dark.muted]);
+  assert.deepEqual(dark.hints, [dark.muted, dark.muted, dark.muted]);
   assert.notEqual(dark.badges[0], dark.badges[1]);
+});
+
+test("Build keeps the repair step active on the second pass", async (t) => {
+  const page = await openSite(t);
+  await page.check("#failure");
+  for (const position of ["525", "650", "800"]) {
+    await page.locator("#seek").fill(position);
+    await page.click("#stations button:nth-child(2)");
+    assert.equal(await page.innerText("#operation"), "fix-bug");
+    assert.match(await page.innerText("#phase"), /5 \/ 8/);
+  }
+  await page.click("#restart");
+  await page.click("#stations button:nth-child(2)");
+  assert.equal(await page.innerText("#operation"), "implement");
+});
+
+test("pagination moves keyboard focus to the first visible skill", async (t) => {
+  const page = await openSite(t, "#skills");
+  for (const width of [375, 1440]) {
+    await page.setViewportSize({ width, height: 750 });
+    for (const id of ["#next", "#previous"]) {
+      await page.locator(id).press("Enter");
+      const first = page.locator("#cards article:visible").first();
+      assert(await first.locator("a").evaluate((a) => a.matches(":focus")));
+      await page.keyboard.press("Tab");
+      assert(await first.locator("button").evaluate((b) => b.matches(":focus")));
+    }
+  }
 });
 
 test("factory repair loop and workflow installation", async (t) => {
@@ -766,5 +794,207 @@ test("the homepage and walkthrough guide open the same interactive example", asy
     await page.waitForSelector("#scene button");
     assert.equal(page.url(), demo);
     assert.equal(JSON.parse(await page.textContent("#tour")).title, "Inside HStack");
+  }
+});
+
+test("factory only reports results after inspection and keeps mobile controls reachable", async (t) => {
+  const page = await openSite(t);
+  for (const control of ["#seek", "#play", "#restart", "#speed"]) {
+    assert((await page.locator(control).boundingBox()).height >= 44, control);
+  }
+  const verify = page.locator("#stations button").nth(3);
+  await page.locator("#seek").fill("200");
+  assert.equal(await verify.getAttribute("data-state"), "waiting");
+  await page.locator("#seek").fill("630");
+  assert.equal(await verify.getAttribute("data-state"), "working");
+  await page.locator("#seek").fill("750");
+  assert.equal(await verify.getAttribute("data-state"), "passed");
+  await page.check("#failure");
+  await page.locator("#seek").fill("460");
+  assert.equal(await verify.getAttribute("data-state"), "failed");
+  await page.locator("#seek").fill("550");
+  assert.equal(await verify.getAttribute("data-state"), "waiting");
+});
+
+test("keyboard palette navigates to a skill and docs examples preserve copy text", async (t) => {
+  const page = await openSite(t);
+  await page.keyboard.press("Control+k");
+  await page.fill("#jump-query", "verify change");
+  await page.keyboard.press("Enter");
+  await page.waitForURL(home + "#docs/catalog/skill-verify-change");
+  await page.goto(home + "#docs/installation");
+  const sample = page.locator(".sample pre").first();
+  assert(await sample.locator("span").count());
+  assert.equal((await sample.textContent()).trim(), "npx skills add h3mantD/hstack --list");
+  await page.keyboard.press("Control+k");
+  await page.keyboard.press("Escape");
+  assert.equal(await page.isVisible("#jump-menu"), false);
+});
+
+test("failed verification sends Build to repair, including via the canvas", async (t) => {
+  const page = await openSite(t, "#workflows");
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.check("#failure");
+  for (const useCanvas of [false, true]) {
+    await page.click("#restart");
+    await page.click("#stations button:nth-child(4)");
+    assert.match(await page.innerText("#phase"), /FAILED/);
+    if (useCanvas) {
+      const canvas = page.locator("#workflows canvas");
+      const { width, height } = await canvas.boundingBox();
+      await canvas.click({ position: { x: width * 0.3, y: height / 2 } });
+    } else {
+      await page.click("#stations button:nth-child(2)");
+    }
+    assert.equal(await page.innerText("#operation"), "fix-bug");
+    assert.match(await page.innerText("#phase"), /5 \/ 8/);
+  }
+});
+
+test("browser history dismisses the command palette", async (t) => {
+  const page = await openSite(t, "#skills");
+  await page.click('nav a[href^="#docs"]');
+  await page.click("#jump-open");
+  await page.goBack();
+  await page.waitForSelector("#jump-menu", { state: "hidden" });
+  await page.click("#query");
+  await page.keyboard.press("Control+k");
+  await page.goForward();
+  await page.waitForSelector("#jump-menu", { state: "hidden" });
+  await page.click("#find-guide");
+});
+
+test("workflow links preserve recipes across tabs, reload and history", async (t) => {
+  const page = await openSite(t, "#docs/workflows");
+  const link = page.locator(".guide-path a", { hasText: "Bug fix" });
+  const [other] = await Promise.all([
+    page.context().waitForEvent("page"),
+    link.click({ modifiers: ["ControlOrMeta"] }),
+  ]);
+  await other.waitForLoadState();
+  assert.equal(await page.inputValue("#recipe"), "Standard feature");
+  assert.equal(await other.inputValue("#recipe"), "Bug fix");
+  await other.close();
+  await link.click();
+  await page.waitForURL(home + "#workflows/bug-fix");
+  await page.reload();
+  assert.equal(await page.inputValue("#recipe"), "Bug fix");
+  await page.selectOption("#recipe", "Independent QA");
+  await page.reload();
+  assert.equal(await page.inputValue("#recipe"), "Independent QA");
+  await page.goBack();
+  await page.waitForSelector("#docs");
+  await page.goForward();
+  await page.waitForSelector("#workflows");
+  assert.equal(await page.inputValue("#recipe"), "Independent QA");
+});
+
+test("palette and guide search prefer the exact skill over a workflow", async (t) => {
+  const page = await openSite(t, "#docs/getting-started");
+  const skill = "#docs/catalog/skill-refactor";
+  await page.fill("#find-guide", "Refactor");
+  assert.equal(await page.getAttribute("#pages a", "href"), skill);
+  await page.keyboard.press("Control+k");
+  await page.fill("#jump-query", "refactor");
+  assert.equal(await page.getAttribute("#jump-results a", "href"), skill);
+  await page.keyboard.press("Enter");
+  await page.waitForURL(home + skill);
+});
+
+test("workflow navigation retains the active recipe and scrolls on a repeated link", async (t) => {
+  const page = await openSite(t, "#workflows/bug-fix");
+  const link = page.getByRole("navigation").getByText("Workflows");
+  await link.click();
+  assert.equal(page.url(), home + "#workflows/bug-fix");
+  await page.waitForFunction(() => document.querySelector("#workflows").getBoundingClientRect().top < 40);
+  await page.reload();
+  assert.equal(await page.inputValue("#recipe"), "Bug fix");
+  await page.selectOption("#recipe", "Independent QA");
+  await page.click('nav a[href^="#docs"]');
+  assert.equal(await link.getAttribute("href"), "#workflows/independent-qa");
+  await page.keyboard.press("Control+k");
+  await page.fill("#jump-query", "Workflow factory");
+  await page.keyboard.press("Enter");
+  await page.waitForURL(home + "#workflows/independent-qa");
+  await page.reload();
+  assert.equal(await page.inputValue("#recipe"), "Independent QA");
+});
+
+test("same-hash Back and Forward dismiss the palette without restarting playback", async (t) => {
+  const page = await openSite(t, "#workflows/bug-fix");
+  // Create two history entries with the same URL through the recipe picker.
+  await page.click('nav a[href="#skills"]');
+  await page.selectOption("#recipe", "Refactor");
+  await page.selectOption("#recipe", "Bug fix");
+  await page.locator("#seek").fill("650");
+  for (const direction of ["goBack", "goForward"]) {
+    await page.keyboard.press("Control+k");
+    await page.waitForSelector("#jump-menu");
+    await page[direction]();
+    await page.waitForSelector("#jump-menu", { state: "hidden" });
+    assert.equal(page.url(), home + "#workflows/bug-fix");
+    assert.equal(await page.inputValue("#seek"), "650");
+  }
+});
+
+for (const width of [375, 1280]) {
+  test(`homepage workflow link preserves the paused repair at ${width}px`, async (t) => {
+    const page = await openSite(t);
+    await page.setViewportSize({ width, height: 740 });
+    await page.check("#failure");
+    await page.locator("#seek").fill("525");
+    await page.getByRole("navigation").getByText("Workflows").click();
+    await page.waitForURL(home + "#workflows/standard-feature");
+    await page.waitForFunction(
+      () => document.querySelector("#workflows").getBoundingClientRect().top < 40,
+    );
+    assert.equal(await page.inputValue("#seek"), "525");
+    assert.equal(await page.isChecked("#failure"), true);
+    assert.equal(await page.innerText("#operation"), "fix-bug");
+    assert.equal(await page.innerText("#phase"), "PAUSED · 5 / 8");
+
+    await page.click("#restart");
+    assert.equal(await page.inputValue("#seek"), "0");
+    await page.locator("#seek").fill("525");
+    await page.goto(home + "#workflows/bug-fix");
+    await page.waitForFunction(() => document.querySelector("#recipe").value === "Bug fix");
+    assert.equal(await page.isChecked("#failure"), false);
+    assert.match(await page.innerText("#phase"), /1 \/ 4/);
+  });
+}
+
+test("scrubbing every workflow renders intermediate frames and completion without errors", async (t) => {
+  const page = await browser.newPage({ reducedMotion: "reduce" });
+  t.after(() => page.close());
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.goto(home + "#workflows");
+  const recipes = await page.locator("#recipe option").allTextContents();
+  assert.ok(recipes.length);
+  for (const recipe of recipes) {
+    await page.selectOption("#recipe", recipe);
+    await page.locator("#seek").evaluate((seek) => {
+      for (let value = 0; value <= 1000; value += 20) {
+        seek.value = value;
+        seek.dispatchEvent(new Event("input"));
+      }
+    });
+    assert.match(await page.innerText("#phase"), /COMPLETE/, recipe);
+    assert.deepEqual(errors, [], recipe);
+  }
+});
+
+test("keyboard workflow links put the first station next in the tab order", async (t) => {
+  const page = await openSite(t, "#docs/workflows");
+  const recipeLink = '.guide-path a[href="#workflows/bug-fix"]';
+  const repeatLink = 'nav a[href="#workflows/bug-fix"]';
+  for (const selector of [recipeLink, repeatLink]) {
+    await page.locator(selector).press("Enter");
+    await page.waitForSelector("#workflows");
+    assert.equal(await page.evaluate(() => document.activeElement.id), "workflows");
+    await page.keyboard.press("Tab");
+    assert(await page.locator("#stations button").first().evaluate(
+      (button) => button === document.activeElement,
+    ));
   }
 });
