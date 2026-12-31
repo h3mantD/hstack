@@ -1,6 +1,8 @@
 # Adaptive orchestration review
 
-[Evidence verification rerun](orchestration-evidence.md) covers the current candidate.
+[Review follow-up](orchestration-review.md) covers the proposed skill at SHA-256 `044851ab8eaae6995dd7fd2bf0dddf9df087acb763ed68c6a026c544d0bcd314`. Its targeted results are separate from the historical comparisons below.
+
+The [first live replacement trials](live/verifier/fresh/README.md) used `ce284735`. The [evidence verification rerun](orchestration-evidence.md) and its 195-session comparison used `1d7052e0`. Neither measured the current stop conditions.
 
 [Coordinated false evidence](live/trust/README.md) compares writable, protected, optional and initially false records.
 

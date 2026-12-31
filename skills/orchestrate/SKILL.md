@@ -38,7 +38,7 @@ Report evidence, unresolved items and blocked, skipped or inapplicable steps. Ne
 
 ## Stop conditions
 
-Immediately inspect partial bytes and evidence yourself on failure, before retry, recovery or handoff. On interruption or budget exhaustion stop and hand off. Preserve successes. Diagnose defects, isolate conflicts under one owner, distinguish outages. Retry only affected work after justified change, once per task including review corrections, within permission and budget. Report capability/permission gaps. Mandatory gaps block dependents.
+Inspect partial bytes and failure evidence yourself immediately, even after retry exhaustion. Only interruption, exhausted execution budget or missing authority overrides inspection: stop and hand off pending checks. Preserve successes. Diagnose defects, isolate conflicts under one owner, distinguish outages. Retry affected work only after justified change, once per task including review corrections. Report capability/permission gaps. Mandatory gaps block dependents.
 
 ## Related skills (reference only)
 
