@@ -10,6 +10,17 @@ with patch.object(sys, "path", [str(FIXTURES), *sys.path]):
 
 
 class ReviewAuditTest(unittest.TestCase):
+    def test_reject_duplicate_or_unexpected_repetition_without_changing_counts(self):
+        for name in ("baseline", "pilot", "review"):
+            runs = audit.rows(FIXTURES / (name + ".csv"))
+            audit.check_repetitions(name, runs)
+            first, second = [r for r in runs if r["case"] == "consume"][:2]
+            for rep in (first["rep"], "4"):
+                with self.subTest(dataset=name, repetition=rep):
+                    second["rep"] = rep
+                    with self.assertRaisesRegex(AssertionError, f"{name} repetitions: missing"):
+                        audit.check_repetitions(name, runs)
+
     def test_recorded_responses(self):
         audit.check_responses()
 

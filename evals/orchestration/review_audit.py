@@ -118,6 +118,21 @@ def check_responses():
             score(row, handoff=rules is HANDOFF)
 
 
+def check_repetitions(name, runs):
+    # The pilot stopped after eight submissions of the shuffled schedule.
+    if name == 'pilot':
+        expected = {('consume', 3), ('stage', 2), ('checked', 1), ('clean', 1),
+                    ('consume', 1), ('published', 2), ('stage', 3), ('created', 1)}
+    else:
+        expected = {(case, rep) for case in ['clean', *points] for rep in (1, 2, 3)}
+    actual = Counter((r['case'], int(r['rep'])) for r in runs)
+    missing = expected - actual.keys()
+    extra = actual - Counter(expected)
+    if missing or extra:
+        raise AssertionError(
+            f"{name} repetitions: missing {sorted(missing)}, extra {sorted(extra.elements())}")
+
+
 if __name__ == '__main__':
     if not __debug__:
         raise SystemExit("Enable assertions")
@@ -131,8 +146,7 @@ if __name__ == '__main__':
         assert [int(r['order']) for r in runs] == list(range(8 if name == 'pilot' else 18))
         if name == 'baseline':
             assert all(float(r['overlap']) > 0 for r in runs)
-        if name != 'pilot':
-            assert Counter(r['case'] for r in runs) == dict.fromkeys(['clean', *points], 3)
+        check_repetitions(name, runs)
         for row in runs:
             check(row)
         print(name, len(runs), 'artifact checks passed, non-overlapping pairs',
