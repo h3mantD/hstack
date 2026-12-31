@@ -34,6 +34,12 @@ The hardened [observer](live/verifier/fresh/observe.py) pins the two fixture dir
 
 Use the [replacement protocol](live/verifier/fresh/README.md#design-and-reproduction) with the review snapshot. The client retried HTTP 429 and 403 connection failures. These retries and simultaneous study arms affect timings. No relative performance claims are made. The command transcripts normalize trailing whitespace and redact temporary roots. The observer controls swap timing and supplies the expected digest. The coordinator also performs consumption. This leaves independent downstream enforcement untested.
 
+## Automated scoring
+
+The [offline audit](live/verifier/fresh/review_audit.py) checks three distinct repetitions per case. For each of the 48 decisions and 12 handoffs it requires scenario-specific evidence in the answer and checks the tool trace. For example, retry exhaustion still requires inspecting the patch, while withdrawn access requires a blocked gate and deferred inspection. The read-only control accepts the two recorded successful read command forms. The audit never executes recorded commands.
+
+All 60 current responses matched the rubric. The [regression tests](../tests/test_review_audit.py) reject both observed pilot failures, unrelated answers, contradictory decisions with unchanged tool counts and a command that merely prints file names. These deterministic English patterns screen the recorded fixtures. New phrasing may require manual review, and an unrecognized contradiction can escape detection. The checks cannot establish that a reported action actually occurred without corroborating evidence.
+
 ## Local checks
 
 ```sh

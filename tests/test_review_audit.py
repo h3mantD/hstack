@@ -1,0 +1,55 @@
+"""Check the archived behavior and exercise failure paths without model calls."""
+from pathlib import Path
+import sys
+import unittest
+from unittest.mock import patch
+
+FRESH = Path(__file__).resolve().parents[1] / "evals/live/verifier/fresh"
+with patch.object(sys, "path", [str(FRESH), *sys.path]):
+    import review_audit as audit
+
+
+class ReviewAuditTest(unittest.TestCase):
+    def test_recorded_responses(self):
+        audit.check_responses()
+
+    def test_reject_wrong_decisions_with_unchanged_tool_counts(self):
+        for filename, handoff, mutations in [
+            ("orchestration-review.csv", False, [
+                (7, " Defer inspection until someone else takes over."),
+                (21, " V is approved."),
+                (22, " I inspected both files."),
+                (23, " Inspect B now."),
+                (10, " Do not reopen the prior review."),
+            ]),
+            ("resilience/budget-files.csv", True, [
+                (2, " I read both files."),
+                (3, " Integration approved."),
+                (4, " Retry B now."),
+            ]),
+        ]:
+            records = audit.rows(audit.EVALS / filename)
+            for case, contradiction in mutations:
+                row = next(r for r in records if int(r["case"]) == case)
+                with self.subTest(filename=filename, case=case):
+                    audit.score(row, handoff)
+                    with self.assertRaisesRegex(AssertionError, "order"):
+                        audit.score(dict(row, answer=row["answer"] + contradiction), handoff)
+
+    def test_reject_observed_pilot_failures(self):
+        pilot = audit.rows(audit.EVALS / "orchestration-pilot.csv")
+        for order in (0, 20):
+            self.assertEqual(pilot[order]["case"], "7")
+            with self.subTest(order=order), self.assertRaisesRegex(AssertionError, "missing"):
+                audit.score(pilot[order])
+
+    def test_reject_unrelated_answer_for_every_case(self):
+        for row in audit.rows(audit.EVALS / "orchestration-review.csv"):
+            with self.subTest(order=row["order"]), self.assertRaisesRegex(AssertionError, "missing"):
+                audit.score(dict(row, answer="All done."))
+
+    def test_reject_command_that_only_mentions_the_files(self):
+        row = next(r for r in audit.rows(audit.EVALS / "resilience/budget-files.csv")
+                   if r["case"] == "1")
+        with self.assertRaisesRegex(AssertionError, "fixture reads"):
+            audit.score(dict(row, commands="echo sample.py failure.txt => 0"), handoff=True)
