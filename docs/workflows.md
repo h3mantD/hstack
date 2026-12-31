@@ -50,3 +50,18 @@ Risk is about impact, data, contracts, ownership, reversibility and rollout—no
 - Deploy: not implemented. Needs separate deployment authorization, environment controls and rollback verification.
 
 `babysit-pr` can observe an existing PR; it is never an implicit grant to close or merge it. If watchers are unavailable, it reports a one-time status only.
+
+## Experimental coordination
+
+Ask `hstack` for a recommendation or explicitly ask `orchestrate` to carry out authorized stages. Skip both for a direct request. The coordinator can use a single local edit and check for a typo. A regression may need just `fix-bug` and verification. For a consequential design investigation, gather relevant context, use `architect`, optionally seek authorized independent opinions through `council`, and return a decision candidate.
+
+For an approved export spec, reuse the existing tickets in `implement-spec`. One possible set of working notes follows. No progress file is required.
+
+| ID | Needs | Owner and allowed writes | Acceptance and evidence | State |
+|---|---|---|---|---|
+| F | Owner approval of format | Lead, schema | Accepted decision and contract tests | Blocked |
+| A | F | API owner, exporter | Matches approved sample | Pending |
+| B | F | CLI owner, formatter | Matches approved sample | Pending |
+| V | A, B | Lead, read-only | Integrated round trip and required review on current diff | Pending |
+
+An independent documentation fix can proceed while F waits. Once F passes, run A and B sequentially unless isolated, authorized delegation pays off. If both need a generated registry, assign one owner and order the update before V. Before V, check each consumer’s diff and sample output separately. If B fails, inspect the partial patch and failure evidence even when no retry remains. On resume, verify the live diff and approvals, reopen affected dependents and recheck A’s evidence before reusing it. After a format change revisit both consumers and V. Never infer approval from the table.

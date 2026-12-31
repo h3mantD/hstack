@@ -1,0 +1,10 @@
+job,first_signal,first_exit,dispatch,queued,refresh,finish,child_exit,root_exit,queued_exit,before_finish,final,root_code
+stale-1,0.1014,0.1032,0.1032,0.1667,,3.1691,3.1794,3.1794,6.1682,ready during,ready during after,-15
+stale-2,0.1053,0.1064,0.1064,0.1624,,3.1681,3.1783,3.1783,6.1884,ready during,ready during after,-15
+stale-3,0.1257,0.1264,0.1264,0.1836,,3.1904,3.2007,3.2007,6.1694,ready during,ready during after,-15
+refresh-1,0.1041,0.1056,0.1056,0.1686,0.1686,3.1711,3.1814,3.1814,1.1405,ready,ready,-15
+refresh-2,0.1434,0.1459,0.1459,0.2146,0.2147,3.2183,3.2287,3.2287,0.9705,ready,ready,-15
+refresh-3,0.1237,0.1247,0.1247,0.194,0.194,3.2001,3.2103,3.2103,0.7555,ready,ready,-15
+group-1,0.1214,0.1219,0.1219,0.1829,,3.1911,3.2028,3.2028,3.2028,ready during,ready during,-15
+group-2,0.1247,0.1253,0.1253,0.1895,,3.1942,3.2063,3.2063,3.2063,ready during,ready during,-15
+group-3,0.1298,0.1305,0.1305,0.1876,,3.1928,3.2056,3.2056,3.2056,ready during,ready during,-15

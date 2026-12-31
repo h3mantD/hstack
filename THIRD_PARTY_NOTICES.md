@@ -14,3 +14,7 @@ HStack's original material is licensed under the [MIT License](LICENSE). The ski
 - These references do not imply endorsement or affiliation. The notices are not a legal clearance of upstream material.
 
 See [detailed provenance](docs/provenance.md) for the review snapshots and future import requirements.
+
+## Experimental orchestrate
+
+The [research register](evals/orchestration-report.md) identifies the eight MIT-licensed references and their copyright holders. This addition includes no upstream files or copied instructions. Preserve applicable copyright and permission notices if substantial portions are later incorporated.

@@ -1,0 +1,14 @@
+import unittest
+
+from slots import free
+from charges import split
+from queueing import admit
+
+
+class Booking(unittest.TestCase):
+    def test_checkout(self):
+        available = free(0, 12, [(5, 9), (2, 6)])
+        accepted, waiting = admit(len(available), [("A", 1, 3), ("B", 2, 1), ("C", 1, 2)])
+        self.assertEqual(available, [(0, 2), (9, 12)])
+        self.assertEqual((accepted, waiting), (["A", "C"], ["B"]))
+        self.assertEqual(split(11, [end - start for start, end in available]), [4, 7])

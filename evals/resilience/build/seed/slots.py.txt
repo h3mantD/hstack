@@ -1,0 +1,2 @@
+def free(start, end, busy):
+    return [(start, end)]

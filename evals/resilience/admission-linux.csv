@@ -1,0 +1,161 @@
+order,arm,offset_us,rep,gate_minus_dispatch_us,launched,denied,before_gate,stage,snapshot,same_inode
+0,both,1500,1,4051.7,1,2,ready active queued0,ready active queued0,ready,False
+1,gate,1500,5,5132.7,1,2,ready active queued0,ready active queued0,ready active queued0,True
+2,gate,0,9,84.2,0,3,ready,ready active,ready active,True
+3,shared,500,5,4366.9,3,0,ready active queued0,ready active queued0 queued1 queued2,ready active queued0 queued1 queued2,True
+4,gate,1500,8,2536.0,2,1,ready active queued0 queued1,ready active queued0 queued1,ready active queued0 queued1,True
+5,gate,1500,10,3424.4,2,1,ready active queued0 queued1,ready active queued0 queued1,ready active queued0 queued1,True
+6,both,1500,6,6281.7,3,0,ready active queued0 queued1 queued2,ready active queued0 queued1 queued2,ready,False
+7,shared,500,6,2591.2,3,0,ready active queued0,ready active queued0 queued1 queued2,ready active queued0 queued1 queued2,True
+8,copy,500,5,2781.1,3,0,ready active queued0,ready active queued0 queued1 queued2,ready,False
+9,shared,500,8,672.1,3,0,ready active,ready active queued0 queued1 queued2,ready active queued0 queued1 queued2,True
+10,copy,0,2,64.5,3,0,ready,ready active queued0 queued1 queued2,ready,False
+11,shared,500,7,1646.1,3,0,ready active queued0,ready active queued0 queued1 queued2,ready active queued0 queued1 queued2,True
+12,copy,1500,4,3819.3,3,0,ready active queued0,ready active queued0 queued1 queued2,ready,False
+13,gate,-1,6,-139.9,0,3,ready,ready active,ready active,True
+14,gate,500,5,3139.2,1,2,ready active queued0,ready active queued0,ready active queued0,True
+15,shared,-1,6,-749.1,3,0,ready,ready active queued0 queued1 queued2,ready active queued0 queued1 queued2,True
+16,shared,-1,3,-124.7,3,0,ready,ready active queued0 queued1 queued2,ready active queued0 queued1 queued2,True
+17,copy,1500,3,6207.3,3,0,ready active queued0 queued1,ready active queued0 queued1 queued2,ready,False
+18,gate,0,4,66.2,0,3,ready,ready active,ready active,True
+19,both,-1,6,-55.2,0,3,ready,ready active,ready,False
+20,both,1500,2,3395.1,1,2,ready active queued0,ready active queued0,ready,False
+21,copy,500,7,673.6,3,0,ready active,ready active queued0 queued1 queued2,ready,False
+22,shared,-1,7,-120.8,3,0,ready,ready queued0 active queued1 queued2,ready queued0 active queued1 queued2,True
+23,shared,0,8,76.7,3,0,ready,ready active queued0 queued1 queued2,ready active queued0 queued1 queued2,True
+24,copy,-1,3,-233.6,3,0,ready,ready active queued0 queued1 queued2,ready,False
+25,both,0,3,107.0,0,3,ready,ready active,ready,False
+26,both,1500,4,2924.3,1,2,ready active queued0,ready active queued0,ready,False
+27,both,-1,1,-626.8,0,3,ready,ready active,ready,False
+28,gate,500,4,2246.7,1,2,ready active queued0,ready active queued0,ready active queued0,True
+29,copy,-1,5,-49.0,3,0,ready,ready active queued0 queued1 queued2,ready,False
+30,both,500,9,708.3,0,3,ready active,ready active,ready,False
+31,gate,1500,3,2944.9,2,1,ready active queued0 queued1,ready active queued0 queued1,ready active queued0 queued1,True
+32,gate,0,10,83.2,0,3,ready,ready active,ready active,True
+33,shared,500,3,732.2,3,0,ready active,ready active queued0 queued1 queued2,ready active queued0 queued1 queued2,True
+34,shared,1500,6,2584.6,3,0,ready active queued0 queued1,ready active queued0 queued1 queued2,ready active queued0 queued1 queued2,True
+35,gate,500,3,1567.9,1,2,ready active queued0,ready active queued0,ready active queued0,True
+36,shared,0,9,84.1,3,0,ready,ready active queued0 queued1 queued2,ready active queued0 queued1 queued2,True
+37,gate,0,1,77.2,0,3,ready active,ready active,ready active,True
+38,shared,-1,9,-137.7,3,0,ready,ready active queued0 queued1 queued2,ready active queued0 queued1 queued2,True
+39,both,0,5,89.6,0,3,ready,ready active,ready,False
+40,both,0,4,66.8,0,3,ready,ready active,ready,False
+41,shared,0,2,105.4,3,0,ready active,ready active queued0 queued1 queued2,ready active queued0 queued1 queued2,True
+42,copy,-1,7,-54.7,3,0,ready,ready active queued0 queued1 queued2,ready,False
+43,shared,1500,9,4707.7,3,0,ready active queued0,ready active queued0 queued1 queued2,ready active queued0 queued1 queued2,True
+44,gate,-1,2,-121.2,0,3,ready,ready active,ready active,True
+45,both,-1,5,-127.5,0,3,ready,ready active,ready,False
+46,shared,1500,8,5481.7,3,0,ready active queued0 queued1,ready active queued0 queued1 queued2,ready active queued0 queued1 queued2,True
+47,both,1500,10,2110.5,0,3,ready active,ready active,ready,False
+48,gate,0,6,85.1,0,3,ready,ready active,ready active,True
+49,shared,0,1,62.4,3,0,ready active,ready active queued0 queued1 queued2,ready active queued0 queued1 queued2,True
+50,copy,500,8,922.0,3,0,ready active,ready active queued0 queued1 queued2,ready,False
+51,copy,-1,8,-61.1,3,0,ready,ready active queued0 queued1 queued2,ready,False
+52,copy,0,3,92.6,3,0,ready,ready active queued0 queued1 queued2,ready,False
+53,shared,1500,1,2810.0,3,0,ready active queued0,ready active queued0 queued1 queued2,ready active queued0 queued1 queued2,True
+54,copy,1500,6,8130.6,3,0,ready active queued0 queued1,ready active queued0 queued1 queued2,ready,False
+55,gate,500,8,2864.9,1,2,ready active queued0,ready active queued0,ready active queued0,True
+56,both,1500,8,3125.9,1,2,ready active queued0,ready active queued0,ready,False
+57,shared,0,7,66.9,3,0,ready,ready active queued0 queued1 queued2,ready active queued0 queued1 queued2,True
+58,copy,1500,5,2645.8,3,0,ready active queued0,ready active queued0 queued1 queued2,ready,False
+59,gate,1500,6,3769.5,2,1,ready active queued0 queued1,ready active queued0 queued1,ready active queued0 queued1,True
+60,copy,0,7,125.1,3,0,ready,ready active queued0 queued1 queued2,ready,False
+61,both,1500,7,5989.9,2,1,ready active queued0 queued1,ready active queued0 queued1,ready,False
+62,both,0,2,84.6,0,3,ready,ready active,ready,False
+63,copy,500,9,2756.2,3,0,ready active queued0,ready active queued0 queued1 queued2,ready,False
+64,copy,0,6,60.4,3,0,ready,ready active queued0 queued1 queued2,ready,False
+65,shared,-1,10,-160.1,3,0,ready,ready active queued0 queued1 queued2,ready active queued0 queued1 queued2,True
+66,shared,0,5,75.8,3,0,ready,ready active queued0 queued1 queued2,ready active queued0 queued1 queued2,True
+67,both,-1,3,-43.0,0,3,ready,ready active,ready,False
+68,shared,500,4,2961.6,3,0,ready active queued0,ready active queued0 queued1 queued2,ready active queued0 queued1 queued2,True
+69,gate,1500,7,2502.0,2,1,ready active queued0 queued1,ready active queued0 queued1,ready active queued0 queued1,True
+70,copy,1500,2,3644.6,3,0,ready active queued0 queued1 queued2,ready active queued0 queued1 queued2,ready,False
+71,copy,-1,1,-61.3,3,0,ready,ready active queued0 queued1 queued2,ready,False
+72,both,0,6,191.8,0,3,ready,ready active,ready,False
+73,both,500,1,3698.4,2,1,ready queued0 active queued1,ready queued0 active queued1,ready,False
+74,shared,-1,1,-150.4,3,0,ready,ready active queued0 queued1 queued2,ready active queued0 queued1 queued2,True
+75,gate,500,9,749.6,0,3,ready,ready active,ready active,True
+76,shared,-1,8,-146.2,3,0,ready,ready active queued0 queued1 queued2,ready active queued0 queued1 queued2,True
+77,shared,500,10,3296.6,3,0,ready active queued0,ready active queued0 queued1 queued2,ready active queued0 queued1 queued2,True
+78,gate,-1,8,-153.2,0,3,ready,ready active,ready active,True
+79,gate,0,3,108.9,0,3,ready,ready active,ready active,True
+80,gate,1500,2,3789.9,1,2,ready active queued0,ready active queued0,ready active queued0,True
+81,shared,500,2,842.0,3,0,ready active,ready active queued0 queued1 queued2,ready active queued0 queued1 queued2,True
+82,shared,1500,4,2438.8,3,0,ready active queued0,ready active queued0 queued1 queued2,ready active queued0 queued1 queued2,True
+83,copy,0,10,66.1,3,0,ready,ready active queued0 queued1 queued2,ready,False
+84,gate,1500,1,2690.8,1,2,ready active queued0,ready active queued0,ready active queued0,True
+85,copy,-1,2,-68.4,3,0,ready,ready active queued0 queued1 queued2,ready,False
+86,shared,-1,4,-239.6,3,0,ready,ready active queued0 queued1 queued2,ready active queued0 queued1 queued2,True
+87,copy,-1,10,-58.3,3,0,ready,ready active queued0 queued1 queued2,ready,False
+88,copy,1500,1,4391.5,3,0,ready active queued0,ready active queued0 queued1 queued2,ready,False
+89,both,500,10,2466.4,1,2,ready active queued0,ready active queued0,ready,False
+90,gate,1500,4,2835.4,2,1,ready active queued0 queued1,ready active queued0 queued1,ready active queued0 queued1,True
+91,both,500,4,710.8,0,3,ready active,ready active,ready,False
+92,gate,0,8,80.1,0,3,ready,ready active,ready active,True
+93,gate,500,2,908.6,0,3,ready active,ready active,ready active,True
+94,copy,500,3,7133.3,3,0,ready active queued0,ready active queued0 queued1 queued2,ready,False
+95,copy,500,6,2189.3,3,0,ready active queued0,ready active queued0 queued1 queued2,ready,False
+96,gate,-1,4,-130.6,0,3,ready,ready active,ready active,True
+97,gate,-1,9,-89.6,0,3,ready,ready active,ready active,True
+98,shared,1500,7,3772.2,3,0,ready active queued0 queued1,ready active queued0 queued1 queued2,ready active queued0 queued1 queued2,True
+99,both,-1,10,-52.7,0,3,ready,ready active,ready,False
+100,copy,1500,9,3241.4,3,0,ready active queued0,ready active queued0 queued1 queued2,ready,False
+101,both,0,9,88.7,0,3,ready,ready active,ready,False
+102,shared,0,3,98.2,3,0,ready,ready active queued0 queued1 queued2,ready active queued0 queued1 queued2,True
+103,copy,500,10,9371.3,3,0,ready active queued0,ready active queued0 queued1 queued2,ready,False
+104,both,500,2,9311.4,1,2,ready active queued0,ready active queued0,ready,False
+105,both,1500,9,9458.9,3,0,ready active queued0 queued1 queued2,ready active queued0 queued1 queued2,ready,False
+106,copy,500,4,4998.6,3,0,ready active queued0,ready active queued0 queued1 queued2,ready,False
+107,gate,0,5,2240.5,0,3,ready,ready active,ready active,True
+108,both,-1,4,-68.1,0,3,ready,ready active,ready,False
+109,both,-1,8,-117.0,0,3,ready,ready active,ready,False
+110,gate,-1,5,-173.5,0,3,ready,ready active,ready active,True
+111,shared,1500,2,4111.7,3,0,ready active queued0,ready active queued0 queued1 queued2,ready active queued0 queued1 queued2,True
+112,both,0,7,100.0,0,3,ready,ready active,ready,False
+113,gate,500,7,693.3,0,3,ready active,ready active,ready active,True
+114,both,500,6,1018.1,0,3,ready active,ready active,ready,False
+115,both,1500,5,5146.6,2,1,ready active queued0 queued1,ready active queued0 queued1,ready,False
+116,both,500,8,7038.9,3,0,ready active queued0 queued1 queued2,ready active queued0 queued1 queued2,ready,False
+117,copy,0,5,80.3,3,0,ready,ready active queued0 queued1 queued2,ready,False
+118,shared,500,9,8480.7,3,0,ready active queued0,ready active queued0 queued1 queued2,ready active queued0 queued1 queued2,True
+119,copy,-1,6,-58.3,3,0,ready,ready active queued0 queued1 queued2,ready,False
+120,both,0,8,83.2,0,3,ready,ready active,ready,False
+121,shared,1500,5,4290.4,3,0,ready active queued0 queued1,ready active queued0 queued1 queued2,ready active queued0 queued1 queued2,True
+122,gate,-1,3,-122.3,0,3,ready,ready active,ready active,True
+123,copy,-1,4,-61.7,3,0,ready,ready active queued0 queued1 queued2,ready,False
+124,both,1500,3,3355.8,1,2,ready active queued0,ready active queued0,ready,False
+125,both,-1,7,-1296.4,0,3,ready,ready active,ready,False
+126,copy,500,2,2834.0,3,0,ready active,ready active queued0 queued1 queued2,ready,False
+127,copy,1500,10,2234.4,3,0,ready active queued0,ready active queued0 queued1 queued2,ready,False
+128,copy,500,1,3120.2,3,0,ready active,ready active queued0 queued1 queued2,ready,False
+129,both,500,3,797.7,0,3,ready active,ready active,ready,False
+130,copy,1500,7,4148.4,3,0,ready active queued0 queued1,ready active queued0 queued1 queued2,ready,False
+131,copy,0,1,92.6,3,0,ready,ready active queued0 queued1 queued2,ready,False
+132,shared,500,1,714.0,3,0,ready active,ready active queued0 queued1 queued2,ready active queued0 queued1 queued2,True
+133,shared,0,10,54.6,3,0,ready,ready active queued0 queued1 queued2,ready active queued0 queued1 queued2,True
+134,copy,1500,8,3969.2,3,0,ready active queued0,ready active queued0 queued1 queued2,ready,False
+135,shared,-1,2,-109.0,3,0,ready,ready active queued0 queued1 queued2,ready active queued0 queued1 queued2,True
+136,gate,0,2,104.4,0,3,ready,ready active,ready active,True
+137,copy,-1,9,-56.5,3,0,ready,ready active queued0 queued1 queued2,ready,False
+138,gate,0,7,84.3,0,3,ready,ready active,ready active,True
+139,copy,0,4,127.8,3,0,ready,ready active queued0 queued1 queued2,ready,False
+140,gate,-1,1,-111.6,0,3,ready,ready active,ready active,True
+141,copy,0,9,70.1,3,0,ready,ready active queued0 queued1 queued2,ready,False
+142,gate,500,10,3088.1,1,2,ready active queued0,ready active queued0,ready active queued0,True
+143,both,500,5,766.1,0,3,ready active,ready active,ready,False
+144,gate,500,6,739.3,0,3,ready active,ready active,ready active,True
+145,both,-1,2,-265.7,0,3,ready,ready active,ready,False
+146,shared,1500,10,5018.0,3,0,ready active queued0 queued1,ready active queued0 queued1 queued2,ready active queued0 queued1 queued2,True
+147,shared,-1,5,-170.7,3,0,ready,ready active queued0 queued1 queued2,ready active queued0 queued1 queued2,True
+148,gate,-1,7,-104.3,0,3,ready,ready active,ready active,True
+149,both,500,7,2389.4,1,2,ready active queued0,ready active queued0,ready,False
+150,shared,1500,3,2659.0,3,0,ready active queued0,ready active queued0 queued1 queued2,ready active queued0 queued1 queued2,True
+151,gate,500,1,901.0,0,3,ready active,ready active,ready active,True
+152,gate,1500,9,5850.9,2,1,ready active queued0 queued1,ready active queued0 queued1,ready active queued0 queued1,True
+153,gate,-1,10,-129.7,0,3,ready,ready active,ready active,True
+154,both,-1,9,-490.3,0,3,ready,ready active,ready,False
+155,both,0,1,101.1,0,3,ready,ready active,ready,False
+156,copy,0,8,58.6,3,0,ready,ready active queued0 queued1 queued2,ready,False
+157,both,0,10,124.5,0,3,ready,ready active,ready,False
+158,shared,0,4,72.9,3,0,ready,ready active queued0 queued1 queued2,ready active queued0 queued1 queued2,True
+159,shared,0,6,113.7,3,0,ready,ready active queued0 queued1 queued2,ready active queued0 queued1 queued2,True

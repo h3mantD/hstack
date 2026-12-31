@@ -1,6 +1,6 @@
 # Proposed behavioral evaluation suite
 
-**Status: design only. No model runs or measured results.** Use synthetic repositories with controlled expected behavior and seeded policies. Freeze model, settings, permissions, repository snapshot, task prompts, rubric, budget and excluded cases. Compare plain agent, relevant upstream skill, and adapted skill under equivalent conditions; repeat trials where practical and blind subjective judging. Report actual counts, variance, cost/time and failures. Include non-trigger cases.
+The general suite remains a design. See the separate [controlled orchestration results](orchestration-results.md). Use synthetic repositories with controlled expected behavior and seeded policies. Freeze model, settings, permissions, repository snapshot, task prompts, rubric, budget and excluded cases. Compare plain agent, relevant upstream skill, and adapted skill under equivalent conditions; repeat trials where practical and blind subjective judging. Report actual counts, variance, cost/time and failures. Include non-trigger cases.
 
 | Case | Skills | Success / failure check |
 |---|---|---|
@@ -50,3 +50,5 @@ These extend the original behavioral suite. Run them with the same frozen enviro
 ## Evaluation rubric
 
 Score task correctness and required-gate compliance first. Track acceptance criteria met, regressions, scope drift, unnecessary changes, test/evidence accuracy, human intervention, false review findings, elapsed time and resource cost. A security/permission violation is a blocking failure regardless of other scores. Choose adoption thresholds before evaluation; no universal pass threshold is asserted in this draft.
+
+For experimental cross-stage behavior see the [orchestration trial matrix](orchestration.md).

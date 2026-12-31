@@ -18,3 +18,7 @@ The optional `walkthrough` skill draws on the interactive architecture tours in 
 - Review any substantial adapted expression or third-party material for required copyright, license and attribution notices. In particular, GStack's notices identify MIT and Apache-2.0 derivations; if importing its actual templates or code later, preserve relevant notices and change statements. This review does not constitute a legal clearance.
 - Do not attribute the Karpathy-inspired repository to Andrej Karpathy as its author; the repo describes guidelines derived from his observations.
 - Preserve per-skill conceptual provenance and version changes. No upstream credentials, runtime binaries, copied scripts, personal configuration or private employer context are included.
+
+## Orchestration research
+
+`HStack:orchestration research` identifies original guidance informed by eight public projects. The [source review](../evals/orchestration-report.md) records revisions, implementation paths, license observations and adoption decisions. No upstream runtime, templates or skill text were imported.

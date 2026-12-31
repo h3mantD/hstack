@@ -77,3 +77,7 @@ Three independent fresh agents received the same [synthetic task](../evals/revie
 | Full | 3 | 23,060 | 66,096 | 63,515 | 223 |
 
 These counters include the host instructions and repeated context. Loading the skill added a model call in this setup. Cache reuse differed substantially between runs. The final input difference between core and full was 1,087 tokens. This single task tested selective loading through local files. Installed-client discovery, runtime costs for other workflows and typical cost savings remain unmeasured.
+
+## Unreleased orchestration experiment
+
+Against `8820132`, full discovery grows from 1,568 to 1,597 and full instructions from 27,666 to 28,366 (497.65 per skill). The coordinator costs 700 when loaded (677 initially, then 681, 689, 695 and 698) and 29 in the modeled listing. No assets added. Core remains 398 / 8,022. Direct requests add zero coordinator instructions. The 2,980-token feature path would cost 3,680 if explicitly coordinated with every stage unchanged. These are static counts, excluding client behavior, caching and billing. See the [trial design](../evals/orchestration.md).

@@ -27,9 +27,9 @@ Then install interactively:
 npx skills add h3mantD/hstack
 ```
 
-To select the recommended core pack in the interactive picker, press **↓** once from **Select All** to highlight **1 Core**. Press **Space** to select the group. Check for **14/56** selected, then press **Enter**. Choose the client and project scope when prompted.
+To select the recommended core pack in the interactive picker, press **↓** once from **Select All** to highlight **1 Core**. Press **Space** to select the group. Check for **14/57** selected, then press **Enter**. Choose the client and project scope when prompted.
 
-The other groups are **2 Specialist** (34 skills) and **3 Advanced** (8 skills). Use the left and right arrows to collapse or expand a group. Individual selection and **Select All** still work. The [manifest](../.claude-plugin/marketplace.json) supplies group labels to the Skills CLI.
+The other groups are **2 Specialist** (34 skills) and **3 Advanced** (9 skills). Use the left and right arrows to collapse or expand a group. Individual selection and **Select All** still work. The [manifest](../.claude-plugin/marketplace.json) supplies group labels to the Skills CLI.
 
 If you see a flat list, use the [explicit core command](#core-pack-recommended). For unattended installs, use the second example there. A bare noninteractive install may select all skills. Selecting Core does not remove previously installed skills.
 
@@ -188,3 +188,7 @@ Use the relevant scope and options from the [CLI reference](https://github.com/v
 | Advanced operation unavailable | Check actual client tools, provider permissions, isolation and budgets; do not assume multi-agent or watcher support. |
 
 For CLI-specific issues, see [upstream troubleshooting](https://github.com/vercel-labs/skills/blob/main/docs/troubleshooting.md). For HStack workflow issues, see [project context](project-context.md) and [SDLC workflows](workflows.md).
+
+## Experimental selection
+
+The counts above describe this checkout. Published v0.3.0 has 56 skills and eight Advanced entries. To try the candidate, select `orchestrate` from **3 Advanced** in this checkout or run `npx skills add /path/to/hstack --skill orchestrate` from the target project. Install the skills needed for your workflow separately. No additional runtime is required. Use a fresh session and name the coordinator explicitly. See [experimental coordination](workflows.md#experimental-coordination).
