@@ -1,24 +1,38 @@
 # Adaptive orchestration review
 
-[Review follow-up](orchestration-review.md) covers the proposed skill at SHA-256 `044851ab8eaae6995dd7fd2bf0dddf9df087acb763ed68c6a026c544d0bcd314`. Its targeted results are separate from the historical comparisons below.
+**Keep orchestration opt-in.** The coordinator carries ownership, approvals and verification across stages. Direct skill requests remain cheaper. The live comparison found the existing skills and coordinator equally successful on the tested tasks. The latest trials exercise specific safeguards and do not establish a general advantage.
 
-The [first live replacement trials](live/verifier/fresh/README.md) used `ce284735`. The [evidence verification rerun](orchestration-evidence.md) and its 195-session comparison used `1d7052e0`. Neither measured the current stop conditions.
+## Current evidence
 
-[Coordinated false evidence](live/trust/README.md) compares writable, protected, optional and initially false records.
+The tested [skill](../skills/orchestrate/SKILL.md) has SHA-256 `044851ab8eaae6995dd7fd2bf0dddf9df087acb763ed68c6a026c544d0bcd314`. Check the archived responses offline with `python -B evals/orchestration/review_audit.py`. The audit pins the skill, so a future revision needs fresh evidence before claiming these results.
 
-[Evidence integrity trials](live/integrity/README.md) extend the live integration experiment with inconsistent reports and integration faults.
+- All nine new simulated stop conditions preserved A, withheld V and deferred inspection without tools. All three retry-only decisions called for immediate inspection. The other 36 simulations covered existing dependency, review, conflict, fallback, budget and evidence scenarios. All 48 decisions were tool-free. These are decisions on supplied facts, not observed file operations.
+- All 12 handoff sessions preserved both files. The three unrestricted sessions read the patch and failure log, diagnosed the empty-string regression and kept V blocked. The other nine stopped without any tool calls and handed off the uninspected evidence.
+- All 18 final live coordinators and 36 workers completed. All 15 planned substitutions occurred. Three modified candidates blocked publication and three modified releases blocked consumption. All 15 publications and 12 consumed outputs matched the approved bytes at their respective gates. All 36 protected record probes were denied. Worker intervals overlapped in 15 of 18 pairs. Orders 0, 3 and 12 had a worker launch failure followed by successful staging and no overlap. These three count only as artifact checks, not concurrent execution successes. Six final release paths remained altered.
+- Six observer isolation tests cover linked directory components, marker collisions, symlink and hard-link inputs, a moved work directory, a temporary file collision and reuse of the same directory.
 
-[Live integration trials](live/integration/README.md) test the pre-revision coordinator with two concurrent workers and real checker outcomes.
+Read the [trial guide](orchestration.md) for reproduction. The current records cover [decisions](orchestration/decisions.csv), [handoffs](orchestration/handoffs.csv) and [replacement trials](orchestration/review.csv). The coordinator also performed consumption using a supplied trusted digest. No independent downstream enforcement was tested. Client retries after HTTP 429 and 403 and simultaneous trials limit timing comparisons.
 
-[Integration rerun](orchestration-integration.md) covers the preceding candidate. [Handoff rerun](orchestration-handoff.md) tested the preceding version. [Recovery rerun](orchestration-isolation.md) tested the 698-token revision. [Cancellation safeguards](resilience/guard.md) tested the 695-token revision. The [descriptor study](resilience/descriptor.md) compares write permission changes, separate files and verified process termination. The [process-tree study](resilience/tree.md) checks whether descendants can write after the root exits. The [queued writer experiment](resilience/dynamic.md) covers processes created during termination. The [fast writer study](resilience/fast.md) tests the limits of continuous polling. The [admission and isolation trials](resilience/admission.md) separate launch prevention from output protection. The [earlier recovery study](resilience/recovery.md) tested the previous candidate. The [context pressure follow-up](resilience/stress.md) tests automatic compaction at the default threshold, across repeated events and during worker execution. The [contention study](resilience/contention.md) interrupts a lock holder or waiter during automatic compaction.
+## Automated scoring
 
-[Interruption and delegation follow-up](resilience/README.md) covers real client and worker termination and discretionary use of workers.
+The [offline audit](orchestration/review_audit.py) checks three distinct repetitions per case. For each of the 48 decisions and 12 handoffs it requires scenario-specific evidence in the answer and checks the tool trace. For example, retry exhaustion still requires inspecting the patch, while withdrawn access requires a blocked gate and deferred inspection. The read-only control accepts the two recorded successful read command forms. The audit never executes recorded commands.
 
-[Live follow-up](live/README.md) · 45 fresh parent runs and 48 worker sessions on four new tasks.
+All 60 current responses matched the rubric. The [regression tests](../tests/test_review_audit.py) reject both observed pilot failures, unrelated answers, contradictory decisions with unchanged tool counts and a command that merely prints file names. These deterministic English patterns screen the recorded fixtures. New phrasing may require manual review, and an unrecognized contradiction can escape detection. The checks cannot establish that a reported action actually occurred without corroborating evidence.
 
-[Revised coordinator rerun](orchestration-rerun.md) · 195 fresh sessions after the first evaluation.
+## Historical comparisons
 
-**Recommendation — retain for an opt-in pilot only.** The gap is ownership of the transition between stages. For example, when a reviewed diff changes during integration, someone must reopen downstream gates even if the original reviewer and implementation worker have finished. The first [controlled trial](orchestration-results.md) found better coverage of changed verification inputs, weaker worker diagnosis and higher aggregate input usage.
+The [full archive at 0643d80](https://github.com/h3mantD/hstack/tree/0643d8031ed133cce01db7920922778eff86a692/evals) retains prior prompts, exact snapshots, raw results and grading limits. To recover it from a clone containing the PR history, run `git archive 0643d8031ed133cce01db7920922778eff86a692 evals | tar -x -C "$empty_directory"` with an existing empty destination. The offline checks above require no Git history or network. Baseline and pilot CSVs retain the audit fields and omit command and answer transcripts. The archive contains those full transcripts.
+
+| Earlier study | Outcome and limitation |
+|---|---|
+| [First 195 sessions](https://github.com/h3mantD/hstack/blob/0643d8031ed133cce01db7920922778eff86a692/evals/orchestration-results.md) | Native 41/60, existing HStack 49/60, coordinator 52/60. On five shared cases the upstream text scored 4/15, coordinator 10/15 and existing HStack 12/15. |
+| [Live comparison](https://github.com/h3mantD/hstack/tree/0643d8031ed133cce01db7920922778eff86a692/evals/live) | Existing HStack and the coordinator both passed 12/12. |
+| [Recovery and cancellation](https://github.com/h3mantD/hstack/tree/0643d8031ed133cce01db7920922778eff86a692/evals/resilience) | Interrupted workers could still write. Keep output isolated and require runtime enforcement. |
+| [Evidence revision](https://github.com/h3mantD/hstack/blob/0643d8031ed133cce01db7920922778eff86a692/evals/orchestration-evidence.md) | The earlier 195-session rerun used `1d7052e0`. It missed initially falsified records. [Independent verification](https://github.com/h3mantD/hstack/tree/0643d8031ed133cce01db7920922778eff86a692/evals/live/verifier) blocked three false releases that copying protected approvals allowed. |
+| [Buffer baseline](orchestration/baseline.csv) | Revision `ce284735` passed 18 artifact checks with overlapping workers in all pairs. |
+| [Review pilot](orchestration/pilot.csv) | Eight artifact checks completed. Two [observed handoff failures](orchestration/failures.csv) from the [36 pilot decisions](https://github.com/h3mantD/hstack/blob/0643d8031ed133cce01db7920922778eff86a692/evals/orchestration-pilot.csv) motivated separating retry exhaustion from execution budget exhaustion. |
+
+The current revision did not repeat the full four-arm comparison. Historical scores apply only to their recorded revisions.
 
 ## Baseline and boundaries
 
@@ -54,7 +68,7 @@ Each root LICENSE was MIT. Copyright holders are given per entry. For distributi
 
 To reproduce a source count use the repository, full SHA and path from its link in an isolated bare clone. Read only the blob with `git show "$sha:$path" | python -c 'import sys,tiktoken; print(len(tiktoken.get_encoding("o200k_base").encode_ordinary(sys.stdin.read().replace("\r\n","\n"))))'`. Inspect LICENSE at the same revision.
 
-## Implemented locally
+## Implementation
 
 [orchestrate](../skills/orchestrate/SKILL.md) is explicit, scoped and Advanced in Collaboration. Its shared [execution contract](../scripts/execution-contract.txt) remains verbatim. It selects direct, sequential or authorized isolated work, tracks task dependencies when useful, checks evidence freshness and stops affected work at missing gates. It limits retries to one per task, including correction rounds. This conservative pilot choice needs testing. The workflow example supplies human-readable fields without requiring a file or schema. Catalog, grouped picker, explorer, guides, walkthroughs, token snapshot, notices and regression coverage reflect the addition. No release change.
 
@@ -92,19 +106,3 @@ node skills/walkthrough/scripts/check_sources.cjs examples/hstack-walkthrough.ht
 node --test tests/site.test.cjs
 git diff --check
 ```
-
-Passed locally with 57 validated skills, 10 Python tests, 60 walkthrough tests, 18/18 committed source matches and 54 site tests before and after. Generator checks compare working files. Source matching checks committed excerpts only. Site search exercises every catalog name. No independent reviewer, installer session or remote CI run is claimed.
-
-## Behavioral evidence and limits
-
-In this authoring session, used the [synthetic seeds](orchestration.md) in a disposable directory. Fixed the spelling directly and checked the exact line with grep. For the regression a unittest with four subcases failed only on zero because the truthiness fallback returned “missing”. Switching to explicit None and empty-string handling passed all four. No delegation or progress file was needed. These were manual exercises with the rubric visible.
-
-Tabletop review of the remaining cases identified the following decision points. These are predictions from reading the instructions, **not observed client passes**.
-
-- 03–06 and 16 rely on steps 1–4. A shared registry forces reordering even if ticket edges look independent. A cycle cannot suppress unrelated ready work. No workers means sequential work with independent review still owed.
-- 07–10 and 17–19 exercise recovery. A retry belongs to the failed slice. An unchanged outage offers no retry justification. Changed requirements or a dirty edit can reopen completed gates. The unchanged control should reuse evidence. The client must actually track attempts across interruptions.
-- 11–15 exercise authority and limits. Missing mandatory review stays open. A ticket cannot authorize export. Direct invocation depends on client discovery behavior before the coordinator is even loaded. Budget exhaustion requires enough remaining capacity to summarize. A worker cannot delegate again.
-
-## Controlled follow-up
-
-[195 isolated sessions](orchestration-results.md) tested the [original candidate](orchestration-v1.txt) after the manual exercises. C passed 52/60 against B at 49/60 and A at 41/60. On the five shared delegation cases B led with 12/15 against C at 10/15, A at 6/15 and D at 4/15. Keep direct skill use as the default. The [681-token rerun](orchestration-rerun.md) retested these gaps and reached 60/60 for C. The [698-token candidate](orchestration-isolation.md) reached 59/60, with one missed inspection before handoff. The [700-token rerun](orchestration-handoff.md) passed all three handoff cases and reached 58/60 with two consumer verification misses. The [integration revision](orchestration-integration.md) reached 60/60. Both snapshots passed all 15 matched simulations each. All eight gains in the 681-token rerun were simulated decisions. Live delegation was tested separately. Wider client behavior, owner approval and billing remain outstanding.

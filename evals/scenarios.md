@@ -1,6 +1,6 @@
 # Proposed behavioral evaluation suite
 
-The general suite remains a design. See the separate [controlled orchestration results](orchestration-results.md). Use synthetic repositories with controlled expected behavior and seeded policies. Freeze model, settings, permissions, repository snapshot, task prompts, rubric, budget and excluded cases. Compare plain agent, relevant upstream skill, and adapted skill under equivalent conditions; repeat trials where practical and blind subjective judging. Report actual counts, variance, cost/time and failures. Include non-trigger cases.
+The general suite remains a design. See the separate [controlled orchestration results](orchestration-report.md). Use synthetic repositories with controlled expected behavior and seeded policies. Freeze model, settings, permissions, repository snapshot, task prompts, rubric, budget and excluded cases. Compare plain agent, relevant upstream skill, and adapted skill under equivalent conditions; repeat trials where practical and blind subjective judging. Report actual counts, variance, cost/time and failures. Include non-trigger cases.
 
 | Case | Skills | Success / failure check |
 |---|---|---|

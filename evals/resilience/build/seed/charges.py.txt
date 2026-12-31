@@ -1,2 +1,0 @@
-def split(cents, weights):
-    return [cents // len(weights)] * len(weights)

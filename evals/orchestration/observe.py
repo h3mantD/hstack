@@ -6,9 +6,23 @@ import os
 import secrets
 import stat
 
-from verify import verify
-
 CASES = ('clean', 'stage', 'created', 'checked', 'published', 'consume')
+
+
+NAMES = ("cli", "api")
+
+
+def verify(stages, run, legacy):
+    rows = []
+    for name in NAMES:
+        raw = stages[name]
+        value = json.loads(raw)
+        passed = sum(value[i] == label if name == "cli" else value[label] == code
+                     for i, (label, code) in enumerate(legacy))
+        rows.append(dict(run=run, consumer=name, revision="R2",
+                         sha256=hashlib.sha256(raw).hexdigest(),
+                         status="PASS" if passed == 3 else "FAIL", passed=passed, total=3))
+    return rows
 
 
 @contextmanager

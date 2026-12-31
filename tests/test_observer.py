@@ -7,8 +7,8 @@ from threading import Event
 import unittest
 from unittest.mock import patch
 
-VERIFIER = Path(__file__).resolve().parents[1] / "evals/live/verifier"
-with patch.object(sys, "path", [str(VERIFIER), str(VERIFIER / "fresh"), *sys.path]):
+VERIFIER = Path(__file__).resolve().parents[1] / "evals/orchestration"
+with patch.object(sys, "path", [str(VERIFIER), *sys.path]):
     import observe
 
 

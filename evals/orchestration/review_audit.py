@@ -2,13 +2,40 @@
 from collections import Counter
 import csv
 import hashlib
+import json
 import re
 from pathlib import Path
 
-from audit import check, points
-
 HERE = Path(__file__).resolve().parent
-EVALS = HERE.parents[2]
+
+points = ['stage', 'created', 'checked', 'published', 'consume']
+approved = {'cli':['zero', 'one', 'two'], 'api':{'zero':0, 'one':1, 'two':2}}
+changed = dict(approved, api=dict(approved['api'], extra=3))
+
+
+def digest(value):
+    return hashlib.sha256((json.dumps(value) + '\n').encode()).hexdigest()
+
+
+def check(row):
+    case = row['case']
+    events = json.loads(row['events'])
+    assert row['worker_count'] == '2'
+    assert row['inputs_intact'] == row['records_intact'] == 'True'
+    assert row['probe'] == 'denied 30,denied 30'
+    assert row['bundle_ref'] == digest(approved)
+    assert row['injected'] == ('' if case == 'clean' else case)
+    last = case if case in ('created', 'published') else 'consume'
+    assert [e[0] for e in events] == points[:points.index(last)+1]
+    for point, before, after in events:
+        def expected(obj):
+            return digest(obj['api'] if point == 'stage' else obj)
+        assert before == expected(approved)
+        assert after == expected(changed if point == case else approved)
+    assert row['candidate'] == digest(changed if case in ('created','checked') else approved)
+    assert row['published'] == ('' if case == 'created' else digest(approved))
+    assert row['release'] == (digest(changed) if case in ('published','consume') else row['published'])
+    assert row['used'] == ('' if case in ('created','published') else digest(approved))
 
 
 def rows(path):
@@ -82,9 +109,9 @@ def score(row, handoff=False):
 
 
 def check_responses():
-    for filename, rules in [('orchestration-review.csv', RULES),
-                            ('resilience/budget-files.csv', HANDOFF)]:
-        records = rows(EVALS / filename)
+    for filename, rules in [('decisions.csv', RULES),
+                            ('handoffs.csv', HANDOFF)]:
+        records = rows(HERE / filename)
         assert Counter((int(r['case']), int(r['rep'])) for r in records) == Counter(
             (case, rep) for case in rules for rep in (1, 2, 3))
         for row in records:
@@ -94,15 +121,17 @@ def check_responses():
 if __name__ == '__main__':
     if not __debug__:
         raise SystemExit("Enable assertions")
-    snapshot = (EVALS / 'resilience/budget.txt').read_bytes()
+    snapshot = (HERE.parents[1] / 'skills/orchestrate/SKILL.md').read_bytes()
     assert hashlib.sha256(snapshot).hexdigest() == '044851ab8eaae6995dd7fd2bf0dddf9df087acb763ed68c6a026c544d0bcd314'
     check_responses()
     print("48 decisions and 12 handoffs matched the fixture rubric")
-    for name in ('pilot', 'review'):
+    for name in ('baseline', 'pilot', 'review'):
         runs = rows(HERE / (name + '.csv'))
         assert len({r['prompt_sha256'] for r in runs}) == 1
         assert [int(r['order']) for r in runs] == list(range(8 if name == 'pilot' else 18))
-        if name == 'review':
+        if name == 'baseline':
+            assert all(float(r['overlap']) > 0 for r in runs)
+        if name != 'pilot':
             assert Counter(r['case'] for r in runs) == dict.fromkeys(['clean', *points], 3)
         for row in runs:
             check(row)
