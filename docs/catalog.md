@@ -2,7 +2,7 @@
 
 **Core** = suggested pilot. **Specialist** = opt in per role/task. **Advanced** = explicit invocation plus confirmed runtime capability and budget. Activation is advisory: explicit means requested by name or an authorized workflow; task-matched means relevant to the requested task. Scoped means edits only where separately granted. Read-only refers to canonical files and remote state, not a grant to access all data.
 
-Current distribution: **56 total — 14 core, 34 specialist, 8 advanced.** Use the [installation guide](installation.md#core-pack-recommended) to install the recommended pilot or select individual skills. See [getting started](getting-started.md) for a first-task walkthrough.
+Current distribution: **57 total — 14 core, 34 specialist, 9 advanced.** Use the [installation guide](installation.md#core-pack-recommended) to install the recommended pilot or select individual skills. See [getting started](getting-started.md) for a first-task walkthrough.
 
 ## Context
 
@@ -74,6 +74,7 @@ Current distribution: **56 total — 14 core, 34 specialist, 8 advanced.** Use t
 
 | Skill | Tier | Activation | Scope | Responsibility | Conceptual sources |
 |---|---|---|---|---|---|
+| [orchestrate](../skills/orchestrate/SKILL.md) | advanced | explicit | scoped | Explicitly coordinate engineering stages, dependencies and verification gates (experimental). | HStack:orchestration research |
 | [swarm](../skills/swarm/SKILL.md) | advanced | explicit | scoped | Delegate independent tasks in parallel and integrate verified results. | P:swarm, M:implement-spec |
 | [compare-solutions](../skills/compare-solutions/SKILL.md) | advanced | explicit | read-only | Compare competing solutions against agreed decision criteria. | P:arena, P:architect, M:prototype |
 | [how](../skills/how/SKILL.md) | specialist | task-matched | read-only | Explain current code behavior using source evidence. | P:how, P:teach |

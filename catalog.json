@@ -978,6 +978,23 @@
       "description": "On explicit request, select the smallest HStack workflow for a task.",
       "sources": [],
       "related": []
+    },
+    {
+      "name": "orchestrate",
+      "category": "Collaboration",
+      "tier": "advanced",
+      "mode": "scoped",
+      "activation": "explicit",
+      "description": "Explicitly coordinate engineering stages, dependencies and verification gates (experimental).",
+      "sources": [
+        "HStack:orchestration research"
+      ],
+      "related": [
+        "implement-spec",
+        "swarm",
+        "record-decision",
+        "handoff"
+      ]
     }
   ]
 }

@@ -14,7 +14,7 @@ From your application repository:
 npx skills add h3mantD/hstack
 ```
 
-For just the 14 recommended skills, move down from **Select All** to **1 Core**, press **Space**, check that **14/56** are selected, then press **Enter**. Choose your client and installation scope. You can also select individual skills or entire Specialist and Advanced groups.
+For just the 14 recommended skills, move down from **Select All** to **1 Core**, press **Space**, check that **14/57** are selected, then press **Enter**. Choose your client and installation scope. You can also select individual skills or entire Specialist and Advanced groups.
 
 If your installer shows a flat list, use the explicit core command (Claude Code example).
 
@@ -80,7 +80,7 @@ For a user-wide install, replace `-p` with `-g`. See the [update guide](docs/ins
 ## Documentation
 
 - [Review and approval checklist](docs/release-review.md) — decisions, limitations and release gates.
-- [Skill catalog](docs/catalog.md) — all 56 skills, including their boundaries and sources.
+- [Skill catalog](docs/catalog.md) — all 57 skills, including their boundaries and sources.
 - [SDLC workflows](docs/workflows.md) — feature, bug fix, refactor, QA, architecture and delivery.
 - [Engineering baseline](docs/engineering-baseline.md) — short cross-skill principles.
 - [Project context and configuration](docs/project-context.md) — minimal documentation conventions.
@@ -108,7 +108,7 @@ For a user-wide install, replace `-p` with `-g`. See the [update guide](docs/ins
 | [handoff](skills/handoff/SKILL.md) | Transfer or resume engineering work across sessions or owners. |
 | [retro](skills/retro/SKILL.md) | Review a completed task or sprint for actionable improvements. |
 
-The catalog also includes 34 on-demand specialist skills and 8 advanced skills. Do not enable all skills globally by default. Choose only what the team's workflow needs.
+The catalog also includes 34 on-demand specialist skills and 9 advanced skills. Do not enable all skills globally by default. Choose only what the team's workflow needs.
 
 ## Usage
 
@@ -135,3 +135,7 @@ Open [docs/index.html](docs/index.html) locally to browse skills and build an in
 The Docs tab renders the Markdown guides in `docs/`. After installing the development requirements, run `python scripts/site_docs.py` when a guide changes. Add new guides to `GUIDES` in [the generator](scripts/site_docs.py) to set their navigation order. CI checks the generated content and internal guide links.
 
 Run `node --test tests/site.test.cjs` with Chrome installed and the `playwright` package available to Node to check the website interactions. The tests open the local HTML file and use a simulated clipboard. They do not run skill installation commands.
+
+## Experimental workflow coordination
+
+Use [orchestrate](skills/orchestrate/SKILL.md) from Advanced when you want the agent to carry work across stages. For example, “Use orchestrate to implement the approved export spec locally. Preserve my edits and stop before publication.” For advice alone use `hstack`. Direct skill requests skip both. See the [workflow example](docs/workflows.md#experimental-coordination) and [evaluation report](evals/orchestration-report.md).

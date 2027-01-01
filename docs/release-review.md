@@ -65,3 +65,7 @@ Defer standalone `deliver-and-merge`, `release-change` and autonomous production
 3. Original material uses MIT, with verified upstream MIT notices and explicit limitations on unresolved upstream material.
 4. No live agent evaluation, upstream installer execution, deployment, or client installation validation has been performed. This draft is intended for the approved private repository, not a general-availability release.
 5. Installation uses the external Skills CLI or a manual directory copy. No custom installer or marketplace plugin is bundled. The [installation guide](installation.md) and [getting-started walkthrough](getting-started.md) document the approved adoption approach.
+
+## Unreleased experiment — orchestrate
+
+This checkout adds one explicit Advanced entry (57 total, 14 core, 34 specialist, 9 advanced). The release version and prior approvals remain unchanged. Review the [proposal](adr/0001-workflow-coordination.md), [evidence](../evals/orchestration-report.md) and [trial plan](../evals/orchestration.md). Existing HStack and the coordinator tied on the live comparison. Worker interruption can leave writers active. Keep coordination opt-in pending runtime cancellation validation, owner review and client discovery checks.

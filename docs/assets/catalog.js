@@ -337,6 +337,12 @@ const catalog = {
       "category": "Planning",
       "tier": "specialist",
       "description": "On explicit request, select the smallest HStack workflow for a task."
+    },
+    {
+      "name": "orchestrate",
+      "category": "Collaboration",
+      "tier": "advanced",
+      "description": "Explicitly coordinate engineering stages, dependencies and verification gates (experimental)."
     }
   ]
 };

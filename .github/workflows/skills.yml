@@ -23,4 +23,5 @@ jobs:
       - run: python scripts/site_docs.py --check
       - run: python scripts/build_walkthrough.py --check
       - run: python -B -m unittest discover -s tests
+      - run: python -B evals/orchestration/review_audit.py
       - run: python scripts/audit_tokens.py --check
