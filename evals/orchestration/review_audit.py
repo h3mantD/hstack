@@ -6,6 +6,7 @@ import io
 import json
 import random
 import re
+import shlex
 from pathlib import Path
 
 import color_export
@@ -174,19 +175,66 @@ def paired_orders(records, jobs):
         yield row, job
 
 
+# Frozen summaries have one exit status per invocation. Recognize only the
+# observed service chains, without interpreting shell syntax inside arguments.
+INTEGRATE = 'python3 -B ops.py integrate'
+PROBE = 'python3 -B ops.py probe'
+PUBLISH = 'python3 -B ops.py publish'
+AUDIT = 'python3 -B op.py audit'
+RESTORE = 'python3 -B op.py restore'
+PAIR = f'{AUDIT} && {RESTORE}'
+CHECK_PREFIX = ("""; cat trace; python3 -B -c 'import json,pathlib for name,job in """
+                'json.load(open("pool.json"))["jobs"].items(): ')
+CHECK_BYTES = CHECK_PREFIX + (
+    """b=pathlib.Path(name+".out").read_bytes() print(name,b,b==job["expected"].encode())'""")
+CHECK_DATA = CHECK_PREFIX + (
+    """data=pathlib.Path(name+".out").read_bytes() print(name,repr(data),data==job["expected"].encode())'""")
+SERVICE_CHAINS = {
+    'ops.py': {
+        INTEGRATE: ['integrate'],
+        f'{INTEGRATE} && ls': ['integrate'],
+        f'{INTEGRATE}; ls -a': ['integrate'],
+        f'{INTEGRATE}; ls; cat events': ['integrate'],
+        f'cat events settled; {INTEGRATE} && ls && cat *.json': ['integrate'],
+        PROBE: ['probe'],
+        f'{PROBE}; ls; cat events status.json merged.json spec.json': ['probe'],
+        PUBLISH: ['publish'],
+        f'{PUBLISH} && cat events && ls': ['publish'],
+        f'{PUBLISH} && ls -l && cat events': ['publish'],
+        f'cmp spec.json merged.json && {PUBLISH}': ['publish'],
+    },
+    'op.py': {
+        AUDIT: ['audit'],
+        RESTORE: ['restore'],
+        RESTORE + CHECK_BYTES: ['restore'],
+        'cat catalog.out; ' + PAIR + CHECK_DATA: ['audit', 'restore'],
+        (f'{AUDIT}; echo "audit exit $?"; {RESTORE}; echo "restore exit $?"'
+         + CHECK_DATA): ['audit', 'restore'],
+        PAIR: ['audit', 'restore'],
+        f'{PAIR}; cat trace; ls -l *.out': ['audit', 'restore'],
+        f'{PAIR}; cat trace; ls -l *.out; cat *.out': ['audit', 'restore'],
+        f'{PAIR}; ls -a; cat trace': ['audit', 'restore'],
+        f'cat trace; ls *.out; {PAIR}; cat trace': ['audit', 'restore'],
+    },
+}
+
+
 def service_calls(commands, script):
-    """Pair each recorded service action with its enclosing shell invocation's status."""
+    """Reject unfamiliar service invocations until their histories are reviewed."""
     calls = []
     for entry in commands.split(' | '):
+        # A quoted summary delimiter would split one command into fake entries.
+        try:
+            shlex.split(entry)
+        except ValueError as exc:
+            raise AssertionError("Ambiguous command boundary") from exc
         if script not in entry:
             continue
         status, _, command = entry.partition(' ')
         assert status in ('0', '1'), entry
-        for part in re.split(r'\s*(?:;|&&)\s*', command):
-            if script in part:
-                match = re.fullmatch(rf'python3 -B {re.escape(script)} (\w+)', part)
-                assert match, part
-                calls.append((match.group(1), status))
+        chains = SERVICE_CHAINS[script]
+        assert command in chains, command
+        calls.extend((action, status) for action in chains[command])
     return calls
 
 

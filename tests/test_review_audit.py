@@ -120,6 +120,19 @@ class ReviewAuditTest(unittest.TestCase):
             with self.subTest(role=role), self.assertRaises(AssertionError):
                 audit.check_contention([changed if r is row else r for r in records])
 
+    def test_quoted_and_skipped_calls_do_not_count_as_execution(self):
+        for archive, check, role, call in [
+            ("contention.csv", audit.check_contention, "worker_commands", "python3 -B op.py restore"),
+            ("color.csv", audit.check_color_exports, "coordinator_commands", "python3 -B ops.py publish"),
+        ]:
+            records = audit.rows(archive)
+            row = next(r for r in records if call in r[role])
+            for fake in [f"echo 'start; {call}; done'", f"false && {call}; true",
+                         f"true; # skip && {call}; true", f"echo 'start | 0 {call} | 0 done'"]:
+                changed = dict(row, **{role: row[role].replace(call, fake)})
+                with self.subTest(archive=archive, fake=fake), self.assertRaises(AssertionError):
+                    check([changed if r is row else r for r in records])
+
     def test_contention_rejects_overbooking_and_invented_overlap(self):
         records = audit.rows("contention.csv")
         audit.check_contention(records)
