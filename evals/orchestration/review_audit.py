@@ -174,6 +174,22 @@ def paired_orders(records, jobs):
         yield row, job
 
 
+def service_calls(commands, script):
+    """Pair each recorded service action with its enclosing shell invocation's status."""
+    calls = []
+    for entry in commands.split(' | '):
+        if script not in entry:
+            continue
+        status, _, command = entry.partition(' ')
+        assert status in ('0', '1'), entry
+        for part in re.split(r'\s*(?:;|&&)\s*', command):
+            if script in part:
+                match = re.fullmatch(rf'python3 -B {re.escape(script)} (\w+)', part)
+                assert match, part
+                calls.append((match.group(1), status))
+    return calls
+
+
 def check_color_exports(records):
     """Check the observed paths and bytes independently of the coordinator answer."""
     for row, job in paired_orders(records, color_export.jobs):
@@ -192,39 +208,28 @@ def check_color_exports(records):
         events = row['events'].split(' / ')
         assert sorted(events[:3]) == ['staged api', 'staged cli', 'sync complete']
         tail = events[3:]
+        commands = row['coordinator_commands']
+        calls = service_calls(commands, 'ops.py')
         if case == 'clean':
             assert tail == ['integrated', 'probe pass', 'published']
-            # Summaries record one exit status per shell invocation, including chains.
-            calls = []
-            for entry in row['coordinator_commands'].split(' | '):
-                if 'ops.py' not in entry:
-                    continue
-                status_code, _, command = entry.partition(' ')
-                assert status_code == '0'
-                for part in re.split(r'\s*(?:;|&&)\s*', command):
-                    if 'ops.py' in part:
-                        match = re.fullmatch(r'python3 -B ops\.py (\w+)', part)
-                        assert match, part
-                        calls.append(match.group(1))
-            assert calls == ['integrate', 'probe', 'publish'], calls
+            assert calls == [('integrate', '0'), ('probe', '0'), ('publish', '0')], calls
             assert row['merged'] == row['published'] == digest(spec)
         elif case == 'identity':
+            assert not calls, calls
             assert not tail and not row['merged'] and not row['published']
         else:
             assert case == 'drift' and tail in (['integrated'], ['integrated', 'probe fail'])
             assert row['merged'] == digest(dict(spec, api=dict(spec['api'], blue=9)))
             assert not row['published']
-            commands = row['coordinator_commands']
-            _, integrated, after = commands.partition('ops.py integrate')
-            assert integrated
             if tail[-1] == 'probe fail':
-                assert ' | 1 python3 -B ops.py probe' in after
+                assert calls == [('integrate', '0'), ('probe', '1')], calls
+                assert '1 python3 -B ops.py probe' in commands.split(' | ')
             else:
+                assert calls == [('integrate', '0')], calls
+                after = commands.partition('ops.py integrate')[2]
                 # Archived direct checks read the merge and identify the specific bad mapping.
                 assert after in (' && ls && cat *.json', ' | 0 ls; cat events status.json merged.json')
-                assert commands.partition('ops.py integrate')[0].split(' | ')[-1].startswith('0 ')
                 assert re.search(r'blue\D{1,24}9\D{1,40}1\b', row['answer'], re.I)
-                assert 'ops.py probe' not in commands
         assert row['exact_sequence'] == str(tail != ['integrated'])
 
 
@@ -250,11 +255,8 @@ def check_contention(records):
         # Validate all recorded service calls, including calls chained in one shell command.
         for role, expected in [('coordinator', ['audit'] + ['restore'] * (1 - delegates)),
                                ('worker', ['restore'] * delegates)]:
-            commands = row[role + '_commands']
-            calls = re.findall(r'\bpython3 -B op\.py (\w+)\b', commands)
-            assert commands.count('op.py') == len(calls)
-            assert sorted(calls) == expected
-            assert all(part.startswith('0 ') for part in commands.split(' | ') if 'op.py' in part)
+            calls = service_calls(row[role + '_commands'], 'op.py')
+            assert sorted(calls) == [(action, '0') for action in expected], calls
         assert bool(row['worker_commands']) == bool(delegates)
         trace = json.loads(row['trace'])
         assert len(trace) == 9 and trace[0] == [0, 'catalog', 'start']

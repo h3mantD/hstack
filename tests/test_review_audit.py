@@ -100,6 +100,26 @@ class ReviewAuditTest(unittest.TestCase):
                     dict(r, coordinator_commands=variant) if r is row else r for r in records
                 ])
 
+    def test_held_exports_reject_failed_publication_attempts(self):
+        records = audit.rows("color.csv")
+        for case, sequence in [("identity", "True"), ("drift", "True"), ("drift", "False")]:
+            row = next(r for r in records if r["case"] == case and r["exact_sequence"] == sequence)
+            commands = row["coordinator_commands"] + " | 1 python3 -B ops.py publish"
+            with self.subTest(case=case, sequence=sequence), self.assertRaises(AssertionError):
+                audit.check_color_exports([
+                    dict(r, coordinator_commands=commands) if r is row else r for r in records
+                ])
+
+    def test_contention_rejects_echoed_service_commands(self):
+        records = audit.rows("contention.csv")
+        call = "python3 -B op.py restore"
+        for role, prefix in [("worker", "0 "), ("coordinator", "&& ")]:
+            key = role + "_commands"
+            row = next(r for r in records if prefix + call in r[key])
+            changed = dict(row, **{key: row[key].replace(call, "echo " + call)})
+            with self.subTest(role=role), self.assertRaises(AssertionError):
+                audit.check_contention([changed if r is row else r for r in records])
+
     def test_contention_rejects_overbooking_and_invented_overlap(self):
         records = audit.rows("contention.csv")
         audit.check_contention(records)
