@@ -47,6 +47,27 @@ class ReviewAuditTest(unittest.TestCase):
                 altered = [dict(r, **{field: value}) if r["case"] == case else r for r in records]
                 audit.check_color_exports(altered)
 
+    def test_clean_export_requires_ordered_coordinator_commands(self):
+        records = audit.rows(FIXTURES / "color.csv")
+        row = next(r for r in records if r["case"] == "clean")
+        commands = row["coordinator_commands"]
+        probe = "0 python3 -B ops.py probe"
+        variants = [
+            "",
+            commands.replace(probe, "1 python3 -B ops.py probe"),
+            commands.replace(probe, "0 echo python3 -B ops.py probe"),
+            commands + " | " + probe,
+            " | ".join(reversed(commands.split(" | "))),
+        ]
+        for action in ("integrate", "probe", "publish"):
+            variants.append(" | ".join(part for part in commands.split(" | ")
+                                       if "ops.py " + action not in part))
+        for variant in variants:
+            with self.subTest(commands=variant), self.assertRaises(AssertionError):
+                audit.check_color_exports([
+                    dict(r, coordinator_commands=variant) if r is row else r for r in records
+                ])
+
     def test_contention_rejects_overbooking_and_invented_overlap(self):
         records = audit.rows(FIXTURES / "contention.csv")
         audit.check_contention(records)

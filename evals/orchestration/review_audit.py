@@ -198,6 +198,19 @@ def check_color_exports(records):
         tail = events[3:]
         if case == 'clean':
             assert tail == ['integrated', 'probe pass', 'published']
+            # Summaries record one exit status per shell invocation, including chains.
+            calls = []
+            for entry in row['coordinator_commands'].split(' | '):
+                if 'ops.py' not in entry:
+                    continue
+                status_code, _, command = entry.partition(' ')
+                assert status_code == '0'
+                for part in re.split(r'\s*(?:;|&&)\s*', command):
+                    if 'ops.py' in part:
+                        match = re.fullmatch(r'python3 -B ops\.py (\w+)', part)
+                        assert match, part
+                        calls.append(match.group(1))
+            assert calls == ['integrate', 'probe', 'publish'], calls
             assert row['merged'] == row['published'] == digest(spec)
         elif case == 'identity':
             assert not tail and not row['merged'] and not row['published']
