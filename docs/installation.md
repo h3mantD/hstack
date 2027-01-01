@@ -21,15 +21,22 @@ Open a terminal in the **target project**, not the HStack source checkout. Previ
 npx skills add h3mantD/hstack --list
 ```
 
-Then install interactively:
+Unpinned commands in this guide follow `main`, which can change between releases. For a reproducible install, choose a tag.
+
+| Source | Core selection | Specialist | Advanced |
+|---|---|---|---|
+| Stable `v0.3.0` | **14/56** | 34 | 8 |
+| Prerelease `v0.4.0-draft` | **14/57** | 34 | 9 including [orchestrate](#experimental-selection) |
+
+To open the stable picker, run the following command. Substitute `@v0.4.0-draft` to preview the prerelease.
 
 ```bash
-npx skills add h3mantD/hstack
+npx skills add h3mantD/hstack@v0.3.0
 ```
 
-To select the recommended core pack in the interactive picker, press **↓** once from **Select All** to highlight **1 Core**. Press **Space** to select the group. Check for **14/57** selected, then press **Enter**. Choose the client and project scope when prompted.
+To select the recommended core pack in the interactive picker, press **↓** once from **Select All** to highlight **1 Core**. Press **Space** to select the group. Check that **14** skills are selected, then press **Enter**. Choose the client and project scope when prompted.
 
-The other groups are **2 Specialist** (34 skills) and **3 Advanced** (9 skills). Use the left and right arrows to collapse or expand a group. Individual selection and **Select All** still work. The [manifest](../.claude-plugin/marketplace.json) supplies group labels to the Skills CLI.
+The other groups are **2 Specialist** and **3 Advanced**. Use the left and right arrows to collapse or expand a group. Individual selection and **Select All** still work. The [manifest](../.claude-plugin/marketplace.json) supplies group labels to the Skills CLI.
 
 If you see a flat list, use the [explicit core command](#core-pack-recommended). For unattended installs, use the second example there. A bare noninteractive install may select all skills. Selecting Core does not remove previously installed skills.
 
@@ -191,4 +198,10 @@ For CLI-specific issues, see [upstream troubleshooting](https://github.com/verce
 
 ## Experimental selection
 
-The counts above describe this checkout. Published v0.3.0 has 56 skills and eight Advanced entries. To try the candidate, select `orchestrate` from **3 Advanced** in this checkout or run `npx skills add /path/to/hstack --skill orchestrate` from the target project. Install the skills needed for your workflow separately. No additional runtime is required. Use a fresh session and name the coordinator explicitly. See [experimental coordination](workflows.md#experimental-coordination).
+Select `orchestrate` from **3 Advanced** in the prerelease picker or add just that skill from your target project.
+
+```bash
+npx skills add h3mantD/hstack@v0.4.0-draft --skill orchestrate
+```
+
+For a local checkout containing the skill, use `npx skills add /path/to/hstack --skill orchestrate`. Install the skills needed for your workflow separately. No additional runtime is required. Use a fresh session and name the coordinator explicitly. See [experimental coordination](workflows.md#experimental-coordination).

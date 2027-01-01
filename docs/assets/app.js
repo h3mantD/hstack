@@ -20,7 +20,7 @@ const icon = (name) =>
   '"/></svg>';
 $(".search").insertAdjacentHTML("afterbegin", icon("search"));
 $('[data-copy="quick"]').innerHTML = icon("copy");
-$("#release").textContent = "v" + catalog.release;
+$("#release").textContent = "Stable v" + catalog.release;
 $("#total").textContent = skills.length;
 const category = $("#category");
 const query = $("#query");

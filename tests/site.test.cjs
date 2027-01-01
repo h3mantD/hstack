@@ -21,6 +21,19 @@ async function openSite(t, hash = "") {
   return page;
 }
 
+test("the explorer distinguishes main from stable and the prerelease", async (t) => {
+  const page = await openSite(t);
+  assert.equal(await page.innerText("#release"), "Stable v0.3.0");
+  const intro = await page.innerText(".hero p");
+  assert.match(intro, /57 skills on main/);
+  assert.match(intro, /Stable has 56/);
+  await page.fill("#query", "orchestrate");
+  await page.click('[aria-label="Select orchestrate"]');
+  await page.click("#builder");
+  assert.match(await page.innerText("#builder-options p"), /hstack@v0\.4\.0-draft/);
+  assert.equal(await page.textContent("#custom"), "npx skills add h3mantD/hstack --skill orchestrate");
+});
+
 test("copy feedback belongs to the current command only", async (t) => {
   const page = await openSite(t);
   await page.evaluate(() => {

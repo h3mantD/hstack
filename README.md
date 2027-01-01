@@ -1,6 +1,6 @@
 # HStack — Engineering Skills
 
-> **v0.3.0 · Interactive walkthroughs and skill explorer** — Standard release for internal use. See the [validation scope](docs/release-review.md).
+> **Stable v0.3.0** includes 56 skills. **Prerelease v0.4.0-draft** adds the experimental [orchestrate](#experimental-workflow-coordination) skill for a total of 57. Both include the same 14 Core skills. See the [validation scope](docs/release-review.md).
 
 Portable, team-oriented engineering skills for an existing software development lifecycle. Use individual skills or compose them into risk-based workflows. No proprietary coding harness, tracker, model, or technology stack is assumed.
 
@@ -8,18 +8,18 @@ Portable, team-oriented engineering skills for an existing software development 
 
 Requires an Agent Skills-compatible coding client, authorized GitHub access, Git and Node.js 22.20+ for the current external Skills CLI.
 
-From your application repository:
+From your application repository, install [stable v0.3.0](https://github.com/h3mantD/hstack/releases/tag/v0.3.0) with the following command. Omit `@v0.3.0` to follow `main`, or use `@v0.4.0-draft` for the [prerelease](https://github.com/h3mantD/hstack/releases/tag/v0.4.0-draft).
 
 ```bash
-npx skills add h3mantD/hstack
+npx skills add h3mantD/hstack@v0.3.0
 ```
 
-For just the 14 recommended skills, move down from **Select All** to **1 Core**, press **Space**, check that **14/57** are selected, then press **Enter**. Choose your client and installation scope. You can also select individual skills or entire Specialist and Advanced groups.
+For just the 14 recommended skills, move down from **Select All** to **1 Core**, press **Space**, check for **14/56** on stable or **14/57** on the prerelease, then press **Enter**. Choose your client and installation scope. You can also select individual skills or entire Specialist and Advanced groups.
 
 If your installer shows a flat list, use the explicit core command (Claude Code example).
 
 ```bash
-npx skills add h3mantD/hstack -a claude-code --skill onboard-repo --skill record-decision --skill grill-me --skill grill-with-docs --skill refine-ticket --skill plan-change --skill implement --skill fix-bug --skill tdd --skill code-review --skill verify-change --skill prepare-pr --skill handoff --skill retro
+npx skills add h3mantD/hstack@v0.3.0 -a claude-code --skill onboard-repo --skill record-decision --skill grill-me --skill grill-with-docs --skill refine-ticket --skill plan-change --skill implement --skill fix-bug --skill tdd --skill code-review --skill verify-change --skill prepare-pr --skill handoff --skill retro
 ```
 
 For Codex use `-a codex`; for Cursor use `-a cursor`. The installer also supports other agents, global installs and selective installation. HStack is private: use approved Git authentication. A local-clone or manual installation is available if needed.
@@ -80,7 +80,7 @@ For a user-wide install, replace `-p` with `-g`. See the [update guide](docs/ins
 ## Documentation
 
 - [Review and approval checklist](docs/release-review.md) — decisions, limitations and release gates.
-- [Skill catalog](docs/catalog.md) — all 57 skills, including their boundaries and sources.
+- [Skill catalog](docs/catalog.md) — all 57 skills on `main`, including their boundaries and sources.
 - [SDLC workflows](docs/workflows.md) — feature, bug fix, refactor, QA, architecture and delivery.
 - [Engineering baseline](docs/engineering-baseline.md) — short cross-skill principles.
 - [Project context and configuration](docs/project-context.md) — minimal documentation conventions.
@@ -108,7 +108,7 @@ For a user-wide install, replace `-p` with `-g`. See the [update guide](docs/ins
 | [handoff](skills/handoff/SKILL.md) | Transfer or resume engineering work across sessions or owners. |
 | [retro](skills/retro/SKILL.md) | Review a completed task or sprint for actionable improvements. |
 
-The catalog also includes 34 on-demand specialist skills and 9 advanced skills. Do not enable all skills globally by default. Choose only what the team's workflow needs.
+Both releases include 34 Specialist skills. Stable has 8 Advanced skills and the prerelease has 9. Do not enable all skills globally by default. Choose only what the team's workflow needs.
 
 ## Usage
 
@@ -137,5 +137,11 @@ The Docs tab renders the Markdown guides in `docs/`. After installing the develo
 Run `node --test tests/site.test.cjs` with Chrome installed and the `playwright` package available to Node to check the website interactions. The tests open the local HTML file and use a simulated clipboard. They do not run skill installation commands.
 
 ## Experimental workflow coordination
+
+To add only the coordinator to an existing setup, run this in your project.
+
+```bash
+npx skills add h3mantD/hstack@v0.4.0-draft --skill orchestrate
+```
 
 Use [orchestrate](skills/orchestrate/SKILL.md) from Advanced when you want the agent to carry work across stages. For example, “Use orchestrate to implement the approved export spec locally. Preserve my edits and stop before publication.” For advice alone use `hstack`. Direct skill requests skip both. See the [workflow example](docs/workflows.md#experimental-coordination) and [evaluation report](evals/orchestration-report.md).

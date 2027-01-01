@@ -2,7 +2,7 @@
 
 **Core** = suggested pilot. **Specialist** = opt in per role/task. **Advanced** = explicit invocation plus confirmed runtime capability and budget. Activation is advisory: explicit means requested by name or an authorized workflow; task-matched means relevant to the requested task. Scoped means edits only where separately granted. Read-only refers to canonical files and remote state, not a grant to access all data.
 
-Current distribution: **57 total — 14 core, 34 specialist, 9 advanced.** Use the [installation guide](installation.md#core-pack-recommended) to install the recommended pilot or select individual skills. See [getting started](getting-started.md) for a first-task walkthrough.
+This checkout and prerelease `v0.4.0-draft` include **57 skills — 14 Core, 34 Specialist, 9 Advanced**. Stable `v0.3.0` has 56 skills and excludes the experimental Advanced skill `orchestrate`. Use the [installation guide](installation.md#core-pack-recommended) to install the recommended pilot or select individual skills. See [getting started](getting-started.md) for a first-task walkthrough.
 
 ## Context
 
