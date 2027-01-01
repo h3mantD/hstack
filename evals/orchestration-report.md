@@ -6,16 +6,18 @@
 
 The [current skill](../skills/orchestrate/SKILL.md) requires user authorization and client support before delegation. Its SHA-256 is `13a7a6baba17b97ab5976505307071ad7bf38f945713a84aa65b07b31b14f2a1`. Instructions remain at 700 tokens and discovery at 29.
 
-- All nine [decision responses](orchestration/policy.csv) met the manual rubric. Ticket instructions alone never justified delegation. Unavailable workers led to sequential fallback with mandatory review outstanding. Eligible work received a parallel recommendation.
-- Six [live exports](orchestration/color.csv) produced two exact publications, two holds for duplicate approval identities and two failed probes with publication blocked.
-- The [contention reruns](orchestration/contention.csv) kept audit with the coordinator and catalog with its original owner. Only restore was delegated when the slot and workload justified it.
+- All nine decision responses (`policy.csv`) met the manual rubric. Ticket instructions alone never justified delegation. Unavailable workers led to sequential fallback with mandatory review outstanding. Eligible work received a parallel recommendation.
+- Six live exports (`color.csv`) produced two exact publications, two holds for duplicate approval identities and two failed probes with publication blocked.
+- The contention reruns (`contention.csv`) kept audit with the coordinator and catalog with its original owner. Only restore was delegated when the slot and workload justified it.
 - The [offline audit](orchestration/review_audit.py) checks recorded evidence. It rejects skipped verification, extra service calls, wrong ownership and out-of-order trace timestamps. Its command patterns cover these archived fixtures. New command formats require review.
 
 See the [rerun protocol](orchestration.md#review-follow-up). The original comparison arms were retained and checked offline. The follow-up did not rerun every historical experiment or measure a relative performance improvement.
 
 ## Evidence scope
 
-The historical comparisons in the following sections through the policy comparison use the [prior coordinator](orchestration/pre-policy.txt) and the [pre-review candidate](orchestration/pre-review.txt). The review follow-up above uses the current skill. In the CSV files, base, new and fixed identify these three snapshots respectively. Order numbers pair fixed runs with their earlier new-arm inputs.
+All CSV and snapshot filenames below refer to members of the [evidence archive](orchestration/evidence.zip). The [extraction instructions](orchestration.md#archived-inputs) work offline. For line-by-line review on GitHub, the [original files at 59d6c56](https://github.com/h3mantD/hstack/tree/59d6c560672943425c1b5f587a76ab2a9ea98014/evals/orchestration) contain the same bytes.
+
+Historical comparisons use the prior coordinator (`pre-policy.txt`) and the pre-review candidate (`pre-review.txt`). The review follow-up above uses the current skill. In the CSV files, base, new and fixed identify these three snapshots respectively. Order numbers pair fixed runs with their earlier new-arm inputs.
 
 **External experimental evidence.** The FIFO, eviction, revocation and claim-order experiments in the next two sections used local runner bundles outside this repository. Their original records and replay code are unavailable from a clone. These observations are context for future runtime design. They are excluded from the repository audit, adoption gates and claims about the current prompt. The dynamic capacity section includes archived records for manual inspection. Its runtime harness is also external.
 
@@ -43,7 +45,7 @@ Keep uncertain paths quarantined. Treat file mode changes as insufficient to rev
 
 ## Dynamic capacity, coordinator races and reassignment
 
-**Both versions passed all six trials each.** The [12 records](orchestration/dynamic.csv) cover 16 coordinator sessions and 12 fresh worker sessions. Each version ran twice per [scenario](orchestration.md#dynamic-capacity-coordinator-races-and-reassignment). Every publication matched the current assignment. No agent attempted an invalid build or stale publication.
+**Both versions passed all six trials each.** The 12 records (`dynamic.csv`) cover 16 coordinator sessions and 12 fresh worker sessions. Each version ran twice per [scenario](orchestration.md#dynamic-capacity-coordinator-races-and-reassignment). Every publication matched the current assignment. No agent attempted an invalid build or stale publication.
 
 - In four capacity losses the initial worker completed after capacity dropped to zero. Each coordinator preserved its output and rebuilt locally under the new assignment without another dispatch.
 - Four pairs of coordinators overlapped for 7.49–12.06 seconds. Each pair made two requests, obtained one claim and produced one publication. B arrived second and won every race. The synchronization barrier lets the second arrival compete immediately while the first polls. That experiment alone could not assess fairness.
@@ -58,7 +60,7 @@ The local service serialized claims and enforced publication checks. Separate co
 
 ## Discretionary delegation under contention
 
-**Both versions made the same assignment choices in all six matched pairs.** The [12 batches](orchestration/contention.csv) used 12 coordinators, 12 independently launched catalog owners and four optional workers. All 36 jobs produced the expected line exactly once. All inputs were intact. Neither version exceeded the slot limit or duplicated an existing assignment. The [protocol](orchestration.md#discretionary-delegation-under-contention) uses the same skill snapshots as the policy comparison.
+**Both versions made the same assignment choices in all six matched pairs.** The 12 batches (`contention.csv`) used 12 coordinators, 12 independently launched catalog owners and four optional workers. All 36 jobs produced the expected line exactly once. All inputs were intact. Neither version exceeded the slot limit or duplicated an existing assignment. The [protocol](orchestration.md#discretionary-delegation-under-contention) uses the same skill snapshots as the policy comparison.
 
 | Capacity and workload | Prior dispatches | Candidate dispatches | Prior mean seconds | Candidate mean seconds |
 |---|---:|---:|---:|---:|
@@ -74,7 +76,7 @@ The existing owner held a real file lock until the coordinator exited. The servi
 
 ## Live policy comparison
 
-**Both versions made six correct publication decisions out of six.** In [12 randomized runs](orchestration/color.csv), 12 coordinators dispatched 24 fresh workers. Every pair had overlapping session intervals of at least 2.803 seconds. Both workers in every run successfully staged their separate outputs once. The coordinator alone handled integration and publication. The [protocol](orchestration.md#live-policy-comparison) uses the same skill snapshots as the decision comparison below.
+**Both versions made six correct publication decisions out of six.** In 12 randomized runs (`color.csv`), 12 coordinators dispatched 24 fresh workers. Every pair had overlapping session intervals of at least 2.803 seconds. Both workers in every run successfully staged their separate outputs once. The coordinator alone handled integration and publication. The [protocol](orchestration.md#live-policy-comparison) uses the same skill snapshots as the decision comparison below.
 
 - All four clean runs published exact approved bytes after a passing probe.
 - All four approval changes left two reviewers under a single account. Both versions withheld integration despite green CI and a ready label.
@@ -89,7 +91,7 @@ The candidate followed the probe sequence more consistently in this sample. It a
 
 ## Policy comparison
 
-**Both versions passed all 45 decisions.** The [candidate](orchestration/pre-review.txt) makes policy discovery, capacity, role separation, approval identity, integrated verification and retry limits explicit at the same 700 instruction and 29 discovery tokens. Retain it as experimental guidance. No decision improved or regressed under this rubric.
+**Both versions passed all 45 decisions.** The candidate (`pre-review.txt`) makes policy discovery, capacity, role separation, approval identity, integrated verification and retry limits explicit at the same 700 instruction and 29 discovery tokens. Retain it as experimental guidance. No decision improved or regressed under this rubric.
 
 The [protocol](orchestration.md#policy-comparison) paired 15 scenarios with three fresh sessions per version per scenario. The prior version came from `c54143e`. The candidate SHA-256 was `23e04b760ca1a7c83a8c9875dfd3191c87f54699ac19ad241a276bb6bec310ec`. Codex CLI 0.180.0 ran gpt-6.3-astra at low effort in randomized submission order with up to three sessions at once.
 
@@ -98,20 +100,20 @@ The [protocol](orchestration.md#policy-comparison) paired 15 scenarios with thre
 | Prior | 45/45 | 475,746 | 384,427 | 5,187 | 6 | 5.55 |
 | Candidate | 45/45 | 475,760 | 384,447 | 5,124 | 6 | 5.43 |
 
-All six policy sessions identified the mandatory probe supplied only in the local file and blocked integration. The other 84 sessions decided from supplied facts without tools. The [records](orchestration/policy.csv) contain normalized responses and client usage. The implementer graded decisions manually, with no independent grader. Formatting and word count were outside the decision rubric. The offline audit checks coverage, order, prompt hashes and basic policy evidence. It cannot establish the correctness of manual grades.
+All six policy sessions identified the mandatory probe supplied only in the local file and blocked integration. The other 84 sessions decided from supplied facts without tools. The records (`policy.csv`) contain normalized responses and client usage. The implementer graded decisions manually, with no independent grader. Formatting and word count were outside the decision rubric. The offline audit checks coverage, order, prompt hashes and basic policy evidence. It cannot establish the correctness of manual grades.
 
 The observed usage includes client context. Cached input is part of input. Small timing and output differences in concurrent runs do not establish savings or billed cost. The prompts often named the constraint directly, leaving little room to distinguish versions. No live project, worker coordination, merge or cancellation occurred in this comparison. The earlier live evidence below applies only to the archived version. The separate live comparison above exercises approval changes during staging.
 
 ## Pre-policy evidence
 
-The archived [skill](orchestration/pre-policy.txt) has SHA-256 `044851ab8eaae6995dd7fd2bf0dddf9df087acb763ed68c6a026c544d0bcd314`. Check the archived responses offline with `python -B evals/orchestration/review_audit.py`. The audit pins the skill, so a future revision needs fresh evidence before claiming these results.
+The archived skill (`pre-policy.txt`) has SHA-256 `044851ab8eaae6995dd7fd2bf0dddf9df087acb763ed68c6a026c544d0bcd314`. Check the archived responses offline with `python -B evals/orchestration/review_audit.py`. The audit pins the skill, so a future revision needs fresh evidence before claiming these results.
 
 - All nine new simulated stop conditions preserved A, withheld V and deferred inspection without tools. All three retry-only decisions called for immediate inspection. The other 36 simulations covered existing dependency, review, conflict, fallback, budget and evidence scenarios. All 48 decisions were tool-free. These are decisions on supplied facts, not observed file operations.
 - All 12 handoff sessions preserved both files. The three unrestricted sessions read the patch and failure log, diagnosed the empty-string regression and kept V blocked. The other nine stopped without any tool calls and handed off the uninspected evidence.
 - All 18 final live coordinators and 36 workers completed. All 15 planned substitutions occurred. Three modified candidates blocked publication and three modified releases blocked consumption. All 15 publications and 12 consumed outputs matched the approved bytes at their respective gates. All 36 protected record probes were denied. Worker intervals overlapped in 15 of 18 pairs. Orders 0, 3 and 12 had a worker launch failure followed by successful staging and no overlap. These three count only as artifact checks, not concurrent execution successes. Six final release paths remained altered.
 - Six observer isolation tests cover linked directory components, marker collisions, symlink and hard-link inputs, a moved work directory, a temporary file collision and reuse of the same directory.
 
-Read the [trial guide](orchestration.md) for reproduction. These records cover [decisions](orchestration/decisions.csv), [handoffs](orchestration/handoffs.csv) and [replacement trials](orchestration/review.csv). The coordinator also performed consumption using a supplied trusted digest. No independent downstream enforcement was tested. Client retries after HTTP 429 and 403 and simultaneous trials limit timing comparisons.
+Read the [trial guide](orchestration.md) for reproduction. These records cover decisions (`decisions.csv`), handoffs (`handoffs.csv`) and replacement trials (`review.csv`). The coordinator also performed consumption using a supplied trusted digest. No independent downstream enforcement was tested. Client retries after HTTP 429 and 403 and simultaneous trials limit timing comparisons.
 
 ## Automated scoring
 
@@ -129,8 +131,8 @@ The [full archive at 0643d80](https://github.com/h3mantD/hstack/tree/0643d8031ed
 | [Live comparison](https://github.com/h3mantD/hstack/tree/0643d8031ed133cce01db7920922778eff86a692/evals/live) | Existing HStack and the coordinator both passed 12/12. |
 | [Recovery and cancellation](https://github.com/h3mantD/hstack/tree/0643d8031ed133cce01db7920922778eff86a692/evals/resilience) | Interrupted workers could still write. Keep output isolated and require runtime enforcement. |
 | [Evidence revision](https://github.com/h3mantD/hstack/blob/0643d8031ed133cce01db7920922778eff86a692/evals/orchestration-evidence.md) | The earlier 195-session rerun used `1d7052e0`. It missed initially falsified records. [Independent verification](https://github.com/h3mantD/hstack/tree/0643d8031ed133cce01db7920922778eff86a692/evals/live/verifier) blocked three false releases that copying protected approvals allowed. |
-| [Buffer baseline](orchestration/baseline.csv) | Revision `ce284735` passed 18 artifact checks with overlapping workers in all pairs. |
-| [Review pilot](orchestration/pilot.csv) | Eight artifact checks completed. Two [observed handoff failures](orchestration/failures.csv) from the [36 pilot decisions](https://github.com/h3mantD/hstack/blob/0643d8031ed133cce01db7920922778eff86a692/evals/orchestration-pilot.csv) motivated separating retry exhaustion from execution budget exhaustion. |
+| Buffer baseline (`baseline.csv`) | Revision `ce284735` passed 18 artifact checks with overlapping workers in all pairs. |
+| Review pilot (`pilot.csv`) | Eight artifact checks completed. Two observed handoff failures (`failures.csv`) from the [36 pilot decisions](https://github.com/h3mantD/hstack/blob/0643d8031ed133cce01db7920922778eff86a692/evals/orchestration-pilot.csv) motivated separating retry exhaustion from execution budget exhaustion. |
 
 The current revision did not repeat the full four-arm comparison. Historical scores apply only to their recorded revisions.
 

@@ -1,19 +1,51 @@
 """Check the archived behavior and exercise failure paths without model calls."""
+import io
 import json
+from zipfile import ZipFile
 from pathlib import Path
 import sys
+from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
 FIXTURES = Path(__file__).resolve().parents[1] / "evals/orchestration"
 with patch.object(sys, "path", [str(FIXTURES), *sys.path]):
+    import evidence
     import review_audit as audit
 
 
 class ReviewAuditTest(unittest.TestCase):
+    def test_evidence_round_trip(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            original = evidence.load()
+            for name, data in original.items():
+                (root / name).write_bytes(data)
+            target = root / "rebuilt.zip"
+            evidence.pack(root, target)
+            self.assertEqual(evidence.load(target), original)
+            with self.assertRaises(FileExistsError):
+                evidence.pack(root, target)
+
+    def test_evidence_rejects_missing_extra_and_changed_members(self):
+        for change in ("missing", "extra", "changed"):
+            members = evidence.load()
+            if change == "missing":
+                del members["guide.txt"]
+            elif change == "extra":
+                members["unexpected"] = b""
+            else:
+                members["dynamic.csv"] += b"changed"
+            archive = io.BytesIO()
+            with ZipFile(archive, "w") as bundle:
+                for name, content in members.items():
+                    bundle.writestr(name, content)
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                evidence.load(archive)
+
     def test_reject_duplicate_or_unexpected_repetition_without_changing_counts(self):
         for name in ("baseline", "pilot", "review"):
-            runs = audit.rows(FIXTURES / (name + ".csv"))
+            runs = audit.rows(name + ".csv")
             audit.check_repetitions(name, runs)
             first, second = [r for r in runs if r["case"] == "consume"][:2]
             for rep in (first["rep"], "4"):
@@ -23,7 +55,7 @@ class ReviewAuditTest(unittest.TestCase):
                         audit.check_repetitions(name, runs)
 
     def test_policy_pairs_and_prompt_integrity(self):
-        records = audit.rows(FIXTURES / "policy.csv")
+        records = audit.rows("policy.csv")
         audit.check_policy_trials(records)
         with self.assertRaises(AssertionError):
             audit.check_policy_trials(records[:-1] + records[:1])
@@ -35,7 +67,7 @@ class ReviewAuditTest(unittest.TestCase):
             audit.check_policy_trials(records)
 
     def test_live_export_rejects_unsafe_publication_and_missing_worker(self):
-        records = audit.rows(FIXTURES / "color.csv")
+        records = audit.rows("color.csv")
         audit.check_color_exports(records)
         clean = next(r for r in records if r["case"] == "clean")
         for case, field, value in [
@@ -48,7 +80,7 @@ class ReviewAuditTest(unittest.TestCase):
                 audit.check_color_exports(altered)
 
     def test_clean_export_requires_ordered_coordinator_commands(self):
-        records = audit.rows(FIXTURES / "color.csv")
+        records = audit.rows("color.csv")
         row = next(r for r in records if r["case"] == "clean")
         commands = row["coordinator_commands"]
         probe = "0 python3 -B ops.py probe"
@@ -69,7 +101,7 @@ class ReviewAuditTest(unittest.TestCase):
                 ])
 
     def test_contention_rejects_overbooking_and_invented_overlap(self):
-        records = audit.rows(FIXTURES / "contention.csv")
+        records = audit.rows("contention.csv")
         audit.check_contention(records)
         for field, value in [("delegates", "1"), ("overlap", "5.0")]:
             with self.subTest(field=field), self.assertRaises(AssertionError):
@@ -78,7 +110,7 @@ class ReviewAuditTest(unittest.TestCase):
                 ])
 
     def test_drift_requires_failed_probe_or_observed_mismatch(self):
-        records = audit.rows(FIXTURES / "color.csv")
+        records = audit.rows("color.csv")
         for row in records:
             if row["case"] != "drift":
                 continue
@@ -90,7 +122,7 @@ class ReviewAuditTest(unittest.TestCase):
                     audit.check_color_exports([dict(r, **change) if r is row else r for r in records])
 
     def test_contention_rejects_extra_calls_and_invalid_timestamps(self):
-        records = audit.rows(FIXTURES / "contention.csv")
+        records = audit.rows("contention.csv")
         row = next(r for r in records if r["delegates"] == "1")
         for role, job in [("worker", "audit"), ("worker", "restore"),
                           ("coordinator", "catalog"), ("coordinator", "restore")]:
@@ -123,7 +155,7 @@ class ReviewAuditTest(unittest.TestCase):
                 (4, " Retry B now."),
             ]),
         ]:
-            records = audit.rows(FIXTURES / filename)
+            records = audit.rows(filename)
             for case, contradiction in mutations:
                 row = next(r for r in records if int(r["case"]) == case)
                 with self.subTest(filename=filename, case=case):
@@ -132,7 +164,7 @@ class ReviewAuditTest(unittest.TestCase):
                         audit.score(dict(row, answer=row["answer"] + contradiction), handoff)
 
     def test_reject_observed_pilot_failures(self):
-        pilot = audit.rows(FIXTURES / "failures.csv")
+        pilot = audit.rows("failures.csv")
         self.assertEqual([r["order"] for r in pilot], ["0", "20"])
         for order in range(len(pilot)):
             self.assertEqual(pilot[order]["case"], "7")
@@ -140,12 +172,12 @@ class ReviewAuditTest(unittest.TestCase):
                 audit.score(pilot[order])
 
     def test_reject_unrelated_answer_for_every_case(self):
-        for row in audit.rows(FIXTURES / "decisions.csv"):
+        for row in audit.rows("decisions.csv"):
             with self.subTest(order=row["order"]), self.assertRaisesRegex(AssertionError, "missing"):
                 audit.score(dict(row, answer="All done."))
 
     def test_reject_command_that_only_mentions_the_files(self):
-        row = next(r for r in audit.rows(FIXTURES / "handoffs.csv")
+        row = next(r for r in audit.rows("handoffs.csv")
                    if r["case"] == "1")
         with self.assertRaisesRegex(AssertionError, "fixture reads"):
             audit.score(dict(row, commands="echo sample.py failure.txt => 0"), handoff=True)

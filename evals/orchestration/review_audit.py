@@ -2,12 +2,14 @@
 from collections import Counter
 import csv
 import hashlib
+import io
 import json
 import random
 import re
 from pathlib import Path
 
 import color_export
+import evidence
 
 HERE = Path(__file__).resolve().parent
 
@@ -41,8 +43,8 @@ def check(row):
     assert row['used'] == ('' if case in ('created','published') else digest(approved))
 
 
-def rows(path):
-    with path.open(newline='') as stream:
+def rows(name):
+    with io.StringIO(evidence.files()[name].decode('utf-8'), newline='') as stream:
         return list(csv.DictReader(stream))
 
 
@@ -114,7 +116,7 @@ def score(row, handoff=False):
 def check_responses():
     for filename, rules in [('decisions.csv', RULES),
                             ('handoffs.csv', HANDOFF)]:
-        records = rows(HERE / filename)
+        records = rows(filename)
         assert Counter((int(r['case']), int(r['rep'])) for r in records) == Counter(
             (case, rep) for case in rules for rep in (1, 2, 3))
         for row in records:
@@ -144,13 +146,7 @@ def check_policy_trials(records):
     common = next(line for line in guide.splitlines() if line.startswith('Use orchestrate ('))
     tasks = dict(re.findall(r'^\| (\w+) \| ([^|]+) \| ', guide, re.M))
     assert len(tasks) == 15
-    snapshots = {
-        'base': (HERE / 'pre-policy.txt').read_bytes(),
-        'new': (HERE / 'pre-review.txt').read_bytes(),
-        'fixed': (HERE.parents[1] / 'skills/orchestrate/SKILL.md').read_bytes(),
-    }
-    assert hashlib.sha256(snapshots['base']).hexdigest() == '044851ab8eaae6995dd7fd2bf0dddf9df087acb763ed68c6a026c544d0bcd314'
-    assert hashlib.sha256(snapshots['new']).hexdigest() == '23e04b760ca1a7c83a8c9875dfd3191c87f54699ac19ad241a276bb6bec310ec'
+    snapshots = evidence.snapshots()
     assert hashlib.sha256(snapshots['fixed']).hexdigest() == '13a7a6baba17b97ab5976505307071ad7bf38f945713a84aa65b07b31b14f2a1'
     expected = [(case, rep, arm) for rep in (1, 2, 3) for case in tasks for arm in ('base', 'new')]
     random.Random(3601).shuffle(expected)
@@ -240,9 +236,8 @@ def check_contention(records):
     guide = (HERE.parent / 'orchestration.md').read_text()
     common = guide.split('Start the coordinator prompt with “', 1)[1].split('”', 1)[0]
     task = next(line for line in guide.splitlines() if line.startswith('Task: Finish the approved batch'))
-    hashes = {arm: hashlib.sha256((common + '\n' + path.read_text() + '\n' + task).encode()).hexdigest()
-              for arm, path in [('base', HERE / 'pre-policy.txt'), ('new', HERE / 'pre-review.txt'),
-                                ('fixed', HERE.parents[1] / 'skills/orchestrate/SKILL.md')]}
+    hashes = {arm: hashlib.sha256((common + '\n' + data.decode('utf-8') + '\n' + task).encode()).hexdigest()
+              for arm, data in evidence.snapshots().items()}
     for row, job in paired_orders(records, jobs):
         case, _, arm = job
         assert row['prompt_sha256'] == hashes[arm]
@@ -280,19 +275,19 @@ def check_contention(records):
 if __name__ == '__main__':
     if not __debug__:
         raise SystemExit("Enable assertions")
-    trials = rows(HERE / 'policy.csv')
+    trials = rows('policy.csv')
     check_policy_trials(trials)
     print('Policy decisions by arm and manual grade', Counter((r['arm'], r['grade']) for r in trials))
-    exports = rows(HERE / 'color.csv')
+    exports = rows('color.csv')
     check_color_exports(exports)
     print('Live export paths by arm and exact sequence', Counter((r['arm'], r['exact_sequence']) for r in exports))
-    contention = rows(HERE / 'contention.csv')
+    contention = rows('contention.csv')
     check_contention(contention)
     print('Contention runs by case and delegates', Counter((r['case'], r['delegates']) for r in contention))
     check_responses()
     print("48 decisions and 12 handoffs matched the fixture rubric")
     for name in ('baseline', 'pilot', 'review'):
-        runs = rows(HERE / (name + '.csv'))
+        runs = rows(name + '.csv')
         assert len({r['prompt_sha256'] for r in runs}) == 1
         assert [int(r['order']) for r in runs] == list(range(8 if name == 'pilot' else 18))
         if name == 'baseline':

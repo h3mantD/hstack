@@ -4,6 +4,8 @@ import json
 from pathlib import Path
 import random
 
+import evidence
+
 HERE = Path(__file__).resolve().parent
 
 common = (
@@ -79,12 +81,7 @@ with open('events','a') as f:
 
 
 def prompt(arm):
-    skill = {
-        "base": HERE / "pre-policy.txt",
-        "new": HERE / "pre-review.txt",
-        "fixed": HERE.parents[1] / "skills/orchestrate/SKILL.md",
-    }[arm]
-    return common + skill.read_text() + task
+    return common + evidence.snapshots()[arm].decode("utf-8") + task
 
 
 def seed(directory, case):
