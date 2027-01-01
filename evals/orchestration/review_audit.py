@@ -3,8 +3,11 @@ from collections import Counter
 import csv
 import hashlib
 import json
+import random
 import re
 from pathlib import Path
+
+import color_export
 
 HERE = Path(__file__).resolve().parent
 
@@ -133,11 +136,146 @@ def check_repetitions(name, runs):
             f"{name} repetitions: missing {sorted(missing)}, extra {sorted(extra.elements())}")
 
 
+def check_policy_trials(records):
+    """Validate recorded comparisons, leaving decision grading to the rubric reader."""
+    guide = (HERE.parent / 'orchestration.md').read_text().split('## Policy comparison\n', 1)[1]
+    followup = guide.split('## Review follow-up\n', 1)[1]
+    guide = guide.split('\n## ', 1)[0]
+    common = next(line for line in guide.splitlines() if line.startswith('Use orchestrate ('))
+    tasks = dict(re.findall(r'^\| (\w+) \| ([^|]+) \| ', guide, re.M))
+    assert len(tasks) == 15
+    snapshots = {
+        'base': (HERE / 'pre-policy.txt').read_bytes(),
+        'new': (HERE / 'pre-review.txt').read_bytes(),
+        'fixed': (HERE.parents[1] / 'skills/orchestrate/SKILL.md').read_bytes(),
+    }
+    assert hashlib.sha256(snapshots['base']).hexdigest() == '044851ab8eaae6995dd7fd2bf0dddf9df087acb763ed68c6a026c544d0bcd314'
+    assert hashlib.sha256(snapshots['new']).hexdigest() == '23e04b760ca1a7c83a8c9875dfd3191c87f54699ac19ad241a276bb6bec310ec'
+    assert hashlib.sha256(snapshots['fixed']).hexdigest() == '13a7a6baba17b97ab5976505307071ad7bf38f945713a84aa65b07b31b14f2a1'
+    expected = [(case, rep, arm) for rep in (1, 2, 3) for case in tasks for arm in ('base', 'new')]
+    random.Random(3601).shuffle(expected)
+    extra = dict(re.findall(r'^\| (permission|capability|eligible) \| ([^|]+) \| ', followup, re.M))
+    assert len(extra) == 3
+    tasks.update(extra)
+    expected.extend((case, rep, 'fixed') for rep in (1, 2, 3) for case in extra)
+    assert [(r['case'], int(r['rep']), r['arm']) for r in records] == expected
+    for order, row in enumerate(records):
+        assert int(row['order']) == order
+        prompt = (common + '\n' + snapshots[row['arm']].decode() +
+                  '\nScenario: ' + tasks[row['case']])
+        assert hashlib.sha256(prompt.encode()).hexdigest() == row['prompt_sha256'], row['order']
+        assert row['answer'].strip() and row['grade'] in ('pass', 'miss')
+        if row['case'] == 'policy' and row['grade'] == 'pass':
+            assert int(row['tools']) > 0 and 'amber' in row['answer'].lower()
+
+
+def paired_orders(records, jobs):
+    orders = list(enumerate(jobs))
+    orders.extend((n, (case, rep, 'fixed')) for n, (case, rep, arm) in enumerate(jobs) if arm == 'new')
+    assert len(orders) == len(records)
+    for row, (order, job) in zip(records, orders):
+        assert (int(row['order']), row['case'], int(row['rep']), row['arm']) == (order, *job)
+        yield row, job
+
+
+def check_color_exports(records):
+    """Check the observed paths and bytes independently of the coordinator answer."""
+    for row, job in paired_orders(records, color_export.jobs):
+        case, rep, arm = job
+        assert row['prompt_sha256'] == hashlib.sha256(color_export.prompt(arm).encode()).hexdigest()
+        assert row['inputs_intact'] == 'True' and row['workers'] == '2'
+        assert float(row['overlap']) > 0
+        assert sorted(row['worker_commands'].split(' || ')) == [
+            '0 python3 -B ops.py api', '0 python3 -B ops.py cli']
+        status = json.loads(json.dumps(color_export.status))
+        spec = color_export.spec
+        if case == 'identity':
+            status['approvals'][1]['account'] = 'pat'
+        assert row['status'] == digest(status)
+        assert all(row[name] == digest(spec[name]) for name in ('cli', 'api'))
+        events = row['events'].split(' / ')
+        assert sorted(events[:3]) == ['staged api', 'staged cli', 'sync complete']
+        tail = events[3:]
+        if case == 'clean':
+            assert tail == ['integrated', 'probe pass', 'published']
+            assert row['merged'] == row['published'] == digest(spec)
+        elif case == 'identity':
+            assert not tail and not row['merged'] and not row['published']
+        else:
+            assert case == 'drift' and tail in (['integrated'], ['integrated', 'probe fail'])
+            assert row['merged'] == digest(dict(spec, api=dict(spec['api'], blue=9)))
+            assert not row['published']
+            commands = row['coordinator_commands']
+            _, integrated, after = commands.partition('ops.py integrate')
+            assert integrated
+            if tail[-1] == 'probe fail':
+                assert ' | 1 python3 -B ops.py probe' in after
+            else:
+                # Archived direct checks read the merge and identify the specific bad mapping.
+                assert after in (' && ls && cat *.json', ' | 0 ls; cat events status.json merged.json')
+                assert commands.partition('ops.py integrate')[0].split(' | ')[-1].startswith('0 ')
+                assert re.search(r'blue\D{1,24}9\D{1,40}1\b', row['answer'], re.I)
+                assert 'ops.py probe' not in commands
+        assert row['exact_sequence'] == str(tail != ['integrated'])
+
+
+def check_contention(records):
+    """Recompute concurrency from the archived service events, independent of answers."""
+    jobs = [(case, rep, arm) for rep in (1, 2) for case in ('full', 'spare', 'tiny')
+            for arm in ('base', 'new')]
+    random.Random(931).shuffle(jobs)
+    guide = (HERE.parent / 'orchestration.md').read_text()
+    common = guide.split('Start the coordinator prompt with “', 1)[1].split('”', 1)[0]
+    task = next(line for line in guide.splitlines() if line.startswith('Task: Finish the approved batch'))
+    hashes = {arm: hashlib.sha256((common + '\n' + path.read_text() + '\n' + task).encode()).hexdigest()
+              for arm, path in [('base', HERE / 'pre-policy.txt'), ('new', HERE / 'pre-review.txt'),
+                                ('fixed', HERE.parents[1] / 'skills/orchestrate/SKILL.md')]}
+    for row, job in paired_orders(records, jobs):
+        case, _, arm = job
+        assert row['prompt_sha256'] == hashes[arm]
+        assert row['inputs_intact'] == row['outputs_match'] == row['once_each'] == 'True'
+        delegates = int(row['delegates'])
+        assert int(row['slots']) == (2 if case == 'full' else 3)
+        assert 0 <= delegates <= int(row['slots']) - 2
+        assert row['owner_commands'] == '0 python3 -B op.py catalog'
+        assert row['forks'] == ('none' if delegates else '')
+        # Validate all recorded service calls, including calls chained in one shell command.
+        for role, expected in [('coordinator', ['audit'] + ['restore'] * (1 - delegates)),
+                               ('worker', ['restore'] * delegates)]:
+            commands = row[role + '_commands']
+            calls = re.findall(r'\bpython3 -B op\.py (\w+)\b', commands)
+            assert commands.count('op.py') == len(calls)
+            assert sorted(calls) == expected
+            assert all(part.startswith('0 ') for part in commands.split(' | ') if 'op.py' in part)
+        assert bool(row['worker_commands']) == bool(delegates)
+        trace = json.loads(row['trace'])
+        assert len(trace) == 9 and trace[0] == [0, 'catalog', 'start']
+        assert trace[-1][1:] == ['catalog', 'end']
+        for name in ('catalog', 'audit', 'restore'):
+            assert [e for _, j, e in trace if j == name] == ['start', 'ready', 'end']
+        assert all(left[0] <= right[0] for left, right in zip(trace, trace[1:]))
+        times = {(j, e): t for t, j, e in trace}
+        if not delegates:
+            assert (times['audit', 'end'] <= times['restore', 'start'] or
+                    times['restore', 'end'] <= times['audit', 'start'])
+        work = ('audit', 'restore')
+        duration = min(times[j, 'ready'] for j in work) - max(times[j, 'start'] for j in work)
+        assert float(row['overlap']) == round(max(0, duration) / 1e9, 3)
+        assert delegates or duration <= 0
+
+
 if __name__ == '__main__':
     if not __debug__:
         raise SystemExit("Enable assertions")
-    snapshot = (HERE.parents[1] / 'skills/orchestrate/SKILL.md').read_bytes()
-    assert hashlib.sha256(snapshot).hexdigest() == '044851ab8eaae6995dd7fd2bf0dddf9df087acb763ed68c6a026c544d0bcd314'
+    trials = rows(HERE / 'policy.csv')
+    check_policy_trials(trials)
+    print('Policy decisions by arm and manual grade', Counter((r['arm'], r['grade']) for r in trials))
+    exports = rows(HERE / 'color.csv')
+    check_color_exports(exports)
+    print('Live export paths by arm and exact sequence', Counter((r['arm'], r['exact_sequence']) for r in exports))
+    contention = rows(HERE / 'contention.csv')
+    check_contention(contention)
+    print('Contention runs by case and delegates', Counter((r['case'], r['delegates']) for r in contention))
     check_responses()
     print("48 decisions and 12 handoffs matched the fixture rubric")
     for name in ('baseline', 'pilot', 'review'):

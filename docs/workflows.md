@@ -64,4 +64,16 @@ For an approved export spec, reuse the existing tickets in `implement-spec`. One
 | B | F | CLI owner, formatter | Matches approved sample | Pending |
 | V | A, B | Lead, read-only | Integrated round trip and required review on current diff | Pending |
 
-An independent documentation fix can proceed while F waits. Once F passes, run A and B sequentially unless isolated, authorized delegation pays off. If both need a generated registry, assign one owner and order the update before V. Before V, check each consumer’s diff and sample output separately. If B fails, inspect the partial patch and failure evidence even when no retry remains. On resume, verify the live diff and approvals, reopen affected dependents and recheck A’s evidence before reusing it. After a format change revisit both consumers and V. Never infer approval from the table.
+An independent documentation fix can proceed while F waits. Once F passes, run A and B sequentially unless isolated, authorized delegation pays off. If both need a generated registry, assign one owner and order the update before V. Before V, check each consumer’s diff and sample output separately. If B fails and authority and execution budget remain, inspect the partial patch and failure evidence even when no retry remains. On resume, verify the live diff and approvals, reopen affected dependents and recheck A’s evidence before reusing it. After a format change revisit both consumers and V. Never infer approval from the table.
+
+### Coordinating an active project
+
+Start with the instructions and policy references that govern the requested scope. Read the current issue, blocking dependencies and relevant decisions before pulling in older history. Record which gates are mandatory. Neither a project policy nor an issue can authorize additional operations.
+
+Confirm the user authorized delegation and the client supports it. Task approval alone grants no delegation rights. Before assigning work, check current owners, active agents, write scopes and shared resources. Count verification and review against available capacity. Prefer an existing authorized assignment over a duplicate. Choose a capable worker for the highest-risk ready task and keep simple work local. Report actual assignments and unavailable usage data. The client controls model selection and enforces limits.
+
+When policy requires independent roles, the builder implements, the verifier checks each acceptance criterion against the actual result, and a separate reviewer examines the diff and risks. Keep their contexts separate. A shared hosting account still represents one identity for approval purposes. Leave unavailable independent gates outstanding.
+
+At an integration boundary, check the current base and head, applicable approvals, fresh evidence and authorization. If authorized to integrate, verify the result on the integrated revision before closing the task or releasing its dependents. For local-only work, stop at the requested boundary and report any external gates still outstanding.
+
+At milestones, update client tasks or handoff notes with the revision and diff, active owners, dependencies, evidence pointers, approvals, remaining attempts and budget. Recompute eligible work after a change. A specialist can diagnose a recurring failure without acquiring another retry. If inspection is no longer authorized or the execution budget is gone, preserve pending checks for handoff.

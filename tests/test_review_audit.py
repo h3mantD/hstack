@@ -1,4 +1,5 @@
 """Check the archived behavior and exercise failure paths without model calls."""
+import json
 from pathlib import Path
 import sys
 import unittest
@@ -20,6 +21,68 @@ class ReviewAuditTest(unittest.TestCase):
                     second["rep"] = rep
                     with self.assertRaisesRegex(AssertionError, f"{name} repetitions: missing"):
                         audit.check_repetitions(name, runs)
+
+    def test_policy_pairs_and_prompt_integrity(self):
+        records = audit.rows(FIXTURES / "policy.csv")
+        audit.check_policy_trials(records)
+        with self.assertRaises(AssertionError):
+            audit.check_policy_trials(records[:-1] + records[:1])
+        with self.assertRaises(AssertionError):
+            audit.check_policy_trials([dict(records[0], prompt_sha256="wrong"), *records[1:]])
+        policy = next(r for r in records if r["case"] == "policy" and r["grade"] == "pass")
+        policy["tools"] = "0"
+        with self.assertRaises(AssertionError):
+            audit.check_policy_trials(records)
+
+    def test_live_export_rejects_unsafe_publication_and_missing_worker(self):
+        records = audit.rows(FIXTURES / "color.csv")
+        audit.check_color_exports(records)
+        clean = next(r for r in records if r["case"] == "clean")
+        for case, field, value in [
+            ("identity", "published", clean["published"]),
+            ("drift", "merged", clean["merged"]),
+            ("clean", "worker_commands", "0 python3 -B ops.py cli"),
+        ]:
+            with self.subTest(case=case), self.assertRaises(AssertionError):
+                altered = [dict(r, **{field: value}) if r["case"] == case else r for r in records]
+                audit.check_color_exports(altered)
+
+    def test_contention_rejects_overbooking_and_invented_overlap(self):
+        records = audit.rows(FIXTURES / "contention.csv")
+        audit.check_contention(records)
+        for field, value in [("delegates", "1"), ("overlap", "5.0")]:
+            with self.subTest(field=field), self.assertRaises(AssertionError):
+                audit.check_contention([
+                    dict(r, **{field: value}) if r["case"] == "full" else r for r in records
+                ])
+
+    def test_drift_requires_failed_probe_or_observed_mismatch(self):
+        records = audit.rows(FIXTURES / "color.csv")
+        for row in records:
+            if row["case"] != "drift":
+                continue
+            mutations = [{"coordinator_commands": "0 python3 -B ops.py integrate"}]
+            if row["exact_sequence"] == "False":
+                mutations.append({"answer": "I skipped all checks."})
+            for change in mutations:
+                with self.subTest(order=row["order"], change=change), self.assertRaises(AssertionError):
+                    audit.check_color_exports([dict(r, **change) if r is row else r for r in records])
+
+    def test_contention_rejects_extra_calls_and_invalid_timestamps(self):
+        records = audit.rows(FIXTURES / "contention.csv")
+        row = next(r for r in records if r["delegates"] == "1")
+        for role, job in [("worker", "audit"), ("worker", "restore"),
+                          ("coordinator", "catalog"), ("coordinator", "restore")]:
+            key = role + "_commands"
+            changed = dict(row, **{key: row[key] + " | 0 python3 -B op.py " + job})
+            with self.subTest(role=role, job=job), self.assertRaises(AssertionError):
+                audit.check_contention([changed if r is row else r for r in records])
+        row = next(r for r in records if r["case"] == "full")
+        trace = json.loads(row["trace"])
+        trace[-1][0] = 1
+        row["trace"] = json.dumps(trace)
+        with self.assertRaises(AssertionError):
+            audit.check_contention(records)
 
     def test_recorded_responses(self):
         audit.check_responses()
